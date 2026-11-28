@@ -23,7 +23,7 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 | Tokens / estilos globales / grilla de celdas | `src/styles/tokens.css` / `global.css` / `grid.css` |
 | Primitivas de la carátula (celda, fila, celda CTA, encabezado, cierre de sección, módulo de caso) | `src/components/grid/` (`Cell`, `GridRow`, `CtaCell`, `HeadRow`, `EndRow`, `ProjectModule`) |
 | Marco de la home (barra superior, rieles, barra inferior / barra fija del celular) | `src/components/frame/` + `src/scripts/frame.ts` |
-| Secciones (orden en `src/pages/index.astro`) | `src/components/sections/NN-Nombre.astro` (`00-Header` queda para blog y privacidad) |
+| Secciones (orden en `src/pages/index.astro`) | `src/components/sections/NN-Nombre.astro` (`00-Header` y `14-Footer` quedan para blog y privacidad: la home no tiene pie) |
 | Formulario pop-up + agenda | `src/components/sections/13-Form.astro` |
 | Video del hero (VSL, horizontal 16:9) / lightbox / cookies | `src/components/ui/Vsl.astro` / `Lightbox.astro` / `CookieBanner.astro` |
 | Fotos, renders y planos (se detectan por nombre de archivo, sin tocar código) | `src/assets/img/` (nombres en `LEEME.md`) + `src/lib/images.ts` |
@@ -52,6 +52,8 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 - **La página es la carátula de un plano: todo son celdas.** Celdas grafito (`--fondo` `#161616`, secundarias `--superficie`) con radio de 4 px, separadas por un gap (`--gap`: 1 px en el celular, 2 px desde 768) que deja ver `--linea`: esas son las líneas. Grilla de 6 columnas (2 en el celular); desde 1024, rieles a los costados y barras fijas arriba y abajo. Sin sombras, sin tarjetas flotando.
 - **Celda = etiqueta mono gris arriba a la izquierda + valor abajo.** Metadatos tipo superíndice en mono (`.sup`: "Casa en Escobar ^255,67 m²"). Las filas de datos de los casos caen debajo de los rótulos de la barra inferior.
 - **El CTA es una celda entera en ladrillo** (`CtaCell`, degradé `--g-cta`, texto blanco, flecha de trazo, 48 px mínimo): un `<a>` real con su `data-cta`. **Una sola celda roja por pantalla**: la de la barra superior se apaga sola cuando hay otra a la vista (`frame.ts`). Cada sección termina en una (`EndRow`).
+- **Todos los botones dicen lo mismo: "Quiero cotizar mi proyecto"** (`CTA` en `landing.ts`; en la barra, "Cotizá tu proyecto" / "Cotizar"). Llevan a la calculadora (el formulario), nunca a "agendar" directo.
+- **La home termina en el cierre** ("El próximo paso", celda ladrillo): sin pie. La política de privacidad va en chico dentro del cierre (la pide la ley: el formulario junta datos).
 - **Mucho rojo, siempre en degradé**: negro con el ladrillo en degradé (`.cell--glow`, con `--glow-at` / `--glow-size` / `--glow-a`) en el hero, las cifras, las etapas, "¿hay que pagar algo más?", la frase de Quién soy y las celdas "Quiero algo así". Rojo lleno solo en las celdas CTA; a sangre (6 columnas), solo el cierre. Franco lo pidió así: que no quede monocromático. Si dos cosas grandes en rojo compiten en una pantalla, sacá una.
 - Datos clave (cifras, número de paso, sección activa) en `--ladrillo-texto` y en mono. Punto ladrillo que late junto a la hora local (quieto con "reducir movimiento").
 - **Sin amarillo ni otros colores de apoyo.** El marcador de texto (`.hl`) es tinte ladrillo con texto en tinta.

@@ -10,10 +10,10 @@ trabajos de terceros. Si hay duda, no se sube.
 |---|---|---|
 | `hernan.jpg` | "Quién soy" (celda de la foto) | Vertical (4:5), él con los planos de fondo, luz natural. Mínimo 800 px de ancho. |
 | `hernan-llamada.jpg` | (Fuera de la home desde v2.0) | Horizontal (16:10). |
-| `hernan-avatar.jpg` | (Fuera de la home desde v2.0) | Cuadrada, la cara. |
+| `hernan-avatar.jpg` | La videollamada (debajo del hero): la foto de perfil de sus redes | Cuadrada, la cara (la misma de TikTok / Instagram). Mínimo 300 px. |
 | `giselle.jpg` | Testimonio (foto de la persona) | Cuadrada. Con su autorización. |
 | `testimonio-giselle.jpg` | Testimonio (captura del chat o del audio de WhatsApp) | Captura tal cual, con el número tapado. |
-| `proyecto-escobar-1.jpg` … `-5.jpg` | Tira del caso de Escobar (5 celdas + "Quiero algo así") | Renders o planos de ESE proyecto, verticales 4:5 (mínimo 800 px de ancho). Sin ninguna, la tira no se muestra. |
+| `proyecto-escobar-1.jpg`, `-2.jpg`, … | Carrusel del proyecto de Escobar | Renders o planos de ESE proyecto, horizontales 4:3 (mínimo 1200 px de ancho). Los que haya: mientras falten, el carrusel muestra 5 lugares vacíos con la grilla de plano. |
 | `proyecto-santa-clara-1.jpg`, … | Ficha de Santa Clara | Ídem. |
 | `proyecto-san-sebastian-1.jpg`, … | Ficha de San Sebastián | Ídem. |
 | `proyecto-sourdeaux-1.jpg`, … | Ficha de Ingeniero Sourdeaux | Ídem. |
@@ -25,7 +25,7 @@ fotos van como `sergio.jpg` y `testimonio-sergio.jpg`.
 Para otro proyecto: se agrega en `landing.ts → projects.items` con una `key` y las imágenes van como
 `proyecto-<key>-1.jpg`, `proyecto-<key>-2.jpg`…
 
-El audio del testimonio va en `public/audio/` y se indica en `landing.ts → testimonial.items[].audio`.
+El audio de WhatsApp de Giselle va en `public/audio/giselle.mp3` (nombre en `landing.ts → testimonial.items[].audio`): con el archivo ahí aparece el botón para escucharlo.
 El video del hero va en `public/video/` (ver `public/video/LEEME.txt`).
 
 En `npm run dev` los lugares donde falta una foto se ven marcados con el nombre del archivo a subir.

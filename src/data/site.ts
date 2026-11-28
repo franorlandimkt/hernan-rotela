@@ -213,7 +213,7 @@ export const site = {
   /** Medios de pago (FAQ, JSON-LD, llms.txt). */
   payments: ["Transferencia (Mercado Pago o CBU)", "Dólares por Mercado Pago", "Dólares billete", "Pesos en efectivo", "Western Union (desde el exterior)"],
   /** Gastos que paga el cliente aparte de los honorarios, solo con el servicio completo (plano municipal). */
-  extraCosts: ["Boleta CEP", "CAAITBA", "Timbrado del contrato", "Derechos de construcción del municipio"],
+  extraCosts: ["Gastos del colegio profesional", "Timbrado del contrato", "Derechos de construcción del municipio"], // sin el nombre del colegio (regla de identidad)
   /** Dirección de obra y construcción: solo en barrios cerrados o proyectos importantes. */
   construction: { minUsdPerStage: 120000 }, // [CONFIRMAR] si se publica el mínimo
 

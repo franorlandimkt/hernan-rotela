@@ -106,12 +106,24 @@ export interface SizeRange extends Option {
   max?: number;
 }
 const b = site.pricing.sizeBounds;
+/**
+ * Sugerencias de "¿Qué casa te imaginás?" (texto chico debajo de cada rango, como la calculadora de Víctor).
+ * Solo se ven en pantalla: a Sheets y GHL llega el rango de m², como siempre. Una por rango, en orden.
+ * [CONFIRMAR] con Hernán las equivalencias de m² con dormitorios, baños y cochera (son de referencia).
+ */
+const SIZE_HINTS = [
+  "2 o 3 dormitorios, 2 baños, cochera",
+  "3 dormitorios (uno en suite), 2 o 3 baños, cochera para 2",
+  "4 dormitorios, escritorio, quincho, cochera para 2",
+  "4 o más dormitorios, escritorio, quincho y dependencias",
+];
 /** [150, 200, 300] → Menos de 150 m² · 150 a 200 m² · 200 a 300 m² · Más de 300 m². */
-export const SIZES: readonly SizeRange[] = [
+const SIZE_RANGES: readonly SizeRange[] = [
   { value: `Menos de ${b[0]} m²`, max: b[0] },
   ...b.slice(1).map((hi, i) => ({ value: `${b[i]} a ${hi} m²`, min: b[i], max: hi })),
   { value: `Más de ${b[b.length - 1]} m²`, min: b[b.length - 1] },
 ];
+export const SIZES: readonly SizeRange[] = SIZE_RANGES.map((r, i) => (SIZE_HINTS[i] ? { ...r, ui: SIZE_HINTS[i] } : r));
 
 // ---------------------------------------------------------------------------
 //  P6 — Etapas (el precio sale de acá). El servicio completo solo se ofrece dentro del radio.
@@ -127,21 +139,21 @@ export const ETAPAS: readonly EtapaOption[] = [
   {
     key: "ante",
     value: "Solo el anteproyecto",
-    ui: "La planta de tu casa, aberturas y materialidad. En PDF y DWG.",
+    ui: "El diseño de tu casa, en PDF y DWG.",
     wa: "solo el anteproyecto",
     stages: ["anteproyecto"],
   },
   {
     key: "ejecutivo",
     value: "Anteproyecto + proyecto ejecutivo",
-    ui: "Suma fundaciones, plano de estructura, instalación sanitaria y eléctrica.",
+    ui: "Suma estructura e instalaciones: lo que la obra necesita.",
     wa: "anteproyecto y proyecto ejecutivo",
     stages: ["anteproyecto", "ejecutivo"],
   },
   {
     key: "completo",
     value: "Proyecto completo con plano municipal",
-    ui: "Suma la carpeta y la presentación en el municipio hasta el permiso y el cartel de obra.",
+    ui: "Suma la presentación en el municipio, hasta el cartel de obra.",
     wa: "el proyecto completo con plano municipal",
     stages: ["anteproyecto", "ejecutivo", "municipal"],
     radiusOnly: true,
@@ -199,12 +211,12 @@ export const OPTIONS = {
 export const steps: Step[] = [
   { id: "tipo", type: "choice", q: "¿Qué querés proyectar?", options: CHOICES.tipo },
   { id: "terreno", type: "choice", q: "¿Ya tenés el lote?", options: CHOICES.terreno },
-  { id: "provincia", type: "select", q: "¿En qué provincia está el lote (o dónde lo buscás)?", options: OPTIONS.provincia, placeholder: "Elegí la provincia" },
+  { id: "provincia", type: "select", q: "¿Dónde está el lote (o dónde lo buscás)?", options: OPTIONS.provincia, placeholder: "Elegí la provincia" },
   { id: "partido", type: "select", q: "¿En qué partido?", options: OPTIONS.partido, placeholder: "Elegí el partido" },
   { id: "direccion", type: "choice", q: "¿También querés que dirija la obra?", options: CHOICES.direccion },
-  { id: "m2", type: "choice", q: "¿Cuántos m² cubiertos te imaginás?", options: CHOICES.m2, cols: 2 },
-  { id: "etapas", type: "choice", q: "¿Qué necesitás?", options: CHOICES.etapas },
-  { id: "cuando", type: "choice", q: "¿Cuándo querés arrancar el proyecto?", options: CHOICES.cuando },
+  { id: "m2", type: "choice", q: "¿Qué casa te imaginás?", options: CHOICES.m2 },
+  { id: "etapas", type: "choice", q: "¿Hasta dónde querés que llegue?", options: CHOICES.etapas },
+  { id: "cuando", type: "choice", q: "¿Cuándo querés arrancar?", options: CHOICES.cuando },
   { id: "decide", type: "choice", q: "¿Quién decide sobre la casa?", options: CHOICES.decide },
   { id: "contacto", type: "contact", q: "Tus datos" },
 ];
@@ -272,6 +284,7 @@ export const CTA_ORIGINS: Record<string, string> = {
   "barra-movil": "Barra fija del celular",
   hero: "Portada (hero)",
   necesitas: "Qué necesitás para construir",
+  "lo-caro": "Lo caro no es el proyecto (fundamentos)",
   proceso: "Cómo trabajo (proceso)",
   "caso-escobar": "Caso: Casa en Escobar (Quiero algo así)",
   "caso-santa-clara": "Caso: Casa en Santa Clara (Quiero algo así)",

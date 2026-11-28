@@ -26,9 +26,9 @@ const has = !!v.src;
   <div class="vsl__stage ticks">
     <div class="vsl__frame" data-vsl-frame>
       <video class="vsl__video" playsinline preload="none" poster={v.poster} data-src={v.src} width={v.width} height={v.height} aria-label={t.label}></video>
-      <button type="button" class="vsl__play" data-vsl-play aria-label={has ? t.play : t.pending} disabled={!has}>
+      <button type="button" class="vsl__play" data-vsl-play aria-label={has ? t.play : t.label} disabled={!has}>
         <span class="vsl__play-ico" aria-hidden="true"><Icon name="play-solid" size={30} /></span>
-        <span class="vsl__cue etiqueta">{has ? t.cue : t.pending}</span>
+        {(has ? t.cue : t.pending) && <span class="vsl__cue etiqueta">{has ? t.cue : t.pending}</span>}
       </button>
       <button type="button" class="vsl__mini vsl__back" data-vsl-back aria-label={t.back} hidden>
         <Icon name="expand" size={16} />

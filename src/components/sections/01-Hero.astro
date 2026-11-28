@@ -10,7 +10,9 @@
 import Marked from "../ui/Marked.astro";
 import Vsl from "../ui/Vsl.astro";
 import CtaCell from "../grid/CtaCell.astro";
+import Icon from "../illustrations/Icon.astro";
 import { hero as t } from "../../content/landing";
+import { DEV } from "../../lib/images";
 ---
 
 <section class="hero g" id="inicio" aria-labelledby="hero-title">
@@ -20,6 +22,18 @@ import { hero as t } from "../../content/landing";
       <h1 id="hero-title" class="hero__title"><Marked text={t.h1} /></h1>
       <span class="cota reveal-cota hero__cota" aria-hidden="true"></span>
       <p class="t-body-lg hero__sub">{t.sub}</p>
+      {
+        t.guarantee.text ? (
+          <p class="hero__guar">
+            <Icon name="shield" size={20} />
+            <span>
+              <strong class="etiqueta">{t.guarantee.tag}</strong> {t.guarantee.text}
+            </span>
+          </p>
+        ) : (
+          DEV && <p class="slot-dev hero__guardev">{t.guarantee.pending}</p>
+        )
+      }
     </div>
   </div>
 
@@ -50,8 +64,32 @@ import { hero as t } from "../../content/landing";
     justify-content: space-between;
     gap: var(--space-4);
   }
+  /* El filtro va primero y se lee: "Solo si tenés lote en zona sur o zona oeste del GBA" */
   .hero__label {
     color: var(--tinta);
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+  }
+  .hero__guar {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    max-width: 40rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--radius-md);
+    background: var(--ladrillo-tinte);
+  }
+  .hero__guar :global(.ico) {
+    margin-top: 0.15em;
+    color: var(--ladrillo-texto);
+  }
+  .hero__guar .etiqueta {
+    color: var(--tinta);
+    margin-right: 0.25rem;
+  }
+  .hero__guardev {
+    max-width: 40rem;
+    padding: 0.5rem;
   }
   .hero__copy {
     display: grid;
@@ -120,7 +158,7 @@ import { hero as t } from "../../content/landing";
   /* Celulares bajos (iPhone SE, 375×667): el botón tiene que entrar en la primera pantalla */
   @media (max-width: 767px) and (max-height: 720px) {
     .hero__label {
-      display: none;
+      font-size: 0.75rem;
     }
     .hero__title {
       font-size: 1.875rem;

@@ -3,30 +3,29 @@
  * HOME — la carátula de un plano: toda la página son celdas (src/styles/grid.css) dentro de un marco con
  * barra superior, rieles a los costados y barra inferior de rótulos (src/components/frame/).
  * El orden de las secciones se controla acá. Para ocultar una sección: comentá su línea.
- * Estructura VSL: Hero con el video → Números → Qué necesitás → Servicio (3 etapas) → Proceso → Casos →
- * Testimonio (solo con autorización) → Quién soy → ¿Hay que pagar algo más? → Para quién es (+ a distancia)
- * → Preguntas → CTA final → Formulario (pop-up) → Pie.
- * La web vende una cosa: la videollamada con Hernán. Cada sección termina en una celda ladrillo al
- * formulario; una sola celda roja por pantalla (la de la barra se apaga sola).
+ * Orden (v2.1, pedido de Franco): Hero (solo zona sur y oeste) → La videollamada (te llevás esto) →
+ * Proyectos (carrusel) → Lo caro no es el proyecto (fundamentos económicos) → Qué necesitás → Servicio →
+ * Proceso → Testimonio → Quién soy → Para quién es → Preguntas → El próximo paso (cierre: la última celda,
+ * sin pie). El formulario es un pop-up (sin JS queda abajo de todo).
+ * Todos los botones: "Quiero cotizar mi proyecto". Una sola celda roja por pantalla.
  */
 import Base from "../layouts/Base.astro";
 import TopBar from "../components/frame/TopBar.astro";
 import Rail from "../components/frame/Rail.astro";
 import BottomBar from "../components/frame/BottomBar.astro";
 import Hero from "../components/sections/01-Hero.astro";
-import Numbers from "../components/sections/02-Numbers.astro";
-import Needs from "../components/sections/03-Needs.astro";
-import Stages from "../components/sections/04-Stages.astro";
-import Process from "../components/sections/05-Process.astro";
-import Cases from "../components/sections/06-Cases.astro";
-import Testimonial from "../components/sections/07-Testimonial.astro";
-import About from "../components/sections/08-About.astro";
-import Costs from "../components/sections/09-Costs.astro";
+import Call from "../components/sections/02-Call.astro";
+import Cases from "../components/sections/03-Cases.astro";
+import Economics from "../components/sections/04-Economics.astro";
+import Needs from "../components/sections/05-Needs.astro";
+import Stages from "../components/sections/06-Stages.astro";
+import Process from "../components/sections/07-Process.astro";
+import Testimonial from "../components/sections/08-Testimonial.astro";
+import About from "../components/sections/09-About.astro";
 import Fit from "../components/sections/10-Fit.astro";
 import Faq from "../components/sections/11-Faq.astro";
 import Closing from "../components/sections/12-Closing.astro";
 import Form from "../components/sections/13-Form.astro";
-import Footer from "../components/sections/14-Footer.astro";
 import CookieBanner from "../components/ui/CookieBanner.astro";
 import Lightbox from "../components/ui/Lightbox.astro";
 import { homeSchema } from "../data/schema";
@@ -40,20 +39,19 @@ import { meta } from "../content/landing";
   <div class="frame">
     <main id="contenido" class="sheet">
       <Hero />
-      <Numbers />
+      <Call />
+      <Cases />
+      <Economics />
       <Needs />
       <Stages />
       <Process />
-      <Cases />
       <Testimonial />
       <About />
-      <Costs />
       <Fit />
       <Faq />
       <Closing />
       <Form />
     </main>
-    <Footer />
   </div>
   <BottomBar />
   <Lightbox />
@@ -61,12 +59,16 @@ import { meta } from "../content/landing";
 </Base>
 
 <style is:global>
-  /* El formulario (sin JS o antes de abrirse) queda como una celda más de la carátula */
+  /* El formulario es un pop-up: con JS, cerrado no se ve (el cierre es la última celda de la página).
+     Sin JS queda abajo de todo, como una celda más. */
   .sheet > .lf-sec:not(.is-modal) {
     border-radius: var(--radius-md);
   }
+  .js .sheet > .lf-sec:not(.is-modal) {
+    display: none;
+  }
   /* Con la barra del celular a la vista, el pie no queda tapado */
   .frame {
-    padding-bottom: calc(max(var(--bar-bottom), var(--bar-h, 0px)) + var(--gap) * 2);
+    padding-bottom: calc(max(var(--bar-bottom), var(--bar-h, 0px)) + var(--cookie-h, 0px) + var(--gap) * 2);
   }
 </style>

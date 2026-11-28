@@ -1,0 +1,305 @@
+---
+/**
+ * "Lo caro no es el proyecto. Es construir sin uno bueno.": los fundamentos económicos (el copy sale de la
+ * web de Víctor Oropesa, adaptado a Hernán; el diseño es propio de la carátula).
+ *  1. La cota: una línea de medida que mide "lo que invertís en tu casa" y, adentro, el tramo en ladrillo
+ *     que es el proyecto (~4 %, referencia [CONFIRMAR]). La cifra grande al lado.
+ *  2. Lo que te devuelve: tres celdas (valor de la casa, costo de obra, tiempo de obra) con "hasta X %" y
+ *     dos barras que comparan sin proyecto (100) contra con proyecto.
+ *  3. Sin un proyecto bueno → con proyecto: filas de dos celdas.
+ *  4. El cierre de la sección: la frase grande + la celda CTA.
+ * Números de referencia en landing.ts → economics (marcados [CONFIRMAR]).
+ */
+import HeadRow from "../grid/HeadRow.astro";
+import CtaCell from "../grid/CtaCell.astro";
+import Marked from "../ui/Marked.astro";
+import Icon from "../illustrations/Icon.astro";
+import { economics as t } from "../../content/landing";
+
+const pct = t.share.pct;
+// Barras de "lo que te devuelve": sin proyecto = 100; con proyecto = 100 ± el porcentaje.
+const bars = (dir: "up" | "down", v: string) => {
+  const n = parseFloat(v);
+  const w = dir === "up" ? 100 + n : 100 - n;
+  const max = Math.max(100, w);
+  return { without: (100 / max) * 100, with: (w / max) * 100 };
+};
+---
+
+<section class="eco" id="lo-caro" aria-labelledby="eco-title">
+  <HeadRow label={t.label} title={t.h2} id="eco-title" />
+
+  <div class="g">
+    <div class="cell s-2 st-6 cell--glow cell--split eco__big reveal" style="--glow-at:0% 100%;--glow-size:130% 120%;--glow-a:.5">
+      <p class="eco__pct">{t.share.big}</p>
+      <p class="eco__pcttxt">{t.share.text}</p>
+    </div>
+    <figure class="cell s-4 st-6 cell--grid eco__dim reveal" aria-label={`${t.share.project}: ${t.share.big}. ${t.share.build}: el resto.`}>
+      <figcaption class="cell__label etiqueta">{t.share.tag}</figcaption>
+      <div class="eco__plan" style={`--p:${pct}%`} aria-hidden="true">
+        <p class="eco__total dato">{t.share.total} · 100 %</p>
+        <span class="cota eco__cota"></span>
+        <div class="eco__bar">
+          <span class="eco__proj"></span>
+          <span class="eco__obra"><span class="dato">{t.share.build}</span></span>
+        </div>
+        <div class="eco__mark">
+          <span class="eco__tick"></span>
+          <span class="dato eco__marktxt">{t.share.project} · {t.share.big}</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="g">
+    <div class="cell s-6 cell--alt eco__rhead reveal">
+      <p class="cell__label cell__label--sq etiqueta">{t.returnsTag}</p>
+    </div>
+    {
+      t.returns.map((r, i) => {
+        const b = bars(r.dir, r.value);
+        return (
+          <div class="cell s-2 st-2 eco__ret reveal" style={`--delay:${i * 0.05}s`}>
+            <p class="cell__label etiqueta">{r.metric}</p>
+            <p class="eco__val">
+              <Icon name="arrow-down" size={22} class={r.dir === "up" ? "eco__arrow eco__arrow--up" : "eco__arrow"} />
+              <span class="eco__upto">{t.upTo}</span>
+              <span class="num-mono">{r.value}</span>
+            </p>
+            <h3 class="t-h3">{r.title}</h3>
+            <p class="eco__rtext">{r.text}</p>
+            <div class="eco__bars" aria-hidden="true">
+              <span class="eco__b eco__b--without" style={`width:${b.without}%`}>
+                <span class="etiqueta">{t.without}</span>
+              </span>
+              <span class="eco__b eco__b--with" style={`width:${b.with}%`}>
+                <span class="etiqueta">{t.with}</span>
+              </span>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <div class="g eco__cmp" role="table" aria-label={`${t.without} / ${t.with}`}>
+    <div class="cell s-3 st-3 sm-1 cell--alt eco__ch" role="columnheader">
+      <p class="t-h3">{t.without}</p>
+    </div>
+    <div class="cell s-3 st-3 sm-1 cell--glow eco__ch eco__ch--with" role="columnheader" style="--glow-at:0% 0%;--glow-size:110% 220%;--glow-a:.4">
+      <p class="t-h3">{t.with}</p>
+    </div>
+    {
+      t.rows.map((r) => (
+        <>
+          <div class="cell s-3 st-3 sm-1 cell--alt eco__cell eco__cell--without reveal" role="cell">
+            <Icon name="x" size={18} class="eco__ico" />
+            <p>{r.without}</p>
+          </div>
+          <div class="cell s-3 st-3 sm-1 eco__cell eco__cell--with reveal" role="cell">
+            <Icon name="check" size={18} class="eco__ico eco__ico--with" />
+            <p>{r.with}</p>
+          </div>
+        </>
+      ))
+    }
+  </div>
+
+  <div class="g">
+    <div class="cell s-4 st-6 eco__close reveal">
+      <p class="eco__closetxt"><Marked text={t.closing} /></p>
+    </div>
+    <CtaCell label={t.cta} cta="lo-caro" s={2} st={6} />
+  </div>
+</section>
+
+<style>
+  .eco {
+    display: grid;
+    gap: var(--gap);
+  }
+  /* 1. La cifra y la cota */
+  .eco__big {
+    gap: var(--space-4);
+    min-height: 16rem;
+  }
+  .eco__pct {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-stretch: var(--stretch-display);
+    font-size: clamp(3.5rem, 2.4rem + 4vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--c-ladrillo);
+  }
+  .eco__pcttxt {
+    font-size: var(--fs-body-lg);
+    max-width: 30ch;
+  }
+  .eco__dim {
+    margin: 0;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+  .eco__plan {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .eco__total {
+    color: var(--tinta);
+  }
+  .eco__cota {
+    color: var(--tinta-2);
+  }
+  .eco__bar {
+    display: flex;
+    height: 4.5rem;
+    gap: 2px;
+  }
+  .eco__proj {
+    flex: 0 0 max(var(--p), 0.875rem);
+    border-radius: var(--radius-sm);
+    background: var(--g-cta);
+  }
+  .eco__obra {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    padding-inline: 1rem;
+    border-radius: var(--radius-sm);
+    background: repeating-linear-gradient(135deg, var(--superficie) 0 10px, color-mix(in srgb, var(--linea) 70%, var(--superficie)) 10px 11px);
+    color: var(--tinta-2);
+  }
+  .eco__mark {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+  .eco__tick {
+    flex: none;
+    width: max(var(--p), 0.875rem);
+    height: 1.25rem;
+    border-left: 1.5px solid var(--c-ladrillo);
+    border-right: 1.5px solid var(--c-ladrillo);
+    border-bottom: 1.5px solid var(--c-ladrillo);
+  }
+  .eco__marktxt {
+    color: var(--ladrillo-texto);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .eco__dim.reveal .eco__proj {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.6s var(--ease) 0.15s;
+    }
+    .js .eco__dim.reveal.is-in .eco__proj {
+      transform: none;
+    }
+  }
+  /* 2. Lo que te devuelve */
+  .eco__rhead {
+    padding-block: 0.875rem;
+  }
+  .eco__rhead .cell__label {
+    color: var(--tinta);
+  }
+  .eco__ret {
+    gap: var(--space-3);
+  }
+  .eco__val {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: var(--space-3);
+  }
+  .eco__val :global(.eco__arrow) {
+    color: var(--ladrillo-texto);
+  }
+  .eco__val :global(.eco__arrow--up) {
+    transform: rotate(180deg);
+  }
+  .eco__upto {
+    font-family: var(--f-mono);
+    font-size: 0.875rem;
+    color: var(--tinta-2);
+  }
+  .eco__rtext {
+    color: var(--tinta-2);
+  }
+  .eco__bars {
+    display: grid;
+    gap: 0.375rem;
+    margin-top: auto;
+    padding-top: var(--space-3);
+  }
+  .eco__b {
+    display: flex;
+    align-items: center;
+    height: 1.75rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .eco__b .etiqueta {
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+  }
+  .eco__b--without {
+    background: var(--superficie);
+  }
+  .eco__b--with {
+    background: var(--g-cta);
+  }
+  .eco__b--with .etiqueta {
+    color: var(--c-white);
+  }
+  /* 3. Sin / con */
+  .eco__ch {
+    padding-block: 1rem;
+  }
+  .eco__cell {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .eco__cell--without {
+    color: var(--tinta-2);
+  }
+  .eco__cell :global(.eco__ico) {
+    margin-top: 0.25em;
+    color: var(--tinta-2);
+  }
+  .eco__cell :global(.eco__ico--with) {
+    color: var(--ladrillo-texto);
+  }
+  /* 4. Cierre */
+  .eco__close {
+    justify-content: center;
+  }
+  .eco__closetxt {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-stretch: var(--stretch-display);
+    font-size: clamp(1.375rem, 1rem + 1.5vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  @media (max-width: 767px) {
+    .eco__big {
+      min-height: 0;
+    }
+    /* en el celular, cada fila: sin (arriba) y con (abajo) a lo ancho */
+    .eco__cmp > .sm-1 {
+      grid-column: 1 / -1;
+    }
+    .eco__ch--with {
+      display: none;
+    }
+    .eco__ch {
+      display: none;
+    }
+    .eco__cell--with {
+      margin-bottom: calc(var(--gap) * 4);
+    }
+  }
+</style>

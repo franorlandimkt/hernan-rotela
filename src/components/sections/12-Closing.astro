@@ -1,18 +1,23 @@
 ---
 /**
- * CTA final: una celda ladrillo de 6 columnas (el degradé más fuerte de la página) con el titular grande, lo
- * que se lleva la persona de la videollamada y el mismo botón del hero. Toda la celda es el link al
- * formulario (data-cta="cierre"). Es la única franja roja a sangre de la web.
+ * El cierre: la última celda de la página (no hay pie). Celda ladrillo de 6 columnas (el degradé más fuerte de
+ * la página) con el titular grande, lo que se lleva la persona de la videollamada (el precio de construirla
+ * incluido) y el botón a cotizar (data-cta="cierre"). Abajo, en chico, la política de privacidad (la pide la
+ * ley de datos personales: el formulario junta datos) y el copyright.
  * Textos: landing.ts → closing.
  */
+import Marked from "../ui/Marked.astro";
 import Icon from "../illustrations/Icon.astro";
 import { closing as t } from "../../content/landing";
+import { site } from "../../data/site";
+
+const year = new Date().getFullYear();
 ---
 
 <section class="closing g" aria-labelledby="cierre-title">
-  <a class="cell cta-cell closing__cell" href="#cotiza" data-cta="cierre" data-cta-cell="page">
+  <div class="cell closing__cell">
     <p class="etiqueta closing__label">{t.label}</p>
-    <h2 class="closing__title" id="cierre-title">{t.h2.replace(/\*/g, "")}</h2>
+    <h2 class="closing__title" id="cierre-title"><Marked text={t.h2} cls="closing__mark" /></h2>
     <div class="closing__side">
       <p class="closing__lead">{t.lead}</p>
       <ul class="closing__list">
@@ -25,36 +30,52 @@ import { closing as t } from "../../content/landing";
           ))
         }
       </ul>
+      <a class="closing__btn" href="#cotiza" data-cta="cierre" data-cta-cell="page">
+        <span>{t.cta}</span>
+        <Icon name="arrow-right" size={22} class="arrow" />
+      </a>
+      <p class="etiqueta closing__note">{t.note}</p>
     </div>
-    <span class="closing__btn">
-      <span>{t.cta}</span>
-      <Icon name="arrow-right" size={22} class="arrow" />
-    </span>
-    <p class="etiqueta closing__note">{t.note}</p>
-  </a>
+    <p class="closing__legal">
+      <a href="/politica-de-privacidad">{t.privacy}</a>
+      <span>© {year} {site.brandFull} · {site.person} · {site.credential}</span>
+    </p>
+  </div>
 </section>
 
 <style>
   .closing__cell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
     align-items: start;
     gap: var(--space-4);
-    padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--cell-pad);
+    min-height: calc(100svh - var(--bar-top) - var(--bar-bottom) - var(--gap) * 4);
+    padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--cell-pad) var(--cell-pad);
+    background: var(--g-cta);
+    color: var(--sobre-ladrillo);
   }
   .closing__label,
   .closing__note {
     color: rgb(255 255 255 / 0.88);
   }
   .closing__title {
-    max-width: 18ch;
+    max-width: 16ch;
     font-family: var(--f-display);
     font-weight: 800;
     font-stretch: var(--stretch-display);
     font-size: var(--fs-display);
     line-height: var(--lh-display);
     letter-spacing: -0.015em;
+  }
+  /* sobre el ladrillo, el acento del título va subrayado en blanco (no en rojo) */
+  .closing__title :global(.closing__mark) {
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.12em;
+  }
+  .closing__side {
+    display: grid;
+    gap: var(--space-3);
   }
   .closing__lead {
     font-weight: 600;
@@ -63,7 +84,6 @@ import { closing as t } from "../../content/landing";
     list-style: none;
     display: grid;
     gap: 0.5rem;
-    margin-top: 0.5rem;
   }
   .closing__list li {
     display: flex;
@@ -74,6 +94,10 @@ import { closing as t } from "../../content/landing";
   .closing__list .ico {
     margin-top: 0.2em;
   }
+  /* la última línea (cuánto sale construirla) se marca: es lo que no esperan */
+  .closing__list li:last-child {
+    font-weight: 600;
+  }
   .closing__btn {
     display: inline-flex;
     align-items: center;
@@ -81,6 +105,7 @@ import { closing as t } from "../../content/landing";
     gap: var(--space-3);
     justify-self: start;
     min-height: 3.5rem;
+    margin-top: var(--space-2);
     padding: 0.875rem 1.25rem;
     border-radius: var(--radius-md);
     background: var(--c-hueso);
@@ -88,9 +113,31 @@ import { closing as t } from "../../content/landing";
     font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.2;
+    text-decoration: none;
+    transition: background-color var(--dur);
   }
-  .closing__cell:hover .closing__btn {
+  .closing__btn:hover {
     background: var(--c-white);
+  }
+  .closing__btn .arrow {
+    transition: transform 0.2s var(--ease);
+  }
+  .closing__btn:hover .arrow {
+    transform: translateX(4px);
+  }
+  .closing__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    align-self: end;
+    padding-top: var(--space-3);
+    border-top: 1px solid rgb(255 255 255 / 0.3);
+    font-size: var(--fs-small);
+    color: rgb(255 255 255 / 0.88);
+  }
+  .closing__legal a {
+    color: var(--c-white);
+    font-weight: 600;
   }
   @media (max-width: 479px) {
     .closing__btn {
@@ -100,6 +147,7 @@ import { closing as t } from "../../content/landing";
   @media (min-width: 1024px) {
     .closing__cell {
       grid-template-columns: minmax(0, 4fr) minmax(0, 2fr);
+      grid-template-rows: auto 1fr auto;
       column-gap: var(--space-6);
       padding-inline: clamp(2rem, 1rem + 3vw, 4rem);
     }
@@ -107,12 +155,13 @@ import { closing as t } from "../../content/landing";
       grid-column: 1 / -1;
     }
     .closing__title {
-      grid-row: 2 / 5;
+      grid-column: 1;
     }
-    .closing__side,
-    .closing__btn,
-    .closing__note {
+    .closing__side {
       grid-column: 2;
+    }
+    .closing__legal {
+      grid-column: 1 / -1;
     }
   }
 </style>

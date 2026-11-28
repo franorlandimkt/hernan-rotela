@@ -1,19 +1,22 @@
 ---
 /**
- * Módulo de caso (como los proyectos de la referencia):
- *  1. celda de título (con la superficie como superíndice en mono) + celda de una línea
- *  2. tira de 6 celdas iguales: 5 renders (lightbox) + "Quiero algo así" (abre el formulario con
- *     data-cta="caso-<key>"). En el celular, carrusel horizontal con scroll-snap (se ven 1,5 imágenes).
+ * Módulo de proyecto:
+ *  1. celda de título (con la superficie como superíndice en mono) + celda de una línea con las flechas
+ *  2. carrusel de imágenes (scroll-snap, flechas, deslizable): los renders del proyecto (lightbox) y, al
+ *     final, "Quiero cotizar algo así" (abre el formulario con data-cta="caso-<key>"). Cada imagen ocupa 2
+ *     columnas de la grilla (se ven 3 en desktop, 1,5 en el celular).
+ *     Mientras no estén los renders, cada lugar se ve como una lámina vacía (grilla de plano + isotipo +
+ *     "Imagen n de N"); en `npm run dev` dice qué archivo espera. Franco pidió el carrusel con placeholders.
  *  3. fila de datos alineada con la barra inferior: OBRA · UBICACIÓN · SUPERFICIE · ETAPA · ESTADO · PROFESIONAL.
  *     En desktop la etiqueta la pone la barra de abajo (acá queda para lectores de pantalla); en el celular
  *     cada dato lleva su etiqueta.
- * Renders: src/assets/img/proyecto-<key>-1.jpg … -5.jpg (solo material propio de Hernán). Sin renders, en
- * producción la tira no se muestra; en `npm run dev` cada celda dice qué archivo espera.
+ * Renders: src/assets/img/proyecto-<key>-1.jpg, -2.jpg… (solo material propio de Hernán; los que haya).
  * Nunca "obra terminada".
  */
 import Img from "../ui/Img.astro";
 import Icon from "../illustrations/Icon.astro";
 import { projects as t, frame } from "../../content/landing";
+import { site } from "../../data/site";
 import { imgSeries, DEV } from "../../lib/images";
 
 interface Props {
@@ -21,10 +24,11 @@ interface Props {
   index: number;
 }
 const { item: p, index } = Astro.props;
-const images = imgSeries(`proyecto-${p.key}`).slice(0, t.stripSlots);
-const slots = Array.from({ length: t.stripSlots }, (_, i) => images[i] ?? null);
-const showStrip = images.length > 0 || DEV;
+const images = imgSeries(`proyecto-${p.key}`);
+const total = Math.max(images.length, t.stripSlots);
+const slots = Array.from({ length: total }, (_, i) => images[i] ?? null);
 const alt = (n: number) => t.imageAlt.replace("{titulo}", p.title).replace("{lugar}", p.place).replace("{n}", String(n));
+const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 const id = `caso-${p.key}`;
 const data: [string, string][] = [
   [frame.bottom[0], p.title],
@@ -36,7 +40,7 @@ const data: [string, string][] = [
 ];
 ---
 
-<article class="pm" aria-labelledby={`${id}-title`}>
+<article class="pm" aria-labelledby={`${id}-title`} data-carousel>
   <div class="g">
     <div class="cell s-2 st-6 pm__title reveal">
       <p class="cell__label etiqueta">{t.caseTag} {String(index + 1).padStart(2, "0")}</p>
@@ -46,33 +50,45 @@ const data: [string, string][] = [
     </div>
     <div class="cell s-4 st-6 pm__line reveal">
       {p.note && <p class="t-big">{p.note}</p>}
+      <div class="pm__nav">
+        <button type="button" class="pm__btn" data-prev aria-label={t.carousel.prev} disabled>
+          <Icon name="arrow-left" size={20} />
+        </button>
+        <button type="button" class="pm__btn" data-next aria-label={t.carousel.next}>
+          <Icon name="arrow-right" size={20} />
+        </button>
+      </div>
     </div>
   </div>
 
-  {
-    showStrip && (
-      <div class="g pm__strip" role="list">
-        {slots.map((name, i) => (
-          <div class="cell cell--flush s-1 st-2 pm__slot" role="listitem">
-            {name ? (
-              <Img name={name} alt={alt(i + 1)} lightbox={`caso-${p.key}`} widths={[320, 640]} sizes="(min-width: 1024px) 16vw, (min-width: 768px) 33vw, 66vw" aspect="4/5" class="pm__img" />
-            ) : (
-              <p class="slot-dev pm__dev">src/assets/img/proyecto-{p.key}-{i + 1}.jpg [PLACEHOLDER]</p>
-            )}
-          </div>
-        ))}
-        <a class="cell cell--glow s-1 st-2 pm__more" href="#cotiza" data-cta={id} data-cta-cell="soft" role="listitem" style="--glow-at:50% 100%;--glow-size:140% 90%;--glow-a:.55">
-          <span class="etiqueta pm__more-note">{t.stripCtaNote}</span>
-          <span class="pm__more-label">
-            {t.stripCta}
-            <Icon name="arrow-right" size={20} class="arrow" />
-          </span>
-        </a>
-      </div>
-    )
-  }
+  <ul class="pm__track" data-track aria-label={fill(t.carousel.label, { nombre: p.name })}>
+    {
+      slots.map((name, i) => (
+        <li class="cell cell--flush pm__slot">
+          {name ? (
+            <Img name={name} alt={alt(i + 1)} lightbox={`caso-${p.key}`} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 32vw, 64vw" aspect="4/3" class="pm__img" />
+          ) : (
+            <div class="pm__ph cell--grid">
+              <img src={site.logo.isoInverse} alt="" width="72" height="58" loading="lazy" decoding="async" class="pm__iso" />
+              <span class="etiqueta pm__phn">{fill(t.carousel.slot, { n: i + 1, total })}</span>
+              {DEV && <span class="slot-dev pm__dev">src/assets/img/proyecto-{p.key}-{i + 1}.jpg [PLACEHOLDER]</span>}
+            </div>
+          )}
+        </li>
+      ))
+    }
+    <li class="pm__slot pm__slot--cta">
+      <a class="cell cell--glow pm__more" href="#cotiza" data-cta={id} data-cta-cell="soft" style="--glow-at:50% 100%;--glow-size:140% 100%;--glow-a:.6">
+        <span class="etiqueta pm__more-note">{t.stripCtaNote}</span>
+        <span class="pm__more-label">
+          {t.stripCta}
+          <Icon name="arrow-right" size={22} class="arrow" />
+        </span>
+      </a>
+    </li>
+  </ul>
 
-  <dl class="g pm__data">
+<dl class="g pm__data">
     {
       data.map(([k, v], i) => (
         <div class:list={["cell cell--alt s-1 st-2 sm-1 pm__datum reveal", { "pm__datum--state": i === 4 }]}>
@@ -103,8 +119,55 @@ const data: [string, string][] = [
     justify-content: flex-end;
     color: var(--tinta-2);
   }
+  .pm__line {
+    position: relative;
+  }
+  .pm__nav {
+    display: flex;
+    gap: var(--gap);
+    align-self: flex-end;
+    margin-top: auto;
+  }
+  .pm__btn {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--linea);
+    border-radius: var(--radius-md);
+    background: var(--superficie);
+    color: var(--tinta);
+    transition:
+      background-color var(--dur),
+      color var(--dur),
+      border-color var(--dur);
+  }
+  .pm__btn:hover:not(:disabled) {
+    border-color: var(--c-ladrillo);
+    color: var(--ladrillo-texto);
+  }
+  .pm__btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  /* El carrusel: cada lugar = 2 columnas de la grilla (3 a la vista en desktop) */
+  .pm__track {
+    list-style: none;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .pm__track::-webkit-scrollbar {
+    display: none;
+  }
   .pm__slot {
-    aspect-ratio: 4 / 5;
+    flex: 0 0 calc((100% - var(--gap) * 2) / 3);
+    scroll-snap-align: start;
+    aspect-ratio: 4 / 3;
     background: var(--superficie);
   }
   .pm__slot :global(.lb-trigger),
@@ -116,19 +179,40 @@ const data: [string, string][] = [
   .pm__slot :global(.pm__img) {
     object-fit: cover;
   }
-  .pm__dev {
+  .pm__ph {
+    position: relative;
+    display: grid;
+    place-items: center;
     height: 100%;
-    border-radius: var(--radius-md);
+    background-color: var(--superficie);
+  }
+  .pm__iso {
+    opacity: 0.35;
+  }
+  .pm__phn {
+    position: absolute;
+    left: var(--cell-pad);
+    bottom: var(--cell-pad);
+    font-size: 0.6875rem;
+  }
+  .pm__dev {
+    position: absolute;
+    inset: auto var(--cell-pad) 3rem;
+    padding: 0.5rem;
+  }
+  .pm__slot--cta {
+    display: grid;
+    background: none;
   }
   .pm__more {
     justify-content: space-between;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     text-decoration: none;
     color: var(--tinta);
     transition: background-color var(--dur);
   }
   .pm__more:hover {
-    background: var(--superficie);
+    background-color: var(--superficie);
   }
   .pm__more-note {
     color: var(--tinta-2);
@@ -138,9 +222,11 @@ const data: [string, string][] = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    font-weight: 600;
-    font-size: 1.125rem;
-    line-height: 1.2;
+    font-family: var(--f-display);
+    font-stretch: var(--stretch-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+    line-height: 1.15;
     color: var(--sobre-ladrillo);
   }
   .pm__more:hover .arrow {
@@ -148,9 +234,6 @@ const data: [string, string][] = [
   }
   .pm__more .arrow {
     transition: transform 0.2s var(--ease);
-  }
-  .pm__data {
-    margin: 0;
   }
   .pm__datum {
     gap: 0.375rem;
@@ -176,21 +259,13 @@ const data: [string, string][] = [
     background: transparent;
     box-shadow: inset 0 0 0 1.5px var(--tinta);
   }
-  /* Celular: la tira pasa a carrusel horizontal (1,5 imágenes a la vista) */
+  /* Celular: 1,5 imágenes a la vista (se nota que sigue) */
   @media (max-width: 767px) {
-    .pm__strip {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
+    .pm__slot {
+      flex-basis: calc((100% - var(--gap)) / 1.5);
     }
-    .pm__strip::-webkit-scrollbar {
+    .pm__nav {
       display: none;
-    }
-    .pm__strip > * {
-      flex: 0 0 calc((100% - var(--gap)) / 1.5);
-      scroll-snap-align: start;
     }
     .pm__datum--state,
     .pm__datum:last-child {
@@ -209,3 +284,22 @@ const data: [string, string][] = [
     }
   }
 </style>
+
+<script>
+  // Flechas del carrusel: avanzan de a una imagen; se apagan en los extremos. Deslizar funciona sin JS.
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? track.clientWidth;
+    const sync = () => {
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync, { passive: true });
+    sync();
+  });
+</script>

@@ -23,6 +23,8 @@ import { site, fmt } from "../data/site";
 
 const callTime = `${site.call.minutes} minutos`;
 const t = site.timing;
+/** El botón de toda la web: siempre a cotizar el proyecto (abre el formulario / la calculadora). */
+const CTA = "Quiero cotizar mi proyecto";
 
 export const meta = {
   homeTitle: `Proyecto y plano municipal de tu casa en barrio cerrado | ${site.brandFull}`,
@@ -36,12 +38,6 @@ export const header = {
   home: "Inicio",
 };
 
-/** "31K" (site.ts) → "31.000": la cifra completa en la celda de prueba. */
-const fullCount = (s: string) => {
-  const m = s.match(/^(\d+(?:,\d+)?)K$/i);
-  return m ? fmt(Math.round(parseFloat(m[1].replace(",", ".")) * 1000)) : s;
-};
-
 /**
  * El marco de la carátula (home): barra superior, rieles y barras de abajo. Los rótulos van en mono
  * mayúsculas (el CSS los pasa a mayúsculas: acá se escriben normal).
@@ -49,69 +45,53 @@ const fullCount = (s: string) => {
 export const frame = {
   navLabel: "Secciones",
   nav: [
+    { label: "Proyectos", href: "#casos" },
     { label: "Servicio", href: "#servicio" },
     { label: "Proceso", href: "#proceso" },
-    { label: "Casos", href: "#casos" },
     { label: "Preguntas", href: "#preguntas" },
   ],
-  navCta: "Calculá tu precio",
-  navCtaShort: "Precio",
-  /** Riel izquierdo (en el celular va al pie). */
+  navCta: "Cotizá tu proyecto",
+  navCtaShort: "Cotizar",
+  /** Riel izquierdo (solo desktop). */
   clock: "Hora local",
   clockZone: "Argentina",
   whatsapp: "WhatsApp",
   tiktok: "TikTok",
   place: `${site.base.locality}, ${site.base.partido}`,
   /** Riel derecho. */
-  right: [site.credential, `Trámite municipal hasta ${site.radiusKm} km`, "Planos a distancia: todo el país", `© ${site.brand}`],
+  right: [site.credential, "Zona sur y zona oeste del GBA", "Planos a distancia: todo el país", `© ${site.brand}`], // [CONFIRMAR] alcance (zona sur y oeste)
   /** Barra inferior (desktop): los rótulos del plano. Encabezan las filas de datos de cada caso. */
   bottom: ["Obra", "Ubicación", "Superficie", "Etapa", "Estado", "Profesional"],
   /** Barra fija del celular (aparece después del hero). */
-  mobileCta: "Calculá el precio de tus planos",
+  mobileCta: CTA,
 };
 
 export const hero = {
-  label: `${site.person} · ${site.credential}`,
+  /** Primero, a quién le habla (filtra). [CONFIRMAR] alcance: zona sur y zona oeste del GBA. */
+  label: "Solo si tenés lote en zona sur o zona oeste del GBA",
   /** Único H1 de la página. *…* = ladrillo. Corto: en el celular tiene que entrar con el video y el botón. */
-  h1: "Ya tenés el lote. Te falta *el proyecto que te deja construir*.",
-  sub: "Diseño tu casa, firmo el plano y lo presento en el barrio y en el municipio, hasta el cartel de obra.",
+  h1: "Te diseño la casa y *te la presento en el municipio*.",
+  sub: "Hago todo el proyecto: el diseño, los planos para construir y la carpeta municipal, hasta el cartel de obra.",
+  /**
+   * Garantía (debajo de la bajada). [CONFIRMAR] qué garantía da Hernán: hasta definirla, text vacío = no se
+   * muestra (en `npm run dev` se ve el lugar marcado).
+   */
+  guarantee: { tag: "Garantía", text: "", pending: "Garantía [CONFIRMAR con Hernán]" },
   /** Video (VSL, horizontal). Archivo y póster en site.ts → video. */
   video: {
     label: `Video de ${site.person}: cómo es el proyecto de tu casa`,
-    cue: "Mirá el video antes de agendar",
+    cue: "Mirá el video",
     play: "Reproducir el video con sonido",
-    pending: "Video de Hernán [PLACEHOLDER]",
+    /** Sin video cargado: el póster va sin texto (el lugar se ve como la pantalla de la lámina). */
+    pending: "",
     close: "Cerrar video",
     back: "Volver al video",
   },
-  ctaPrimary: "Calculá el precio de tus planos",
+  ctaPrimary: CTA,
   /** Línea en mono debajo de la celda CTA. */
-  ctaLine: "2 minutos · ves un rango en USD al terminar",
+  ctaLine: "2 minutos · ves el precio de tus planos al terminar",
   /** Etiqueta de la celda del video. */
   videoTag: "Video · Hernán te cuenta cómo trabaja",
-  /** Debajo del botón: baja el riesgo. El tercero solo va si la videollamada es sin costo (site.ts → call.free). */
-  ctaNotes: ["2 minutos", "Ves el precio de tus planos en pantalla", ...(site.call.free ? ["Videollamada sin costo"] : [])],
-  /** Datos de respaldo (el valor va grande, en Archivo ancha; la etiqueta, en mono). */
-  stats: [
-    { value: `+${site.stats.yearsOnSite}`, label: "años en obra" },
-    { value: `+${fmt(site.stats.m2Approved)} m²`, label: "aprobados en municipios" },
-    { value: `${site.stats.approvedPlans}`, label: "planos municipales aprobados" },
-  ],
-  /** Segunda línea del negocio: planos a distancia (link a la sección). */
-  remote: "¿Tu lote está en otra provincia o fuera del país?",
-  remoteLink: "También hago el proyecto a distancia",
-};
-
-/** Prueba en números (celdas debajo del hero): la cifra en mono ladrillo, la etiqueta en mono gris. */
-export const numbers = {
-  label: "Los números",
-  title: `Desde ${site.stats.projectsSince}, me dedico solo a proyectar.`,
-  items: [
-    { value: `+${site.stats.yearsOnSite}`, label: "años en obra" },
-    { value: `~${fmt(site.stats.m2Approved)} m²`, label: "aprobados en municipios" },
-    { value: `${site.stats.approvedPlans}`, label: "planos municipales aprobados" },
-    { value: fullCount(site.social.tiktok.followers), label: "seguidores en TikTok" },
-  ],
 };
 
 /** "¿Qué necesitás para poder construir?": la pregunta del que está por contratar. */
@@ -125,7 +105,7 @@ export const needs = {
     { n: "03", tag: "Obra", title: "Cartel de obra", text: "Con el permiso se coloca el cartel de obra. Ahí empieza la construcción." },
   ],
   note: "Para arrancar necesito la plancheta catastral o la escritura del lote, y tus referencias.",
-  cta: "Calculá el precio de tus planos",
+  cta: CTA,
 };
 
 /** Franja de redes (debajo del hero): seguidores por red. Las redes con URL en site.ts son links al perfil. */
@@ -140,52 +120,67 @@ export const social = {
   avatarAlt: `${site.person}, ${site.profession}`,
 };
 
-/** La videollamada: lo que se lleva la persona. Es la oferta de la web. */
-/** [FUERA DE LA HOME desde v2.0: la carátula no tiene esta sección. El copy queda por si vuelve.] */
+/**
+ * La videollamada: lo que se lleva la persona (la oferta de la web). Cinco cosas, cortas. La foto es la de
+ * perfil de Hernán en redes: src/assets/img/hernan-avatar.(jpg|png|webp) (cuadrada). Sin foto, el perfil de
+ * la marca.
+ */
 export const call = {
-  label: "El primer paso",
+  label: "La videollamada",
   h2: `En ${callTime} de videollamada *te llevás esto*.`,
-  sub: "Hablás conmigo, no con un vendedor ni con un robot. Miramos tu lote y la casa que querés, y pongo todo sobre la mesa.",
   items: [
-    { icon: "card", title: "El precio exacto de tu proyecto", text: "En el formulario ves el precio de referencia para tus m². En la videollamada, con tu lote y tu casa, te doy el número." },
-    { icon: "gate", title: "Qué necesitás para poder construir", text: "Qué pide tu barrio, qué pide tu municipio y en qué orden se presenta cada cosa." },
-    { icon: "receipt", title: "Todo lo que vas a pagar aparte", text: "Colegio, timbrado y derechos de construcción: cuáles te tocan y cómo se calculan en tu municipio." },
-    { icon: "screen", title: "Un proyecto parecido al tuyo, por dentro", text: "Te muestro el AutoCAD, los PDF y planos aprobados reales, para que veas qué vas a recibir." },
+    { title: "El precio exacto de tu proyecto", text: "Con tu lote y tu casa, el número final." },
+    { title: "Qué necesitás para poder construir", text: "Lo que pide tu barrio y lo que pide tu municipio." },
+    { title: "El paso a paso para construir", text: "Qué va primero, qué después y cuánto tarda cada cosa." },
+    { title: "Todos los costos aparte", text: "Colegio, timbrado y derechos de construcción de tu municipio." },
+    { title: "Cuánto te sale construirla", text: "Una estimación de la obra, para que sepas dónde estás parado." },
   ],
-  /** Ficha de la videollamada (rótulo). La fila de costo solo va si es sin costo (site.ts → call.free). */
-  card: {
-    tag: "Videollamada con Hernán",
-    host: `${site.person}`,
-    hostRole: site.profession,
-    you: "Vos",
-    screen: "Tu proyecto en pantalla",
-    rows: [
-      ["Duración", callTime],
-      ...(site.call.free ? [["Costo", "Sin costo"]] : []),
-      ["Con quién", "Con Hernán, en persona"],
-      ["Dónde", "Desde tu casa, por videollamada"],
-    ] as [string, string][],
-    partner: "Si deciden en pareja o en familia, conéctense juntos.",
-  },
-  /** Foto de Hernán para la ficha de la llamada: src/assets/img/hernan-llamada.(jpg|png|webp). Sin foto, el perfil de la marca. */
-  photo: "hernan-llamada",
-  photoAlt: `${site.person} en videollamada, con planos colgados atrás`,
-  cta: "Agendar mi videollamada",
-  ctaNote: "Primero respondés unas preguntas: 2 minutos, y ves el precio de tus planos.",
+  host: site.person,
+  hostRole: `${site.professionShort} · ${callTime}${site.call.free ? " · sin costo" : ""}`,
+  photo: "hernan-avatar",
+  photoAlt: `${site.person}, ${site.profession}`,
+  photoPending: "Foto de perfil de Hernán [PLACEHOLDER]: src/assets/img/hernan-avatar.jpg (cuadrada)",
+  cta: CTA,
 };
 
-/** [FUERA DE LA HOME desde v2.0: la carátula no tiene esta sección. El copy queda por si vuelve.] */
-export const problem = {
+/**
+ * "Lo caro no es el proyecto": los fundamentos económicos (copy adaptado de la web de Víctor Oropesa, con los
+ * datos de Hernán). Los números son de REFERENCIA hasta que Hernán los confirme ([CONFIRMAR]): site.ts no
+ * los tiene todavía, por eso viven acá.
+ */
+export const economics = {
   label: "Lo que nadie te dice",
   h2: "Lo caro no es el proyecto. Es *construir sin uno bueno*.",
-  points: [
-    { icon: "receipt", title: "Aparece algo más para pagar.", text: "Firmaste y después te enteraste del colegio, el timbrado y los derechos del municipio." },
-    { icon: "gate", title: "El barrio no te deja arrancar.", text: "En un barrio cerrado, sin plano aprobado no te dejan poner un ladrillo." },
-    { icon: "ruler", title: "Lo construido no coincide con el plano.", text: "Unos metros de más sin avisar aparecen en la inspección municipal. Y se pagan." },
-    { icon: "crack", title: "Firmó cualquiera y construyó cualquiera.", text: "Rajaduras, filtraciones y humedad: pasa cuando el que firma no sabe cómo se construye." },
+  /** La cota: qué parte de lo que vas a invertir es el proyecto. */
+  share: {
+    tag: "Ejemplo de referencia · casa de 200 m² en barrio cerrado", // [CONFIRMAR] ejemplo
+    pct: 4, // [CONFIRMAR] % del proyecto completo sobre la inversión total (referencia)
+    big: "~4 %", // [CONFIRMAR]
+    text: "de lo que vas a invertir en tu casa es el proyecto. Y es lo que más pesa en cómo queda.",
+    project: "Proyecto completo",
+    build: "La obra",
+    total: "Lo que invertís en tu casa",
+  },
+  /** Lo que te devuelve (valores de referencia, siempre con "hasta"). [CONFIRMAR] con datos de Hernán. */
+  returnsTag: "Lo que te devuelve",
+  returns: [
+    { dir: "up", value: "15 %", metric: "Valor de tu casa", title: "Tu casa vale más", text: "No vendés metros, vendés una casa bien pensada. Se vende y se alquila mejor." }, // [CONFIRMAR]
+    { dir: "down", value: "10 %", metric: "Costo de obra", title: "Ahorrás en obra", text: "Comprás el material justo y no rompés lo que ya construiste para corregir." }, // [CONFIRMAR]
+    { dir: "down", value: "20 %", metric: "Tiempo de obra", title: "Construís más rápido", text: "El que construye no improvisa ni te espera para decidir: sigue el plano." }, // [CONFIRMAR]
+  ] as { dir: "up" | "down"; value: string; metric: string; title: string; text: string }[],
+  upTo: "hasta",
+  /** Sin un proyecto bueno → con proyecto. */
+  without: "Sin un proyecto bueno",
+  with: "Con proyecto",
+  rows: [
+    { without: "No sabés cuánto vas a gastar: cada uno te da un número y el presupuesto se estira.", with: "Sabés qué comprar y cuánto, antes de empezar." },
+    { without: "El barrio no te deja arrancar sin un plano aprobado.", with: "Llegás con el anteproyecto aprobado por el barrio." },
+    { without: "Aparece algo más para pagar: colegio, timbrado, derechos.", with: "Conocés todos los costos aparte antes de firmar." },
+    { without: "Lo construido no coincide con el plano: sale en la inspección y se paga.", with: "Se construye lo que se aprobó." },
+    { without: "El que construye improvisa: rajaduras, humedad, metros perdidos.", with: "Cada decisión está en el plano, firmado por alguien que sabe construir." },
   ],
-  closing: "Todo eso se sabe y se evita **antes de empezar**: con un proyecto completo y un profesional que firma y responde por él.",
-  cta: "Quiero empezar bien",
+  closing: "Todo esto tiene una misma solución: *construir con un proyecto completo*.",
+  cta: CTA,
 };
 
 export const stages = {
@@ -265,7 +260,7 @@ export const stages = {
   ],
   /** Título del desplegable con el paso a paso completo (process.steps). */
   stepsTitle: "Ver el paso a paso completo",
-  cta: "Calculá el precio de tus planos",
+  cta: CTA,
 };
 
 /** Paso a paso (desplegable dentro de "El servicio"; también alimenta el JSON-LD HowTo y llms.txt). */
@@ -280,7 +275,7 @@ export const process = {
     { n: "04", tag: `${site.corrections} correcciones incluidas`, title: "Tus audios o marcas", text: "Me devolvés audios o marcas en el PDF y ajustamos. Normalmente son 2 o 3 cambios de fondo." },
     { n: "05", tag: t.municipio, title: "Barrio, municipio y cartel", text: "Presento en el barrio y después en el municipio, hasta el permiso y el cartel de obra." },
   ],
-  cta: "Calculá el precio de tus planos",
+  cta: CTA,
   steps: [
     { icon: "form", title: "Completás el formulario", text: "Me contás de tu lote y de la casa que querés. Al final ves el precio de tu proyecto.", time: "2 minutos" },
     { icon: "video", title: "Videollamada conmigo", text: "Elegís día y hora. Repasamos tu caso, qué necesitás para construir y qué vas a pagar aparte.", time: callTime },
@@ -299,8 +294,8 @@ export const process = {
 };
 
 export const projects = {
-  label: "Casos",
-  h2: "Lo que muestro es *mío*.",
+  label: "Proyectos",
+  h2: "Proyectos *que hice*.",
   sub: "Proyectos donde soy el profesional, con el estado real de cada uno. Nada de fotos de casas de otros.",
   /**
    * Fichas. Las imágenes NO se cargan acá: se suben a src/assets/img/ como proyecto-<key>-1.jpg,
@@ -360,8 +355,10 @@ export const projects = {
   caseTag: "Caso",
   /** Tira de imágenes: 5 renders + la celda "Quiero algo así" (abre el formulario con data-cta="caso-<key>"). */
   stripSlots: 5,
-  stripCta: "Quiero algo así",
+  stripCta: "Quiero cotizar algo así",
   stripCtaNote: "Un proyecto como este",
+  /** Carrusel de imágenes de cada proyecto (placeholder mientras no estén los renders). */
+  carousel: { prev: "Imagen anterior", next: "Imagen siguiente", label: "Imágenes de {nombre}", slot: "Imagen {n} de {total}" },
   /** Texto alternativo de las imágenes de cada ficha ({titulo}, {lugar}, {n}). */
   imageAlt: "{titulo} en {lugar}: imagen {n} del proyecto de Hernán Rotela Báez",
   /** Planos municipales aprobados (carátulas): src/assets/img/aprobado-1.jpg, aprobado-2.jpg… Sin imágenes no se muestra. */
@@ -376,7 +373,7 @@ export const projects = {
     title: "De pileta y quincho a tres unidades.",
     text: "Un cliente no sabía qué hacer con su lote: pensaba en pileta y quincho para alquilar. Le propuse una vivienda multifamiliar de 3 unidades funcionales, para dividirlas y disponer de cada una. Hoy está en construcción.",
   },
-  cta: "Quiero un proyecto así",
+  cta: CTA,
 };
 
 export const testimonial = {
@@ -399,20 +396,22 @@ export const testimonial = {
       mark: "me tuviste paciencia, respondiste todas mis dudas",
       /** Fragmento corto para la celda grande (palabras textuales del audio; […] = se saltea una parte). */
       quote: "El proyecto me encanta cómo quedó […] me tuviste paciencia, respondiste todas mis dudas.",
-      /** Audio original (public/audio/…): si existe, se muestra el reproductor. [COMPLETAR] */
-      audio: "",
-      /** [CONFIRMAR] autorización de Giselle: hasta tenerla no se publica (en `npm run dev` se ve marcado). */
-      publish: false,
+      /** Audio original de WhatsApp: se sube a public/ con este nombre y aparece el botón para escucharlo. [COMPLETAR] */
+      audio: "/audio/giselle.mp3",
+      /** Franco pidió publicarlo. [CONFIRMAR] autorización de Giselle. */
+      publish: true,
     },
     // [PLACEHOLDER] más testimonios reales: con publish: false no se muestran.
     { key: "pendiente", name: "[PLACEHOLDER]", detail: "", source: "", text: "Testimonio real pendiente.", mark: "", quote: "", audio: "", publish: false },
   ],
-  audioPending: "Audio de WhatsApp [PLACEHOLDER]: subir a public/audio/ y cargarlo en testimonial.items[].audio",
+  audioPending: "Audio de WhatsApp [PLACEHOLDER]: subir el archivo a public/audio/giselle.mp3",
+  audioPlay: "Escuchar el audio",
+  audioPause: "Pausar el audio",
   audioLabel: "Escuchar el audio",
   captureAlt: "Captura del mensaje de {nombre} a Hernán por WhatsApp",
   photoAlt: "{nombre}, clienta de Hernán Rotela Báez",
   note: "Así terminó el proyecto de Giselle: de cero al cartel de obra.",
-  cta: "Quiero empezar mi proyecto",
+  cta: CTA,
 };
 
 export const about = {
@@ -448,9 +447,10 @@ export const about = {
   photoAlt: "Hernán Rotela Báez en su oficina, con planos colgados atrás",
   photoTag: `${site.person} · ${site.professionShort}`,
   note: "En la videollamada hablás conmigo, no con un vendedor.",
-  cta: "Quiero hablar con Hernán",
+  cta: CTA,
 };
 
+/** [FUERA DE LA HOME desde v2.1: Franco pidió sacar "Lo que pagás". Los costos aparte se cuentan en la videollamada y en las preguntas.] */
 export const costs = {
   label: "Lo que pagás aparte",
   h2: "¿Hay que pagar *algo más*?",
@@ -496,7 +496,7 @@ export const fit = {
     "Necesitás regularizar o medir algo ya construido.",
   ],
   note: "Si es para vos, en 2 minutos ves el precio de tus planos.",
-  cta: "Es para mí: ver mi precio",
+  cta: CTA,
 };
 
 /** "¿Tu caso es otro?": dos tarjetas (todavía sin lote / lote lejos). */
@@ -541,13 +541,16 @@ export const remote = {
 };
 
 /** El cierre (grafito con el degradé ladrillo, después de las preguntas): vuelve a vender la videollamada. */
+/** El cierre: la última celda de la página (no hay pie). Vuelve a vender la videollamada y a cotizar. */
 export const closing = {
   label: "El próximo paso",
   h2: "Antes de poner un ladrillo, *hablemos de tu casa*.",
-  items: ["El precio exacto de tu proyecto", "Qué necesitás para construir en tu lote", "Lo que vas a pagar aparte, antes de firmar"],
-  lead: "En la videollamada con Hernán te llevás:",
-  cta: "Calculá el precio de tus planos",
-  note: `${site.call.minutes} minutos${site.call.free ? " · sin costo" : ""} · con Hernán`,
+  lead: `En ${callTime} de videollamada con Hernán te llevás:`,
+  /** Lo mismo que la sección de la videollamada (call.items): el precio de construirla incluido. */
+  items: call.items.map((i) => i.title),
+  cta: CTA,
+  note: `2 minutos para cotizar · ${callTime}${site.call.free ? " sin costo" : ""} con Hernán`,
+  privacy: "Política de privacidad",
 };
 
 const plan = (k: keyof typeof site.paymentPlans) => site.paymentPlans[k].map((p) => `${p.pct} % ${p.when}`).join(", ");
@@ -556,7 +559,7 @@ export const faq = {
   label: "Preguntas frecuentes",
   h2: "Lo que me preguntan *antes de contratar*",
   note: "¿Te quedó otra duda? Me la hacés en la videollamada.",
-  cta: "Calculá el precio de tus planos",
+  cta: CTA,
   items: [
     {
       q: "¿Qué necesito para poder construir?",
@@ -617,14 +620,14 @@ export const form = {
   /** Título del formulario (también arriba de cada pregunta en el pop-up). */
   h2: "Cotizá tu proyecto",
   /** Debajo del título mientras responde (en la primera pantalla no va: ya lo dice intro.text). */
-  sub: "Al terminar vas a ver el precio de tus planos.",
+  sub: "Al final ves el precio de tus planos.",
   /**
    * Primera pantalla: título (= h2), lead, texto y "Empezar". En text, *…*: el primero en negrita, el
    * segundo en ladrillo.
    */
   intro: {
-    lead: "Antes de agendar, respondé unas preguntas rápidas.",
-    text: "Te toma *2 minutos* y ves *el precio de tus planos en pantalla*.",
+    lead: "Respondé unas preguntas rápidas.",
+    text: "Te toma *2 minutos* y al final ves *el precio de tus planos*.",
     start: "Empezar",
     tag: "USD ?",
   },
@@ -654,7 +657,7 @@ export const form = {
     avatarAlt: `${site.person}`,
     /** Solo para lectores de pantalla (a la vista, la lista va directo debajo del título). */
     lead: "En la videollamada Hernán te da:",
-    takeaways: ["El precio exacto de tu proyecto", "Qué necesitás para construir en tu lote", "Lo que vas a pagar aparte, antes de firmar"],
+    takeaways: ["El precio exacto de tu proyecto", "Qué necesitás para construir", "El paso a paso", "Los costos aparte", "Cuánto te sale construirla"],
     /** Si en "¿Quién decide?" eligió pareja o familia. */
     partner: { "Con mi pareja": "Si deciden en pareja, conéctense los dos.", "Con mi familia": "Si deciden en familia, conéctense juntos." } as Record<string, string>,
   },
@@ -678,7 +681,7 @@ export const form = {
     countryCode: "Código de país",
     honeypot: "No completes este campo",
   },
-  contactLead: "¡Buenísimo! Dejá tus datos y te mostramos el precio de tus planos en pantalla.",
+  contactLead: "Dejá tus datos y te mostramos el precio de tus planos.",
   submit: "Ver el precio de mis planos",
   /** Debajo del botón (texto chico). Va a GHL como consentimiento_whatsapp=true con fecha y hora de Argentina. */
   consent: "Al enviar, aceptás que te contactemos por WhatsApp.",

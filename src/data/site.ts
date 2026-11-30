@@ -13,8 +13,9 @@
  *  Lista de pendientes:  npm run pendientes
  *
  *  Reglas de identidad (no negociables):
- *   - Hernán es Maestro Mayor de Obras (M.M.O.) matriculado. NUNCA "arquitecto", "Arq.", "estudio de
- *     arquitectura" ni "despacho".
+ *   - El título profesional NO va en la web (ni "Maestro Mayor de Obras" ni "M.M.O."): Hernán vende su
+ *     servicio y su marca, que hoy es un equipo (audio del 2026-11-30). Y NUNCA "arquitecto", "Arq.",
+ *     "estudio de arquitectura" ni "despacho" para él.
  *   - Sin número de matrícula ni colegio en ningún lado (copy, JSON-LD, footer).
  *   - Solo material propio (renders, planos, obras donde él es el profesional).
  * ============================================================================
@@ -31,10 +32,13 @@ export const site = {
   person: "Hernán Rotela Báez",
   personLegal: "Edgar Hernán Rotela Báez",
   firstName: "Hernán",
-  /** Título profesional. Nunca "arquitecto". */
-  profession: "Maestro Mayor de Obras",
-  professionShort: "M.M.O.",
-  credential: "Maestro Mayor de Obras matriculado",
+  /**
+   * Cómo se presenta (en vez del título, que no va en la web: pedido de Hernán). Describe el servicio, no la
+   * profesión. Nunca "arquitecto".
+   */
+  role: "Proyecto y plano municipal de tu casa",
+  /** El equipo (Hernán, audio del 2026-11-30: "ya tengo dos arquitectos que trabajan conmigo"). */
+  team: "un equipo que suma dos arquitectos",
   /** Bajada de marca (frase de Hernán). */
   tagline: "Construyo tu hogar desde mi experiencia en obra y como profesional.",
   /** Frase suya para "Quién soy". */

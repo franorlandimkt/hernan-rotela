@@ -1,6 +1,6 @@
 # HABITAR · Rotela Báez — web de conversión
 
-Web estática en **Astro 5** de Hernán Rotela Báez, Maestro Mayor de Obras matriculado (El Jagüel, Esteban Echeverría). Vende el proyecto de casas (sobre todo en barrios cerrados) en tres etapas, con plano municipal y dirección de obra hasta 150 km, y planos a distancia para todo el país. Lleva al formulario de calificación → precio de los planos en pantalla → videollamada agendada con Hernán.
+Web estática en **Astro 5** de Hernán Rotela Báez y su equipo (marca HABITAR, El Jagüel, Esteban Echeverría). Vende el proyecto de casas (sobre todo en barrios cerrados) en tres etapas, con plano municipal y dirección de obra hasta 150 km, y planos a distancia para todo el país. Lleva al formulario de calificación → precio de los planos en pantalla → videollamada agendada con Hernán.
 
 Funciones de Netlify: `submit-lead` (Google Sheets + API de conversiones de Meta), `ghl-lead` (Go High Level) y `ghl-booking` (agenda).
 

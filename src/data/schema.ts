@@ -1,7 +1,8 @@
 /**
  * Datos estructurados JSON-LD (@graph) de la home. Todo sale de site.ts y del copy: si cambia un dato,
  * cambia acá solo.
- *  - Hernán es Maestro Mayor de Obras: nunca "arquitecto" ni "Arq.". Sin número de matrícula ni colegio.
+ *  - Sin el título profesional (pedido de Hernán: se vende el servicio y la marca). Nunca "arquitecto" ni
+ *    "Arq." para él. Sin número de matrícula ni colegio.
  *  - Sin precios (no se ven en el HTML de la página: el precio sale en el formulario).
  *  - NO incluir Review ni AggregateRating hasta tener reseñas públicas verificables.
  */
@@ -31,7 +32,7 @@ export function homeSchema({ title, description }: { title: string; description:
     url: u("/"),
     logo: { "@type": "ImageObject", url: u("/brand/habitar-logo.png"), width: 954, height: 192 },
     image: u(site.ogImage),
-    description: `${site.person}, ${site.credential}. Proyecto de viviendas (anteproyecto, proyecto ejecutivo, plano municipal y tramitación) y dirección de obra en barrios cerrados del GBA. Planos a distancia para todo el país.`,
+    description: `${site.brandFull}: ${site.person} y ${site.team}. Proyecto de viviendas (anteproyecto, proyecto ejecutivo, plano municipal y tramitación) y dirección de obra en barrios cerrados del GBA. Planos a distancia para todo el país.`,
     slogan: site.tagline,
     ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
     ...(site.email ? { email: site.email } : {}),
@@ -48,8 +49,6 @@ export function homeSchema({ title, description }: { title: string; description:
     "@type": "Person",
     "@id": u("/#hernan"),
     name: site.person,
-    jobTitle: site.profession,
-    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "Título profesional matriculado", name: site.profession },
     worksFor: { "@id": u("/#org") },
     homeLocation: { "@type": "Place", name: `${base.locality}, ${base.partido}, ${base.region}` },
     knowsAbout: ["Proyecto de viviendas", "Plano municipal", "Tramitación municipal", "Dirección de obra", "Casas en barrios cerrados", "Proyecto ejecutivo", "Plano de estructura", "Instalación sanitaria", "Instalación eléctrica"],

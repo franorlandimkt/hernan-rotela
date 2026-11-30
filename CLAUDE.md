@@ -1,6 +1,6 @@
 # HABITAR · Rotela Báez — reglas del proyecto
 
-Web de conversión de **Edgar Hernán Rotela Báez, Maestro Mayor de Obras matriculado** (marca HABITAR, base en El Jagüel, Esteban Echeverría). Cliente objetivo: familias que van a construir su casa, sobre todo en **barrio cerrado** (después lote urbano y multifamiliar); segunda línea: planos a distancia para todo el país y el exterior. Tráfico: pauta de Meta y TikTok orgánico. Objetivo: que completen el formulario de calificación → ven el precio de los planos → agendan la videollamada con Hernán. La web también es respaldo de credibilidad (sus redes de Instagram y Facebook están casi vacías).
+Web de conversión de **Edgar Hernán Rotela Báez** y su equipo (marca HABITAR, base en El Jagüel, Esteban Echeverría; es Maestro Mayor de Obras, pero el título no va en la web). Cliente objetivo: familias que van a construir su casa, sobre todo en **barrio cerrado** (después lote urbano y multifamiliar); segunda línea: planos a distancia para todo el país y el exterior. Tráfico: pauta de Meta y TikTok orgánico. Objetivo: que completen el formulario de calificación → ven el precio de los planos → agendan la videollamada con Hernán. La web también es respaldo de credibilidad (sus redes de Instagram y Facebook están casi vacías).
 
 Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorlandimkt/oropesarq`), para mantener las dos igual. Manual de marca: design system "HABITAR — manual de marca" (claude.ai).
 
@@ -35,7 +35,8 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 | Blog | `src/content/blog/*.md` (`draft: true` = no se publica) |
 
 ## Reglas de identidad (no negociables)
-- Hernán es **Maestro Mayor de Obras (M.M.O.) matriculado**. NUNCA "arquitecto", "Arq.", "estudio de arquitectura" ni "despacho": ni en copy, ni en meta tags, JSON-LD, `llms.txt`, blog o alt de imágenes.
+- **El título profesional no va en la web** (ni "Maestro Mayor de Obras" ni "M.M.O.", tampoco en el logo, JSON-LD, `llms.txt`, blog o alt). Pedido de Hernán (audio del 2026-11-30): vende su servicio y su marca, no el título; hoy trabaja con un equipo (dos arquitectos), y algunos clientes desconfían o creen que tiene que cobrar menos. Se presenta con la marca y el servicio (`site.role`, `site.team`).
+- Para él, NUNCA "arquitecto", "Arq.", "estudio de arquitectura" ni "despacho". El equipo sí puede decir que suma arquitectos (`site.team`), sin cargarle ese título a Hernán.
 - **Sin número de matrícula ni colegio** en ningún lado.
 - **Solo material propio**: renders, planos y obras donde él es el profesional. Nunca fotos de stock ni trabajos de terceros. Si hay duda, `[CONFIRMAR]` y no se publica. No hay obra 100 % terminada proyectada por él: no escribir "obras terminadas".
 - **No prometer lo que no controla**: plazos del municipio (2 a 7 meses), aprobación del barrio, costo de obra.

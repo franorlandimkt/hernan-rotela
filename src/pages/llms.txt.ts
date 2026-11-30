@@ -4,17 +4,17 @@ import { site, socialList, fmt } from "../data/site";
 import { stages, process, faq, costs } from "../content/landing";
 
 // /llms.txt — resumen en markdown para IAs (GEO/AEO). Se genera desde site.ts y el copy: mismo nombre,
-// título y datos que la web y el JSON-LD (consistencia de entidad). Siempre "Maestro Mayor de Obras" (ver CLAUDE.md, reglas de identidad).
+// título y datos que la web y el JSON-LD (consistencia de entidad). Sin el título profesional (ver CLAUDE.md, reglas de identidad).
 // Nada interno (tarifa mínima, facturación, criterios comerciales) va acá.
 export const GET: APIRoute = async () => {
   const posts = (await getCollection("blog")).filter((p) => !p.data.draft).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
   const nets = socialList();
   const md = `# ${site.brandFull}
 
-> ${site.person} es ${site.credential}. Trabaja desde ${site.base.locality}, ${site.base.partido} (${site.base.regionLabel}, provincia de ${site.base.region}, Argentina). Hace el proyecto de viviendas unifamiliares y multifamiliares en tres etapas (anteproyecto, proyecto ejecutivo y plano municipal con tramitación) y dirección de obra, sobre todo de casas en barrios cerrados. El plano municipal y la dirección de obra, hasta ${site.radiusKm} km de ${site.base.locality}; el anteproyecto y el proyecto ejecutivo, a distancia para todo el país y el exterior.
+> ${site.person} dirige ${site.brandFull}, ${site.team}. Trabaja desde ${site.base.locality}, ${site.base.partido} (${site.base.regionLabel}, provincia de ${site.base.region}, Argentina). Hace el proyecto de viviendas unifamiliares y multifamiliares en tres etapas (anteproyecto, proyecto ejecutivo y plano municipal con tramitación) y dirección de obra, sobre todo de casas en barrios cerrados. El plano municipal y la dirección de obra, hasta ${site.radiusKm} km de ${site.base.locality}; el anteproyecto y el proyecto ejecutivo, a distancia para todo el país y el exterior.
 
 ## Datos clave
-- Profesional: ${site.person}, ${site.credential}
+- Responsable: ${site.person} (${site.brandFull})
 - Marca: ${site.brandFull}
 - Base: ${site.base.locality}, ${site.base.partido}, ${site.base.region}, Argentina
 - Más de ${site.stats.yearsOnSite} años en obra (albañilería, electricidad, durlock, capataz) y más de ${site.stats.yearsProjects} años haciendo proyectos

@@ -29,7 +29,7 @@ const schema = {
   keywords: post.data.keywords.join(", "),
   mainEntityOfPage: `${site.url}${path}`,
   image: `${site.url}${site.ogImage}`,
-  author: { "@type": "Person", "@id": `${site.url}/#hernan`, name: site.person, jobTitle: site.profession },
+  author: { "@type": "Person", "@id": `${site.url}/#hernan`, name: site.person },
   publisher: { "@type": "Organization", "@id": `${site.url}/#org`, name: site.brandFull, logo: { "@type": "ImageObject", url: `${site.url}/brand/habitar-logo.png` } },
 };
 ---

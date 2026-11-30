@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30 — v3.0.2 (sin el título profesional: se vende el servicio y la marca)
+- Por qué: Hernán (audio del 2026-11-30) no quiere que figure "M.M.O." / "Maestro Mayor de Obras": vende su servicio y su marca, no el título; hoy trabaja con un equipo (dos arquitectos), y hay clientes que desconfían o creen que un M.M.O. tiene que cobrar menos.
+- **Fuera el título de toda la web**: logo (se borró "· M.M.O." de los SVG horizontales; queda "ROTELA BÁEZ"), la videollamada ("HABITAR · 30 minutos · sin costo"), la foto de Quién soy, la agenda del formulario, la meta descripción, la imagen para compartir (`og.png`, regenerada con `npm run placeholders`, igual que `habitar-logo.png` y los íconos), el JSON-LD (sin `jobTitle` ni `hasCredential`), `llms.txt`, el blog y el pie de blog/privacidad.
+- **En su lugar, la marca y el servicio**: `site.role` ("Proyecto y plano municipal de tu casa") y `site.team` ("un equipo que suma dos arquitectos"). Quién soy: "Desde 2021 me dedico solo a proyectar, hoy con un equipo que suma dos arquitectos. Diseñamos cada casa sabiendo cómo se construye." FAQ "¿Qué firmás?" sin el título.
+- Reglas de identidad al día (`CLAUDE.md`, `site.ts`, `landing.ts`, `schema.ts`): el título no va; para Hernán sigue NUNCA "arquitecto".
+- No cambia: formulario, precios, tracking, funciones. Tests 59/59; ninguna página publicada dice "M.M.O." ni "Maestro Mayor".
+
 ## 2026-11-30 — v3.0.1 (foto de perfil de Hernán)
 - Por qué: Franco pasó la foto de perfil de Hernán y pidió la cara más zoomeada.
 - `src/assets/img/hernan-avatar.jpg`: recorte cuadrado de 600 px centrado en la cara (de la foto vertical que pasó Franco). Aparece en La videollamada; el círculo pasa de 72 a 88 px en el celular y 112 px en desktop para que se le vea la cara.

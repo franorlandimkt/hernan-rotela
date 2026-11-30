@@ -50,7 +50,7 @@ background-image:linear-gradient(to right,#2a2827 1px,transparent 1px),linear-gr
 .c{position:absolute;left:72px;bottom:104px;width:300px;height:12px;color:#D63A1F}
 .c:before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:currentColor}
 </style></head><body><img class="l" src="${logo}"><div class="t">Tu casa en barrio cerrado, proyectada por alguien que <b>sabe construirla</b>.</div>
-<div class="c"></div><div class="m">Hernán Rotela Báez · Maestro Mayor de Obras</div></body></html>`;
+<div class="c"></div><div class="m">Hernán Rotela Báez · Proyecto y plano municipal de tu casa</div></body></html>`;
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.setContent(html, { waitUntil: "load" });

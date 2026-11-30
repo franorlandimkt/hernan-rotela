@@ -3,7 +3,7 @@ title: "Qué necesitás para construir tu casa en un barrio cerrado"
 description: "Primero aprueba el barrio, después el municipio. Qué papeles hacen falta, en qué orden y qué no depende de vos (ni de mí)."
 pubDate: 2026-11-25
 draft: true
-keywords: ["construir en barrio cerrado", "aprobación del barrio", "plano municipal", "permiso de obra", "maestro mayor de obras"]
+keywords: ["construir en barrio cerrado", "aprobación del barrio", "plano municipal", "permiso de obra"]
 ---
 
 La pregunta que más me hacen los que ya están por contratar es esta: **¿qué necesito para poder construir?** La respuesta corta: un proyecto aprobado. En un barrio cerrado, aprobado dos veces.

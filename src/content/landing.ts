@@ -5,7 +5,8 @@
  *  Cambiar textos acá NUNCA requiere tocar componentes.
  *  Voz (manual HABITAR, sección 7): Hernán habla en primera persona, en voseo, directo, con opinión y con
  *  datos. El formulario habla de él en tercera persona ("agendá tu videollamada con Hernán").
- *  - Nunca "arquitecto", "Arq.", "estudio" ni "despacho": es Maestro Mayor de Obras.
+ *  - Sin el título profesional (ni "Maestro Mayor de Obras" ni "M.M.O."): se vende el servicio y la marca
+ *    (pedido de Hernán). Y nunca "arquitecto", "Arq.", "estudio" ni "despacho" para él.
  *  - Nunca prometer lo que no controla: plazos del municipio, aprobación del barrio, costo de obra.
  *  - Nada de "sueño", "calidad", "compromiso" o "excelencia" sin un hecho atrás. Sin emojis.
  *  Títulos: lo que va entre *asteriscos* va en ladrillo (solo títulos grandes, ≥24 px). **dobles** = negrita.
@@ -28,8 +29,8 @@ const CTA = "Quiero cotizar mi proyecto";
 
 export const meta = {
   homeTitle: `Proyecto y plano municipal de tu casa en barrio cerrado | ${site.brandFull}`,
-  homeDescription: `${site.person}, ${site.credential}: proyecto, plano municipal y dirección de obra de casas en barrios cerrados del GBA. Planos a distancia para todo el país.`,
-  ogAlt: `${site.brandFull} · ${site.profession}`,
+  homeDescription: `${site.person} y su equipo: proyecto, plano municipal y dirección de obra de casas en barrios cerrados del GBA. Planos a distancia para todo el país.`,
+  ogAlt: `${site.brandFull} · ${site.role}`,
 };
 
 export const header = {
@@ -59,7 +60,7 @@ export const frame = {
   tiktok: "TikTok",
   place: `${site.base.locality}, ${site.base.partido}`,
   /** Riel derecho. */
-  right: [site.credential, "Zona sur y zona oeste del GBA", "Planos a distancia: todo el país", `© ${site.brand}`], // [CONFIRMAR] alcance (zona sur y oeste)
+  right: [site.role, "Zona sur y zona oeste del GBA", "Planos a distancia: todo el país", `© ${site.brand}`], // [CONFIRMAR] alcance (zona sur y oeste)
   /** Barra inferior (desktop): los rótulos del plano. Encabezan las filas de datos de cada caso. */
   bottom: ["Obra", "Ubicación", "Superficie", "Etapa", "Estado", "Profesional"],
   /** Barra fija del celular (aparece después del hero). */
@@ -114,7 +115,7 @@ export const social = {
   profile: "Ver el perfil",
   /** Orden de las redes en la franja (claves de site.ts → social). */
   networks: ["tiktok", "facebook", "instagram", "youtube"] as const,
-  avatarAlt: `${site.person}, ${site.profession}`,
+  avatarAlt: `${site.person}, de ${site.brand}`,
 };
 
 /**
@@ -132,9 +133,9 @@ export const call = {
     { title: "Cuánto te sale construirla", text: "Una estimación de la obra, para que sepas dónde estás parado." },
   ],
   host: site.person,
-  hostRole: `${site.professionShort} · ${callTime}${site.call.free ? " · sin costo" : ""}`,
+  hostRole: `${site.brand} · ${callTime}${site.call.free ? " · sin costo" : ""}`,
   photo: "hernan-avatar",
-  photoAlt: `${site.person}, ${site.profession}`,
+  photoAlt: `${site.person}, de ${site.brand}`,
   photoPending: "Foto de perfil de Hernán: src/assets/img/hernan-avatar.jpg (cuadrada)",
   cta: CTA,
 };
@@ -431,14 +432,14 @@ export const about = {
     { when: "A los 6 años", title: "Una carpa en el lote", text: "Llegamos de Paraguay a Buenos Aires. Vivíamos en una carpa mientras mi papá, albañil toda la vida, levantaba la casita. Una noche pateé la vela que la iluminaba y la prendí fuego." },
     { when: "De chico", title: "Ladrillos antes que recreos", text: "Nadie me pidió ayuda: empecé pasándole material. Faltaba a la escuela para ir a la obra y, cuando vio que ya era útil, me empezó a pagar." },
     { when: "De grande", title: "Obra de día, estudio de noche", text: "Volvía de la obra y estudiaba hasta la madrugada. Pasé por una oficina técnica y aprendí electricidad, durlock, a ser capataz: la mayoría de los oficios." },
-    { when: `Desde ${site.stats.projectsSince}`, title: "Solo proyectos", text: `Me matriculé como ${site.profession} y dejé la obra para dedicarme a proyectar y construir los proyectos de mis clientes.` },
+    { when: `Desde ${site.stats.projectsSince}`, title: "Solo proyectos", text: "Dejé la obra para dedicarme a proyectar y construir los proyectos de mis clientes. Hoy lo hago con mi equipo." },
   ],
   quote: site.motto,
   /** Versión corta de la historia (celda de 3 columnas, primera persona). */
   story: [
     "Llegamos de Paraguay cuando yo tenía 6 años. Vivíamos en una carpa mientras mi papá, albañil toda la vida, levantaba la casita.",
     "Empecé pasándole ladrillos. Aprendí electricidad, durlock, a ser capataz: volvía de la obra y estudiaba hasta la madrugada.",
-    `Desde ${site.stats.projectsSince} me dedico solo a proyectar, como ${site.credential}. Diseño cada casa sabiendo cómo se construye.`,
+    `Desde ${site.stats.projectsSince} me dedico solo a proyectar, hoy con ${site.team}. Diseñamos cada casa sabiendo cómo se construye.`,
   ],
   photoPending: "Foto de Hernán [PLACEHOLDER]: src/assets/img/hernan.jpg (vertical 4:5)",
   counters: [
@@ -446,12 +447,12 @@ export const about = {
     { value: site.stats.yearsProjects, prefix: "+", suffix: "", label: "años haciendo proyectos" },
     { value: site.stats.m2Approved, prefix: "+", suffix: " m²", label: "de casas aprobadas" },
   ] as { value: number; prefix?: string; suffix: string; label: string }[],
-  /** Equipo. [CONFIRMAR] composición del equipo con Hernán (el brief da dos versiones). */
-  team: "Trabajo con un equipo de dibujantes y profesionales externos (agrimensores, calculistas). Las consultas las atiendo yo.",
+  /** Equipo (Hernán, audio del 2026-11-30). */
+  team: `Hoy somos ${site.team}, más profesionales externos (agrimensores, calculistas). Las consultas las atiendo yo.`,
   /** Foto de Hernán con los planos de fondo: src/assets/img/hernan.(jpg|png|webp). Sin foto va la frase sola. [PLACEHOLDER] */
   photo: "hernan",
   photoAlt: "Hernán Rotela Báez en su oficina, con planos colgados atrás",
-  photoTag: `${site.person} · ${site.professionShort}`,
+  photoTag: `${site.person} · ${site.brand}`,
   cta: CTA,
 };
 
@@ -581,7 +582,7 @@ export const faq = {
     },
     {
       q: "¿Qué firmás?",
-      a: `Firmo el proyecto como ${site.credential}, presento el plano municipal y, si me contratás, la dirección de obra. Cuando el proyecto lo necesita, trabajo con agrimensores y calculistas.`, // [CONFIRMAR] qué no firma
+      a: "Firmo el proyecto, presento el plano municipal y, si me contratás, la dirección de obra. Cuando el proyecto lo necesita, trabajo con agrimensores y calculistas.", // [CONFIRMAR] qué no firma
     },
     {
       q: "¿Por qué no le pido el plano al albañil o a alguien que cobra menos?",
@@ -654,7 +655,7 @@ export const form = {
     title: "Para saber el precio exacto, agendá tu videollamada con Hernán",
     /** Junto a la foto: datos en una línea separados por " · " (site.ts). */
     hostStats: [`+${site.stats.yearsOnSite} años en obra`, `${site.social.tiktok.followers} en TikTok`],
-    hostName: `${site.person}, ${site.professionShort}`,
+    hostName: `${site.person} · ${site.brand}`,
     /** Foto de perfil de Hernán (copia chica de src/assets/img/hernan-avatar.jpg, 192 px). */
     avatar: "/img/hernan-avatar.jpg",
     avatarAlt: `${site.person}`,
@@ -823,12 +824,12 @@ export const footer = {
 /** Blog (índice y artículos). Los borradores (draft: true) no se publican. */
 export const blog = {
   title: `Guías para construir tu casa | ${site.brandFull}`,
-  description: "Qué necesitás para construir, cuánto tarda el proyecto, qué pagás aparte y qué mirar antes de comprar el lote. Por Hernán Rotela Báez, Maestro Mayor de Obras.",
+  description: "Qué necesitás para construir, cuánto tarda el proyecto, qué pagás aparte y qué mirar antes de comprar el lote. Por Hernán Rotela Báez (HABITAR).",
   label: "Blog",
   h1: "Guías para construir tu casa",
   empty: "Muy pronto publico las primeras guías.",
   draft: "Borrador · no se publica",
-  by: `${site.person}, ${site.professionShort}`,
+  by: `${site.person} · ${site.brand}`,
   cta: "Cotizá tu proyecto",
 };
 

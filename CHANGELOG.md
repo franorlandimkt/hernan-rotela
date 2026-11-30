@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — v3.0.1 (foto de perfil de Hernán)
+- Por qué: Franco pasó la foto de perfil de Hernán y pidió la cara más zoomeada.
+- `src/assets/img/hernan-avatar.jpg`: recorte cuadrado de 600 px centrado en la cara (de la foto vertical que pasó Franco). Aparece en La videollamada; el círculo pasa de 72 a 88 px en el celular y 112 px en desktop para que se le vea la cara.
+- La agenda del formulario (después del precio) deja el perfil de la marca y usa la misma foto (`public/img/hernan-avatar.jpg`, 192 px; `landing.ts → form.agenda.avatar`).
+- No cambia: nada del formulario, el tracking ni las funciones.
+
 ## 2026-11-30 — v3.0 (fotos de Hernán, láminas con aire, sin títulos repetidos, verde y más franjas rojas)
 - Por qué: Franco no quedó conforme con la carátula v2 ("está muy pegado a algunos textos", "más centrado al medio", "muchos subtítulos pequeños debajo de otros títulos", UX mejorable) y pidió cargar el material que Hernán subió al Drive, sacar el pie, sumar verde y más momentos completamente rojos.
 - **Fotos y planos de Hernán** (Drive → `Hernán/Obras`): Santa Clara (Casa Jeremy) con 8 renders + la planta baja y la vista de frente; Sourdeaux (Casa Sergio, multifamiliar) con 8 renders + el plano municipal. Los planos van **sin datos personales**: a Santa Clara se le recortó el rótulo (nombre del cliente) y al municipal de Sourdeaux se le taparon el rótulo (titulares, CUIT, domicilios, partida, nomenclatura) y la calle del lote. Alt propio para cada plano (`projects.items[].alts`). Sourdeaux confirmado en Malvinas Argentinas (176,46 m² en la planilla del municipal). Santa Clara pasa a "Proyecto completo · En aprobación" ([CONFIRMAR]: en el Drive están anteproyecto, ejecutivo y municipal).

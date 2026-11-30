@@ -10,7 +10,7 @@ trabajos de terceros. Si hay duda, no se sube.
 |---|---|---|
 | `hernan.jpg` | "Quién soy" (celda de la foto) | Vertical (4:5), él con los planos de fondo, luz natural. Mínimo 800 px de ancho. |
 | `hernan-llamada.jpg` | (Fuera de la home desde v2.0) | Horizontal (16:10). |
-| `hernan-avatar.jpg` | La videollamada (debajo del hero): la foto de perfil de sus redes | Cuadrada, la cara (la misma de TikTok / Instagram). Mínimo 300 px. |
+| `hernan-avatar.jpg` | La videollamada (debajo del hero): la foto de perfil de sus redes | Cuadrada, la cara (la misma de TikTok / Instagram). Mínimo 300 px. **Cargada** (2026-11-30, recortada de la foto que pasó Franco). La agenda del formulario usa una copia chica en `public/img/hernan-avatar.jpg`: si cambia la foto, cambiar las dos. |
 | `giselle.jpg` | Testimonio (foto de la persona) | Cuadrada. Con su autorización. |
 | `testimonio-giselle.jpg` | Testimonio (captura del chat o del audio de WhatsApp) | Captura tal cual, con el número tapado. |
 | `proyecto-escobar-1.jpg`, `-2.jpg`, … | Carrusel del proyecto de Escobar | Renders o planos de ESE proyecto, horizontales 4:3 (mínimo 1200 px de ancho). Los que haya: mientras falten, el carrusel muestra 5 lugares vacíos con la grilla de plano. |

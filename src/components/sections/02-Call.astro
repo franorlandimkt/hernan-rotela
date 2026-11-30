@@ -23,7 +23,7 @@ const photo = hasImg(t.photo);
       <span class="call__avatar">
         {
           photo ? (
-            <Img name={t.photo} alt={t.photoAlt} widths={[160, 320]} sizes="96px" aspect="1/1" class="call__img" />
+            <Img name={t.photo} alt={t.photoAlt} widths={[176, 352]} sizes="(min-width: 1024px) 112px, 88px" aspect="1/1" class="call__img" />
           ) : (
             <img src={site.logo.profile} alt="" width="96" height="96" loading="lazy" decoding="async" />
           )
@@ -75,8 +75,14 @@ const photo = hasImg(t.photo);
   .call__avatar {
     position: relative;
     flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+  @media (min-width: 1024px) {
+    .call__avatar {
+      width: 7rem;
+      height: 7rem;
+    }
   }
   .call__avatar > :global(img),
   .call__avatar :global(picture),

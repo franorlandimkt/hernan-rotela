@@ -135,7 +135,7 @@ export const call = {
   hostRole: `${site.professionShort} · ${callTime}${site.call.free ? " · sin costo" : ""}`,
   photo: "hernan-avatar",
   photoAlt: `${site.person}, ${site.profession}`,
-  photoPending: "Foto de perfil de Hernán [PLACEHOLDER]: src/assets/img/hernan-avatar.jpg (cuadrada)",
+  photoPending: "Foto de perfil de Hernán: src/assets/img/hernan-avatar.jpg (cuadrada)",
   cta: CTA,
 };
 
@@ -655,7 +655,8 @@ export const form = {
     /** Junto a la foto: datos en una línea separados por " · " (site.ts). */
     hostStats: [`+${site.stats.yearsOnSite} años en obra`, `${site.social.tiktok.followers} en TikTok`],
     hostName: `${site.person}, ${site.professionShort}`,
-    avatar: site.logo.profile, // [PLACEHOLDER] foto de Hernán: hoy va el perfil de la marca
+    /** Foto de perfil de Hernán (copia chica de src/assets/img/hernan-avatar.jpg, 192 px). */
+    avatar: "/img/hernan-avatar.jpg",
     avatarAlt: `${site.person}`,
     /** Solo para lectores de pantalla (a la vista, la lista va directo debajo del título). */
     lead: "En la videollamada Hernán te da:",

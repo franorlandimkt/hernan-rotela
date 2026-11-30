@@ -64,7 +64,7 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 - Ángulos rectos: radios de 2–4 px (8 px solo el pop-up del formulario y el video cuando queda chico en la esquina). Íconos de trazo 1,5 px, esquinas rectas (`Icon.astro`).
 - La cota (`.cota`): máximo una por pantalla. Grilla de plano (`.cell--grid`, `.s-grid`): siempre tenue.
 - Un solo H1 (hero). H2 por sección (`HeadRow`), H3 adentro. Contraste AA.
-- El hero: celda del titular (con la cota) + celda CTA + línea en mono a la izquierda, el video horizontal a la derecha; en el celular, título → video → botón. El botón entra en la primera pantalla en 1280×720 y en 390×844 (también en 375×667).
+- El hero: arriba, a lo ancho, **la franja del filtro** (fondo hueso, texto grafito en mono, se desliza despacio, quieta con "reducir movimiento"): "Solo para quienes tienen lote en barrio abierto o cerrado del AMBA" (`hero.ticker`). Debajo, celda del titular (con la cota; en el celular sin cota) + celda CTA + línea en mono a la izquierda, el video horizontal a la derecha; en el celular, franja → título → video → botón. El botón entra en la primera pantalla en 1280×720 y en 390×844 (también en 375×667).
 - Celular: grilla de 2 columnas, barra superior logo + "Cotizar", barra fija "Quiero cotizar mi proyecto" después del hero (el aviso de cookies va arriba de ella: `--bar-h`), renders en carrusel con scroll-snap (1,15 a la vista).
 - Proyectos: carrusel grande solo para los que tienen imágenes; los demás van como fichas chicas ("También proyecté"), nunca lugares vacíos. Planos publicados siempre sin datos personales del rótulo (ver `src/assets/img/LEEME.md`).
 - Animaciones al hacer scroll: solo un fade de 180 ms del contenido de cada celda, nada con "reducir movimiento".

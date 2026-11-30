@@ -29,7 +29,7 @@ const CTA = "Quiero cotizar mi proyecto";
 
 export const meta = {
   homeTitle: `Proyecto y plano municipal de tu casa en barrio cerrado | ${site.brandFull}`,
-  homeDescription: `${site.person} y su equipo: proyecto, plano municipal y dirección de obra de casas en barrios cerrados del GBA. Planos a distancia para todo el país.`,
+  homeDescription: `${site.person} y su equipo: diseño, plano municipal aprobado y dirección de obra de casas en barrios abiertos y cerrados del AMBA. Planos a distancia para todo el país.`,
   ogAlt: `${site.brandFull} · ${site.role}`,
 };
 
@@ -60,7 +60,7 @@ export const frame = {
   tiktok: "TikTok",
   place: `${site.base.locality}, ${site.base.partido}`,
   /** Riel derecho. */
-  right: [site.role, "Zona sur y zona oeste del GBA", "Planos a distancia: todo el país", `© ${site.brand}`], // [CONFIRMAR] alcance (zona sur y oeste)
+  right: [site.role, "Barrios abiertos y cerrados del AMBA", "Planos a distancia: todo el país", `© ${site.brand}`],
   /** Barra inferior (desktop): los rótulos del plano. Encabezan las filas de datos de cada caso. */
   bottom: ["Obra", "Ubicación", "Superficie", "Etapa", "Estado", "Profesional"],
   /** Barra fija del celular (aparece después del hero). */
@@ -68,11 +68,14 @@ export const frame = {
 };
 
 export const hero = {
-  /** Primero, a quién le habla (filtra). [CONFIRMAR] alcance: zona sur y zona oeste del GBA. */
-  label: "Solo si tenés lote en zona sur o zona oeste del GBA",
+  /**
+   * Primero, a quién le habla (filtra): la franja clara que se desliza arriba del hero (pedido de Franco,
+   * v3.1). Se repite sola; los lectores de pantalla la leen una vez.
+   */
+  ticker: "Solo para quienes tienen lote en barrio abierto o cerrado del AMBA",
   /** Único H1 de la página. *…* = ladrillo. Corto: en el celular tiene que entrar con el video y el botón. */
-  h1: "Te diseño la casa y *te la presento en el municipio*.",
-  sub: "Hago todo el proyecto: el diseño, los planos para construir y la carpeta municipal, hasta el cartel de obra.",
+  h1: "Diseño tu casa y *apruebo tu proyecto en la municipalidad*.",
+  sub: "Desde el anteproyecto, planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra.",
   /**
    * Garantía (debajo de la bajada). [CONFIRMAR] qué garantía da Hernán: hasta definirla, text vacío = no se
    * muestra (en `npm run dev` se ve el lugar marcado).

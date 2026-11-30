@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-30 — v3.1 (hero: filtro AMBA en franja clara que se desliza, título y bajada nuevos)
+- Por qué: Franco pidió que arriba diga solo para gente con lote en barrio abierto o cerrado del AMBA, más claro y brillante, "con fondo blanco o algo que gire de a poco, tipo banner giratorio", y un título y una bajada nuevos.
+- **Franja del filtro** (`hero.ticker`): fila a lo ancho arriba del hero, fondo hueso con texto grafito en mono y un cuadradito ladrillo entre repeticiones: "Solo para quienes tienen lote en barrio abierto o cerrado del AMBA". Se desliza sola (60 s por vuelta, se frena al pasar el mouse, quieta con "reducir movimiento"); los lectores de pantalla la leen una vez. Reemplaza la etiqueta "Solo si tenés lote en zona sur o zona oeste del GBA".
+- **H1**: "Diseño tu casa y *apruebo tu proyecto en la municipalidad*." **Bajada**: "Desde el anteproyecto, planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra." (también es la descripción del JSON-LD).
+- Zona: "Barrios abiertos y cerrados del AMBA" en el pie de blog/privacidad y en la meta descripción (antes "zona sur y zona oeste del GBA" / "barrios cerrados del GBA").
+- En el celular la cota del hero no va, para que el botón siga entrando en la primera pantalla con la franja arriba (375×667, 360×740, 390×844).
+- No cambia: formulario, precios, tracking, funciones. Botón del hero en la primera pantalla, sin scroll horizontal y un solo H1 de 360 a 1920 px.
+
 ## 2026-11-30 — v3.0.2 (sin el título profesional: se vende el servicio y la marca)
 - Por qué: Hernán (audio del 2026-11-30) no quiere que figure "M.M.O." / "Maestro Mayor de Obras": vende su servicio y su marca, no el título; hoy trabaja con un equipo (dos arquitectos), y hay clientes que desconfían o creen que un M.M.O. tiene que cobrar menos.
 - **Fuera el título de toda la web**: logo (se borró "· M.M.O." de los SVG horizontales; queda "ROTELA BÁEZ"), la videollamada ("HABITAR · 30 minutos · sin costo"), la foto de Quién soy, la agenda del formulario, la meta descripción, la imagen para compartir (`og.png`, regenerada con `npm run placeholders`, igual que `habitar-logo.png` y los íconos), el JSON-LD (sin `jobTitle` ni `hasCredential`), `llms.txt`, el blog y el pie de blog/privacidad.

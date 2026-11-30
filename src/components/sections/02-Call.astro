@@ -37,7 +37,6 @@ const photo = hasImg(t.photo);
       {DEV && !photo && <p class="slot-dev call__dev">{t.photoPending}</p>}
     </div>
     <div class="cell s-4 st-4 cell--glow call__head reveal" style="--glow-at:100% 0%;--glow-size:70% 140%;--glow-a:.3">
-      <p class="cell__label cell__label--sq etiqueta">{t.label}</p>
       <h2 class="t-h1" id="call-title"><Marked text={t.h2} /></h2>
     </div>
   </div>
@@ -96,7 +95,7 @@ const photo = hasImg(t.photo);
     width: 0.875rem;
     height: 0.875rem;
     border-radius: 50%;
-    background: var(--c-ladrillo);
+    background: var(--c-verde);
     box-shadow: 0 0 0 3px var(--fondo);
   }
   .call__who {
@@ -107,11 +106,8 @@ const photo = hasImg(t.photo);
     flex-basis: 100%;
   }
   .call__head {
-    justify-content: space-between;
+    justify-content: center;
     gap: var(--space-4);
-  }
-  .call__head .cell__label {
-    color: var(--tinta);
   }
   .call__list {
     list-style: none;
@@ -126,7 +122,10 @@ const photo = hasImg(t.photo);
     gap: 0.5rem;
     font-family: var(--f-mono);
     font-size: 0.875rem;
-    color: var(--ladrillo-texto);
+    color: var(--tinta-2);
+  }
+  .call__n :global(.ico) {
+    color: var(--verde-texto);
   }
   .call__body {
     display: grid;

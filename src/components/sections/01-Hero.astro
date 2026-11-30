@@ -38,7 +38,6 @@ import { DEV } from "../../lib/images";
   </div>
 
   <div class="cell cell--grid hero__video">
-    <p class="cell__label etiqueta hero__vtag">{t.videoTag}</p>
     <div class="hero__vsl">
       <Vsl />
     </div>
@@ -125,9 +124,6 @@ import { DEV } from "../../lib/images";
     background: radial-gradient(60% 55% at 50% 55%, rgb(214 58 31 / 0.3), transparent 72%);
     pointer-events: none;
   }
-  .hero__vtag {
-    position: relative;
-  }
   .hero__vsl {
     width: 100%;
     margin-inline: auto;
@@ -142,9 +138,6 @@ import { DEV } from "../../lib/images";
     justify-content: center;
   }
   @media (max-width: 767px) {
-    .hero__vtag {
-      display: none;
-    }
     .hero__video {
       padding: 0.75rem;
     }
@@ -180,7 +173,7 @@ import { DEV } from "../../lib/images";
       grid-template-rows: 1fr auto auto;
       grid-template-areas: "text video" "cta video" "line video";
       /* todo el hero entra en la primera pantalla */
-      min-height: calc(100svh - var(--bar-top) - var(--bar-bottom) - var(--gap) * 4);
+      min-height: calc(100svh - var(--bar-top) - var(--sheet-x) * 2);
     }
     .hero__title {
       font-size: clamp(2.5rem, min(4.3vw, 7.6svh), 5.5rem);

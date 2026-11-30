@@ -570,7 +570,7 @@ button {
 }
 .checks .ico {
   margin-top: 0.2em;
-  color: var(--ladrillo-texto);
+  color: var(--verde-texto); /* verde: lo que incluye / lo que está bien (v3.0) */
 }
 
 /* ---------- Animaciones de entrada (mejora progresiva) ----------

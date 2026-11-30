@@ -90,19 +90,16 @@ export const hero = {
   ctaPrimary: CTA,
   /** Línea en mono debajo de la celda CTA. */
   ctaLine: "2 minutos · ves el precio de tus planos al terminar",
-  /** Etiqueta de la celda del video. */
-  videoTag: "Video · Hernán te cuenta cómo trabaja",
 };
 
 /** "¿Qué necesitás para poder construir?": la pregunta del que está por contratar. */
 export const needs = {
-  label: "Lo que hace falta",
   h2: "¿Qué necesitás para *poder construir*?",
   text: "Un proyecto aprobado. En barrio cerrado, primero lo aprueba el barrio con el anteproyecto; después, el municipio da el permiso de obra. Sin eso no te dejan poner un ladrillo.",
   items: [
-    { n: "01", tag: "Barrio cerrado", title: "Plano aprobado por el barrio", text: "Se presenta el anteproyecto y el barrio lo revisa con su reglamento: retiros, alturas, qué se puede construir." },
-    { n: "02", tag: "Municipio", title: "Permiso municipal", text: `Con el plano municipal firmado, el municipio da el permiso. Tarda ${t.municipio}: eso no depende de mí.` },
-    { n: "03", tag: "Obra", title: "Cartel de obra", text: "Con el permiso se coloca el cartel de obra. Ahí empieza la construcción." },
+    { n: "01", title: "Plano aprobado por el barrio", text: "Se presenta el anteproyecto y el barrio lo revisa con su reglamento: retiros, alturas, qué se puede construir." },
+    { n: "02", title: "Permiso municipal", text: `Con el plano municipal firmado, el municipio da el permiso. Tarda ${t.municipio}: eso no depende de mí.` },
+    { n: "03", title: "Cartel de obra", text: "Con el permiso se coloca el cartel de obra. Ahí empieza la construcción." },
   ],
   note: "Para arrancar necesito la plancheta catastral o la escritura del lote, y tus referencias.",
   cta: CTA,
@@ -126,7 +123,6 @@ export const social = {
  * la marca.
  */
 export const call = {
-  label: "La videollamada",
   h2: `En ${callTime} de videollamada *te llevás esto*.`,
   items: [
     { title: "El precio exacto de tu proyecto", text: "Con tu lote y tu casa, el número final." },
@@ -149,7 +145,6 @@ export const call = {
  * los tiene todavía, por eso viven acá.
  */
 export const economics = {
-  label: "Lo que nadie te dice",
   h2: "Lo caro no es el proyecto. Es *construir sin uno bueno*.",
   /** La cota: qué parte de lo que vas a invertir es el proyecto. */
   share: {
@@ -184,7 +179,6 @@ export const economics = {
 };
 
 export const stages = {
-  label: "El servicio",
   h2: "Tu proyecto, en *tres etapas*.",
   sub: "Contratás solo la primera, las dos primeras o el proyecto completo hasta el cartel de obra. Viviendas unifamiliares y multifamiliares.",
   /** Recorrido (línea de tiempo, de la videollamada al cartel de obra). n = número de etapa. */
@@ -205,11 +199,8 @@ export const stages = {
       list: ["Planta de arquitectura", "Aberturas y materialidad", "Entrega en PDF y DWG", `${site.corrections} instancias de correcciones completas`],
       note: "En barrio cerrado, con el anteproyecto se pide la aprobación del barrio.",
       /** Rótulo de la etapa (celdas etiqueta / dato). */
-      facts: [
-        ["Plazo", "~1 mes"],
-        ["Entrega", "PDF + DWG"],
-        ["Correcciones", `${site.corrections} instancias`],
-      ],
+      /** Rótulo de la etapa: solo lo que la lista no dice (v3.0: sin repetir entrega ni correcciones). */
+      facts: [["Plazo", "~1 mes"]],
     },
     {
       tag: "Etapa 02",
@@ -229,17 +220,15 @@ export const stages = {
       time: `El municipio tarda ${t.municipio}. Eso no depende de mí.`,
       text: "Armo la carpeta, la firmo y la presento. Las correcciones y visados que pida el municipio van sin costo extra.",
       list: ["Carpeta municipal y firmas profesionales", "Presentación en el municipio", "Correcciones y visados, sin costo extra", "Permiso y cartel de obra"],
-      note: `Hasta ${site.radiusKm} km de ${site.base.locality}.`,
       facts: [
         ["Plazo", `El municipio: ${t.municipio}`],
-        ["Correcciones", "Las del municipio, sin costo extra"],
         ["Zona", `Hasta ${site.radiusKm} km de ${site.base.locality}`],
       ],
     },
   ] as { tag: string; title: string; time: string; text: string; list: string[]; note?: string; facts: [string, string][] }[],
   includes: "Incluye",
   /** Fila de opcionales (debajo de las tres etapas). */
-  optionalTag: "Opcional",
+  optionalTag: "opcional",
   optional: [
     { title: "Dirección de obra", text: `Dentro de los ${site.radiusKm} km, sigo la obra para que se construya lo que se aprobó.` },
     { title: "Construcción", text: "Construyo solo en barrios cerrados o proyectos importantes." },
@@ -265,15 +254,14 @@ export const stages = {
 
 /** Paso a paso (desplegable dentro de "El servicio"; también alimenta el JSON-LD HowTo y llms.txt). */
 export const process = {
-  label: "Cómo trabajo",
   h2: "Te explico cada parte del plano, *en video*.",
   /** Las 5 celdas numeradas de la home (el paso a paso completo de abajo alimenta el JSON-LD y llms.txt). */
   grid: [
-    { n: "01", tag: "Para arrancar", title: "Plancheta o escritura", text: "Me mandás la plancheta catastral o la escritura del lote, y tus referencias." },
-    { n: "02", tag: "Antes de dibujar", title: "Tu lote en AutoCAD", text: "Lo dibujo y verifico la nomenclatura y la partida en CartoArba, para que el plano no salga con errores." },
-    { n: "03", tag: "En cada entrega", title: "PDF + video", text: "Te mando el PDF y un video grabando la pantalla, donde te explico cada parte." },
-    { n: "04", tag: `${site.corrections} correcciones incluidas`, title: "Tus audios o marcas", text: "Me devolvés audios o marcas en el PDF y ajustamos. Normalmente son 2 o 3 cambios de fondo." },
-    { n: "05", tag: t.municipio, title: "Barrio, municipio y cartel", text: "Presento en el barrio y después en el municipio, hasta el permiso y el cartel de obra." },
+    { n: "01", title: "Plancheta o escritura", text: "Me mandás la plancheta catastral o la escritura del lote, y tus referencias." },
+    { n: "02", title: "Tu lote en AutoCAD", text: "Lo dibujo y verifico la nomenclatura y la partida en CartoArba, para que el plano no salga con errores." },
+    { n: "03", title: "PDF + video", text: "Te mando el PDF y un video grabando la pantalla, donde te explico cada parte." },
+    { n: "04", title: "Tus audios o marcas", text: `Me devolvés audios o marcas en el PDF y ajustamos. Incluye ${site.corrections} correcciones completas.` },
+    { n: "05", title: "Barrio, municipio y cartel", text: `Presento en el barrio y después en el municipio (tarda ${t.municipio}), hasta el permiso y el cartel de obra.` },
   ],
   cta: CTA,
   steps: [
@@ -294,9 +282,8 @@ export const process = {
 };
 
 export const projects = {
-  label: "Proyectos",
   h2: "Proyectos *que hice*.",
-  sub: "Proyectos donde soy el profesional, con el estado real de cada uno. Nada de fotos de casas de otros.",
+  sub: "Renders y planos míos, con el estado real de cada uno.",
   /**
    * Fichas. Las imágenes NO se cargan acá: se suben a src/assets/img/ como proyecto-<key>-1.jpg,
    * proyecto-<key>-2.jpg… (renders o planos propios de ese proyecto) y aparecen solas. Sin imágenes, la
@@ -358,15 +345,15 @@ export const projects = {
       },
     },
   ] as { key: string; name: string; title: string; place: string; m2: string; stage: string; status: string; state: "obra" | "tramite"; note?: string; alts?: Record<number, string> }[],
-  /** Fila de datos de cada caso: el profesional (columna PROFESIONAL de la barra inferior). */
-  professional: `${site.person} · ${site.professionShort}`,
-  caseTag: "Caso",
-  /** Tira de imágenes: 5 renders + la celda "Quiero algo así" (abre el formulario con data-cta="caso-<key>"). */
-  stripSlots: 5,
+  /** Ficha de cada proyecto (debajo del carrusel). */
+  fields: { place: "Ubicación", m2: "Superficie", stage: "Etapa", status: "Estado" },
+  /** Proyectos todavía sin renders en la web: van como fichas chicas debajo, con este título. */
+  moreTitle: "También proyecté",
+  /** Al final del carrusel: la celda "Quiero cotizar algo así" (abre el formulario con data-cta="caso-<key>"). */
   stripCta: "Quiero cotizar algo así",
   stripCtaNote: "Un proyecto como este",
-  /** Carrusel de imágenes de cada proyecto (placeholder mientras no estén los renders). */
-  carousel: { prev: "Imagen anterior", next: "Imagen siguiente", label: "Imágenes de {nombre}", slot: "Imagen {n} de {total}" },
+  /** Carrusel de imágenes de cada proyecto. */
+  carousel: { prev: "Imagen anterior", next: "Imagen siguiente", label: "Imágenes de {nombre}" },
   /** Texto alternativo de las imágenes de cada ficha ({titulo}, {lugar}, {n}). */
   imageAlt: "{titulo} en {lugar}: imagen {n} del proyecto de Hernán Rotela Báez",
   /** Planos municipales aprobados (carátulas): src/assets/img/aprobado-1.jpg, aprobado-2.jpg… Sin imágenes no se muestra. */
@@ -385,8 +372,8 @@ export const projects = {
 };
 
 export const testimonial = {
-  label: "Lo que dicen",
-  h2: "Giselle: *255,67 m² en Escobar*, de cero al cartel de obra.",
+  /** Título para lectores de pantalla: a la vista, la franja es la cita (sin título repetido arriba). */
+  h2: "Lo que dicen mis clientes",
   /**
    * Testimonios reales. [CONFIRMAR] autorización de Giselle para publicarlo con su nombre.
    * Fotos (se suben a src/assets/img/ y aparecen solas):
@@ -398,7 +385,7 @@ export const testimonial = {
     {
       key: "giselle",
       name: "Giselle",
-      detail: "Casa de 255,67 m² en Escobar",
+      detail: "Casa de 255,67 m² en Escobar · de cero al cartel de obra",
       source: "Audio de WhatsApp",
       text: "Ahí los estuve mirando, Hernán, enseguida. El proyecto me encanta cómo quedó, la verdad súper contenta con el resultado. Te quería agradecer la atención, súper bien, me tuviste paciencia, respondiste todas mis dudas, súper contenta con el trabajo y quería agradecerte ya que llegamos hasta el final del proyecto.",
       mark: "me tuviste paciencia, respondiste todas mis dudas",
@@ -412,18 +399,30 @@ export const testimonial = {
     // [PLACEHOLDER] más testimonios reales: con publish: false no se muestran.
     { key: "pendiente", name: "[PLACEHOLDER]", detail: "", source: "", text: "Testimonio real pendiente.", mark: "", quote: "", audio: "", publish: false },
   ],
+  /**
+   * Videos testimonio (en el Drive de Hernán, carpeta Testimonios). Aparecen solos dentro de la franja cuando
+   * el archivo está en public/video/ (comprimido: ver public/video/LEEME.txt); el póster es opcional.
+   * [CONFIRMAR] autorización de cada cliente para publicar su video.
+   */
+  videosTitle: "Mirá lo que cuentan",
+  videos: [
+    { key: "jeremy", name: "Jeremy", detail: "Casa en Santa Clara", src: "/video/testimonio-jeremy.mp4", poster: "/video/testimonio-jeremy.jpg" },
+    { key: "sergio", name: "Sergio", detail: "Vivienda multifamiliar en Ing. Sourdeaux", src: "/video/testimonio-sergio.mp4", poster: "/video/testimonio-sergio.jpg" },
+    { key: "lucas", name: "Lucas", detail: "Su casa", src: "/video/testimonio-lucas.mp4", poster: "/video/testimonio-lucas.jpg" }, // [CONFIRMAR] qué proyecto es
+    { key: "giselle", name: "Giselle", detail: "Casa en Escobar", src: "/video/testimonio-giselle.mp4", poster: "/video/testimonio-giselle.jpg" },
+  ],
+  videoLabel: "Video de {nombre} contando su experiencia con Hernán",
+  videosPending: "Videos testimonio [PLACEHOLDER]: subir public/video/testimonio-jeremy.mp4, -sergio, -lucas, -giselle (ver public/video/LEEME.txt)",
   audioPending: "Audio de WhatsApp [PLACEHOLDER]: subir el archivo a public/audio/giselle.mp3",
   audioPlay: "Escuchar el audio",
   audioPause: "Pausar el audio",
   audioLabel: "Escuchar el audio",
   captureAlt: "Captura del mensaje de {nombre} a Hernán por WhatsApp",
   photoAlt: "{nombre}, clienta de Hernán Rotela Báez",
-  note: "Así terminó el proyecto de Giselle: de cero al cartel de obra.",
   cta: CTA,
 };
 
 export const about = {
-  label: "Quién soy",
   h2: "Le pasaba ladrillos a mi papá. Hoy *firmo el plano*.",
   /** Bajada: el diferencial nº 1 en una línea. */
   edge: "Diseño cada casa sabiendo cómo se construye, porque cada rubro lo hice con mis manos.",
@@ -441,7 +440,6 @@ export const about = {
     "Empecé pasándole ladrillos. Aprendí electricidad, durlock, a ser capataz: volvía de la obra y estudiaba hasta la madrugada.",
     `Desde ${site.stats.projectsSince} me dedico solo a proyectar, como ${site.credential}. Diseño cada casa sabiendo cómo se construye.`,
   ],
-  quoteTag: "Lo que me repito",
   photoPending: "Foto de Hernán [PLACEHOLDER]: src/assets/img/hernan.jpg (vertical 4:5)",
   counters: [
     { value: site.stats.yearsOnSite, prefix: "+", suffix: "", label: "años en obra" },
@@ -454,7 +452,6 @@ export const about = {
   photo: "hernan",
   photoAlt: "Hernán Rotela Báez en su oficina, con planos colgados atrás",
   photoTag: `${site.person} · ${site.professionShort}`,
-  note: "En la videollamada hablás conmigo, no con un vendedor.",
   cta: CTA,
 };
 
@@ -487,7 +484,6 @@ export const costs = {
 };
 
 export const fit = {
-  label: "Para quién es",
   h2: "Atiendo cada proyecto yo. *Por eso elijo cuáles tomo.*",
   yesTitle: "Te va a servir si…",
   yes: [
@@ -531,8 +527,7 @@ export const beforeLot = {
 };
 
 export const remote = {
-  label: "Planos a distancia",
-  tag: "Todo el país y el exterior",
+  /** Un solo título (antes eran tres: "Planos a distancia" + "Todo el país y el exterior" + la pregunta). */
   h2: "¿Construís en otra provincia o fuera del país?",
   text: "Te hago el anteproyecto y el proyecto ejecutivo a distancia: trabajamos por videollamada y WhatsApp, y te entrego el PDF y el DWG para que lo construya y lo presente un profesional de tu zona.",
   proof: "Ya tuve clientes que me contrataron y me pagaron desde el exterior.",
@@ -551,20 +546,19 @@ export const remote = {
 /** El cierre (grafito con el degradé ladrillo, después de las preguntas): vuelve a vender la videollamada. */
 /** El cierre: la última celda de la página (no hay pie). Vuelve a vender la videollamada y a cotizar. */
 export const closing = {
-  label: "El próximo paso",
   h2: "Antes de poner un ladrillo, *hablemos de tu casa*.",
   lead: `En ${callTime} de videollamada con Hernán te llevás:`,
   /** Lo mismo que la sección de la videollamada (call.items): el precio de construirla incluido. */
   items: call.items.map((i) => i.title),
   cta: CTA,
   note: `2 minutos para cotizar · ${callTime}${site.call.free ? " sin costo" : ""} con Hernán`,
+  /** La pide la ley de datos personales (el formulario junta datos): va en chico, sin pie. */
   privacy: "Política de privacidad",
 };
 
 const plan = (k: keyof typeof site.paymentPlans) => site.paymentPlans[k].map((p) => `${p.pct} % ${p.when}`).join(", ");
 
 export const faq = {
-  label: "Preguntas frecuentes",
   h2: "Lo que me preguntan *antes de contratar*",
   note: "¿Te quedó otra duda? Me la hacés en la videollamada.",
   cta: CTA,

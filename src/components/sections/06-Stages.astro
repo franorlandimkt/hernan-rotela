@@ -12,15 +12,12 @@ import { stages as t } from "../../content/landing";
 ---
 
 <section class="stages" id="servicio" aria-labelledby="servicio-title">
-  <HeadRow label={t.label} title={t.h2} sub={t.sub} id="servicio-title" />
+  <HeadRow title={t.h2} sub={t.sub} id="servicio-title" />
   <div class="g">
     {
       t.items.map((s, i) => (
         <article class="stack s-2 st-6 stage" aria-labelledby={`etapa-${i + 1}`}>
           <div class="cell cell--glow stage__head reveal" style={`--glow-at:100% 0%;--glow-size:100% 120%;--glow-a:${0.18 + i * 0.08}`}>
-            <p class="cell__label etiqueta">
-              {s.tag} · {s.title}
-            </p>
             <h3 class="t-h2 stage__title" id={`etapa-${i + 1}`}>
               <span class="stage__n" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
@@ -66,13 +63,13 @@ import { stages as t } from "../../content/landing";
     }
   </div>
   <div class="g stages__opt">
-    <div class="cell s-2 st-6 cell--split reveal">
-      <p class="cell__label cell__label--sq etiqueta">{t.optionalTag}</p>
-    </div>
     {
       t.optional.map((o) => (
-        <div class="cell s-2 st-3 reveal">
-          <h3 class="t-h3">{o.title}</h3>
+        <div class="cell s-3 st-3 reveal">
+          <h3 class="t-h3">
+            {o.title}
+            <span class="sup">{t.optionalTag}</span>
+          </h3>
           <p class="stage__text">{o.text}</p>
         </div>
       ))
@@ -86,9 +83,6 @@ import { stages as t } from "../../content/landing";
     gap: var(--space-3);
     min-height: 15rem;
   }
-  .stage__head .cell__label {
-    color: var(--ladrillo-texto);
-  }
   .stage__title {
     display: flex;
     align-items: baseline;
@@ -101,7 +95,7 @@ import { stages as t } from "../../content/landing";
     font-size: 0.875rem;
     font-weight: 500;
     font-stretch: 100%;
-    color: var(--tinta-2);
+    color: var(--ladrillo-texto);
   }
   .stage__text {
     color: var(--tinta-2);

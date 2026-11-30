@@ -2,21 +2,17 @@
 /**
  * El cierre: la última celda de la página (no hay pie). Celda ladrillo de 6 columnas (el degradé más fuerte de
  * la página) con el titular grande, lo que se lleva la persona de la videollamada (el precio de construirla
- * incluido) y el botón a cotizar (data-cta="cierre"). Abajo, en chico, la política de privacidad (la pide la
- * ley de datos personales: el formulario junta datos) y el copyright.
+ * incluido) y el botón a cotizar (data-cta="cierre"). Debajo del botón, en chico, la política de privacidad
+ * (la pide la ley de datos personales: el formulario junta datos). Sin pie ni copyright (v3.0).
  * Textos: landing.ts → closing.
  */
 import Marked from "../ui/Marked.astro";
 import Icon from "../illustrations/Icon.astro";
 import { closing as t } from "../../content/landing";
-import { site } from "../../data/site";
-
-const year = new Date().getFullYear();
 ---
 
 <section class="closing g" aria-labelledby="cierre-title">
   <div class="cell closing__cell">
-    <p class="etiqueta closing__label">{t.label}</p>
     <h2 class="closing__title" id="cierre-title"><Marked text={t.h2} cls="closing__mark" /></h2>
     <div class="closing__side">
       <p class="closing__lead">{t.lead}</p>
@@ -35,11 +31,8 @@ const year = new Date().getFullYear();
         <Icon name="arrow-right" size={22} class="arrow" />
       </a>
       <p class="etiqueta closing__note">{t.note}</p>
+      <p class="closing__legal"><a href="/politica-de-privacidad">{t.privacy}</a></p>
     </div>
-    <p class="closing__legal">
-      <a href="/politica-de-privacidad">{t.privacy}</a>
-      <span>© {year} {site.brandFull} · {site.person} · {site.credential}</span>
-    </p>
   </div>
 </section>
 
@@ -47,14 +40,12 @@ const year = new Date().getFullYear();
   .closing__cell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
     gap: var(--space-4);
-    min-height: calc(100svh - var(--bar-top) - var(--bar-bottom) - var(--gap) * 4);
-    padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--cell-pad) var(--cell-pad);
+    padding: clamp(3rem, 2rem + 4vw, 6rem) var(--cell-pad);
     background: var(--g-cta);
     color: var(--sobre-ladrillo);
   }
-  .closing__label,
   .closing__note {
     color: rgb(255 255 255 / 0.88);
   }
@@ -126,18 +117,10 @@ const year = new Date().getFullYear();
     transform: translateX(4px);
   }
   .closing__legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
-    align-self: end;
-    padding-top: var(--space-3);
-    border-top: 1px solid rgb(255 255 255 / 0.3);
     font-size: var(--fs-small);
-    color: rgb(255 255 255 / 0.88);
   }
   .closing__legal a {
-    color: var(--c-white);
-    font-weight: 600;
+    color: rgb(255 255 255 / 0.9);
   }
   @media (max-width: 479px) {
     .closing__btn {
@@ -147,21 +130,14 @@ const year = new Date().getFullYear();
   @media (min-width: 1024px) {
     .closing__cell {
       grid-template-columns: minmax(0, 4fr) minmax(0, 2fr);
-      grid-template-rows: auto 1fr auto;
       column-gap: var(--space-6);
       padding-inline: clamp(2rem, 1rem + 3vw, 4rem);
-    }
-    .closing__label {
-      grid-column: 1 / -1;
     }
     .closing__title {
       grid-column: 1;
     }
     .closing__side {
       grid-column: 2;
-    }
-    .closing__legal {
-      grid-column: 1 / -1;
     }
   }
 </style>

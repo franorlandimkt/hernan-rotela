@@ -10,28 +10,30 @@
                                         sm-1 = media fila en el celular (por defecto ocupa la fila entera)
    ========================================================================== */
 
-/* ---------- El marco ---------- */
+/* ---------- El marco ----------
+   v3.0: la página es una pila de láminas centradas (máx. --sheet-max) con aire entre una y otra. Cada sección
+   es una lámina: fondo --linea + gap, así las líneas entre celdas siguen, pero la página respira. */
 .frame {
-  background: var(--linea);
+  background: var(--pagina);
   min-height: 100vh;
-  padding: calc(var(--bar-top) + var(--gap) * 2) var(--gap) var(--gap);
+  padding: calc(var(--bar-top) + var(--sheet-x)) var(--sheet-x) var(--sheet-gap);
 }
 body:has(.frame) {
-  background: var(--linea);
-}
-@media (min-width: 1024px) {
-  .frame {
-    padding: calc(var(--bar-top) + var(--gap) * 2) calc(var(--rail) + var(--gap) * 2) calc(var(--bar-bottom) + var(--gap) * 2);
-  }
+  background: var(--pagina);
 }
 .sheet {
   display: grid;
-  gap: var(--gap);
+  gap: var(--sheet-gap);
+  max-width: var(--sheet-max);
+  margin-inline: auto;
 }
 .sheet > section {
   display: grid;
   gap: var(--gap);
-  scroll-margin-top: calc(var(--bar-top) + var(--gap) * 2);
+  padding: var(--gap);
+  border-radius: calc(var(--radius-md) + 2px);
+  background: var(--linea);
+  scroll-margin-top: calc(var(--bar-top) + var(--sheet-x));
 }
 
 /* ---------- Fila de la grilla ---------- */
@@ -239,18 +241,87 @@ body:has(.frame) {
   background: var(--g-cta);
 }
 
-/* ---------- Fila de encabezado de sección: etiqueta + título ---------- */
-.head-row .cell__label {
-  color: var(--tinta);
+/* ---------- Encabezado de sección: un título centrado (sin etiqueta arriba: v3.0) ---------- */
+.head-row > .cell {
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  text-align: center;
 }
 .head-row .t-h1 {
-  max-width: 24ch;
+  max-width: 22ch;
+  text-wrap: balance;
 }
 .head-row .lead {
-  margin-top: 0;
-  max-width: 60ch;
+  margin: 0;
+  max-width: 52ch;
+  text-wrap: pretty;
 }
 /* Botón secundario dentro de una celda */
 .cell .btn {
   align-self: flex-start;
+}
+
+/* ---------- Franja ladrillo a lo ancho (v3.0) ----------
+   Rojo lleno (degradé) en 6 columnas, texto blanco centrado y el botón en hueso. Franco pidió más momentos
+   "completamente rojos": la solución de "Lo caro…", el testimonio y el cierre. Nunca dos a la vista a la vez
+   (entre una y otra siempre hay una sección entera). El botón cuenta como celda roja de la página
+   (data-cta-cell="page"): mientras se ve, la celda de la barra superior se apaga. */
+.band {
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  background: var(--g-cta);
+  color: var(--sobre-ladrillo);
+  text-align: center;
+}
+.band__title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-stretch: var(--stretch-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* sobre el ladrillo, el acento del título va subrayado en blanco (no en rojo) */
+.band__mark {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+}
+.band__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding: 0.875rem 1.375rem;
+  border-radius: var(--radius-md);
+  background: var(--c-hueso);
+  color: var(--c-grafito);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color var(--dur);
+}
+.band__btn:hover {
+  background: var(--c-white);
+}
+.band__btn .arrow {
+  transition: transform 0.2s var(--ease);
+}
+.band__btn:hover .arrow {
+  transform: translateX(4px);
+}
+.band__btn:focus-visible {
+  outline: 2px solid var(--c-white);
+  outline-offset: 3px;
+}
+@media (max-width: 479px) {
+  .band__btn {
+    align-self: stretch;
+  }
 }

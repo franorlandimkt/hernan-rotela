@@ -2,10 +2,10 @@
 /**
  * Quién soy en celdas: la historia en primera persona, versión corta y grande (3 columnas) + la foto de
  * Hernán (src/assets/img/hernan.*; sin foto, la placa con el isotipo; en `npm run dev`, el nombre del archivo)
- * + "Siempre estoy construyéndome." en display, con el degradé ladrillo. Textos: landing.ts → about.
+ * + "Siempre estoy construyéndome." en display, con el degradé ladrillo. Sin botón propio: la sigue el
+ * testimonio, que es una franja ladrillo con su botón (dos rojos juntos competían). Textos: landing.ts → about.
  */
 import HeadRow from "../grid/HeadRow.astro";
-import EndRow from "../grid/EndRow.astro";
 import Img from "../ui/Img.astro";
 import { about as t } from "../../content/landing";
 import { site } from "../../data/site";
@@ -15,7 +15,7 @@ const photo = hasImg(t.photo);
 ---
 
 <section class="about" id="quien-soy" aria-labelledby="quien-soy-title">
-  <HeadRow label={t.label} title={t.h2} id="quien-soy-title" />
+  <HeadRow title={t.h2} id="quien-soy-title" />
   <div class="g">
     <div class="cell s-3 st-6 about__story reveal">
       {t.story.map((p) => <p class="t-big">{p}</p>)}
@@ -34,12 +34,10 @@ const photo = hasImg(t.photo);
       }
       <figcaption class="etiqueta about__tag">{t.photoTag}</figcaption>
     </figure>
-    <div class="cell s-2 st-4 cell--glow cell--split about__motto reveal" style="--glow-at:100% 100%;--glow-size:120% 110%;--glow-a:.5">
-      <p class="cell__label etiqueta">{t.quoteTag}</p>
+    <div class="cell s-2 st-4 cell--glow about__motto reveal" style="--glow-at:100% 100%;--glow-size:120% 110%;--glow-a:.5">
       <p class="about__quote">{t.quote}</p>
     </div>
   </div>
-  <EndRow label={t.cta} cta="quien-soy" note={t.note} />
 </section>
 
 <style>
@@ -82,6 +80,7 @@ const photo = hasImg(t.photo);
     font-size: 0.6875rem;
   }
   .about__motto {
+    justify-content: flex-end;
     gap: var(--space-5);
     container-type: inline-size;
   }

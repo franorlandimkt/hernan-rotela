@@ -1,23 +1,21 @@
 ---
 /**
- * Encabezado de sección en celdas: etiqueta (2 columnas) + título H2 (4 columnas) con bajada opcional.
+ * Encabezado de sección (v3.0): una sola celda a lo ancho, con el título H2 centrado y una bajada opcional.
+ * Sin etiqueta arriba: Franco pidió sacar los subtítulos chicos que repetían el título.
  * *texto* del título va en ladrillo (Marked.astro).
  */
 import Marked from "../ui/Marked.astro";
 interface Props {
-  label: string;
   title: string;
   id: string;
   sub?: string;
+  glow?: boolean;
 }
-const { label, title, id, sub } = Astro.props;
+const { title, id, sub, glow = false } = Astro.props;
 ---
 
 <div class="g head-row">
-  <div class="cell s-2 st-2 cell--split reveal">
-    <p class="cell__label cell__label--sq etiqueta">{label}</p>
-  </div>
-  <div class="cell s-4 st-4 reveal">
+  <div class:list={["cell s-6 reveal", { "cell--glow": glow }]} style={glow ? "--glow-at:50% 0%;--glow-size:70% 120%;--glow-a:.28" : undefined}>
     <h2 class="t-h1" id={id}><Marked text={title} /></h2>
     {sub && <p class="lead">{sub}</p>}
   </div>

@@ -21,11 +21,11 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 | WhatsApp en el navegador (libphonenumber) | `src/scripts/phone.ts` |
 | JSON-LD | `src/data/schema.ts` |
 | Tokens / estilos globales / grilla de celdas | `src/styles/tokens.css` / `global.css` / `grid.css` |
-| Primitivas de la carátula (celda, fila, celda CTA, encabezado, cierre de sección, módulo de caso) | `src/components/grid/` (`Cell`, `GridRow`, `CtaCell`, `HeadRow`, `EndRow`, `ProjectModule`) |
-| Marco de la home (barra superior, rieles, barra inferior / barra fija del celular) | `src/components/frame/` + `src/scripts/frame.ts` |
+| Primitivas de las láminas (celda, fila, celda CTA, encabezado, cierre de sección, módulo de proyecto; franja ladrillo `.band` en `grid.css`) | `src/components/grid/` (`Cell`, `GridRow`, `CtaCell`, `HeadRow`, `EndRow`, `ProjectModule`) |
+| Marco de la home (barra superior / barra fija del celular) | `src/components/frame/` + `src/scripts/frame.ts` |
 | Secciones (orden en `src/pages/index.astro`) | `src/components/sections/NN-Nombre.astro` (`00-Header` y `14-Footer` quedan para blog y privacidad: la home no tiene pie) |
 | Formulario pop-up + agenda | `src/components/sections/13-Form.astro` |
-| Video del hero (VSL, horizontal 16:9) / lightbox / cookies | `src/components/ui/Vsl.astro` / `Lightbox.astro` / `CookieBanner.astro` |
+| Video del hero (VSL, horizontal 16:9) / lightbox / cookies (videos testimonio: `public/video/testimonio-<key>.mp4`, ver `public/video/LEEME.txt`) | `src/components/ui/Vsl.astro` / `Lightbox.astro` / `CookieBanner.astro` |
 | Fotos, renders y planos (se detectan por nombre de archivo, sin tocar código) | `src/assets/img/` (nombres en `LEEME.md`) + `src/lib/images.ts` |
 | Envío a Sheets + API de conversiones | `netlify/functions/submit-lead.mts` |
 | Envío a Go High Level (campos personalizados + webhook) | `netlify/functions/ghl-lead.mts` |
@@ -48,22 +48,24 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 - **Cambiar copy o datos nunca requiere tocar componentes.** Si algo está hardcodeado en un componente, moverlo a `landing.ts` / `site.ts`.
 - Datos inventados o pendientes se marcan `// [PLACEHOLDER]`, `// [CONFIRMAR]` o `// [COMPLETAR]` al lado del valor. Lista: `npm run pendientes`.
 
-## Reglas de diseño (manual HABITAR, tema oscuro · v2.0 "la carátula")
-- **La página es la carátula de un plano: todo son celdas.** Celdas grafito (`--fondo` `#161616`, secundarias `--superficie`) con radio de 4 px, separadas por un gap (`--gap`: 1 px en el celular, 2 px desde 768) que deja ver `--linea`: esas son las líneas. Grilla de 6 columnas (2 en el celular); desde 1024, rieles a los costados y barras fijas arriba y abajo. Sin sombras, sin tarjetas flotando.
-- **Celda = etiqueta mono gris arriba a la izquierda + valor abajo.** Metadatos tipo superíndice en mono (`.sup`: "Casa en Escobar ^255,67 m²"). Las filas de datos de los casos caen debajo de los rótulos de la barra inferior.
-- **El CTA es una celda entera en ladrillo** (`CtaCell`, degradé `--g-cta`, texto blanco, flecha de trazo, 48 px mínimo): un `<a>` real con su `data-cta`. **Una sola celda roja por pantalla**: la de la barra superior se apaga sola cuando hay otra a la vista (`frame.ts`). Cada sección termina en una (`EndRow`).
+## Reglas de diseño (manual HABITAR, tema oscuro · v3.0 "láminas con aire")
+- **Láminas centradas con aire.** La página es una pila de secciones centradas (máx. `--sheet-max` 76rem, margen `--sheet-x`) sobre `--pagina` `#0d0d0d`, con `--sheet-gap` de aire entre una y otra. Cada sección es una lámina de celdas grafito (`--fondo` `#161616`, secundarias `--superficie`) separadas por el gap (`--gap`) que deja ver `--linea`. Grilla de 6 columnas (2 en el celular). **Sin rieles ni barra de rótulos abajo** (Franco: "sacá el pie"). Sin sombras.
+- **Aire adentro de las celdas**: `--cell-pad` va de 20 a 40 px. Si un texto queda pegado al borde, falta padding, no hay que achicar letra.
+- **Encabezado de sección = un título centrado** (`HeadRow`: H2 + bajada opcional). **Nada de etiquetas chicas arriba de los títulos ni subtítulos que repiten el título** (Franco: "tres títulos para decir lo mismo"). Antes de agregar una etiqueta, preguntate si el título ya lo dice. Metadatos tipo superíndice en mono (`.sup`: "Casa en Escobar ^255,67 m²").
+- **El CTA es una celda en ladrillo** (`CtaCell`, degradé `--g-cta`, texto blanco, flecha de trazo, 48 px mínimo): un `<a>` real con su `data-cta`. **Una sola celda roja por pantalla**: la de la barra superior se apaga sola cuando hay otra a la vista (`frame.ts`). Cada sección termina en una (`EndRow`: celda centrada con la línea y el botón).
 - **Todos los botones dicen lo mismo: "Quiero cotizar mi proyecto"** (`CTA` en `landing.ts`; en la barra, "Cotizá tu proyecto" / "Cotizar"). Llevan a la calculadora (el formulario), nunca a "agendar" directo.
-- **La home termina en el cierre** ("El próximo paso", celda ladrillo): sin pie. La política de privacidad va en chico dentro del cierre (la pide la ley: el formulario junta datos).
-- **Mucho rojo, siempre en degradé**: negro con el ladrillo en degradé (`.cell--glow`, con `--glow-at` / `--glow-size` / `--glow-a`) en el hero, las cifras, las etapas, "¿hay que pagar algo más?", la frase de Quién soy y las celdas "Quiero algo así". Rojo lleno solo en las celdas CTA; a sangre (6 columnas), solo el cierre. Franco lo pidió así: que no quede monocromático. Si dos cosas grandes en rojo compiten en una pantalla, sacá una.
-- Datos clave (cifras, número de paso, sección activa) en `--ladrillo-texto` y en mono. Punto ladrillo que late junto a la hora local (quieto con "reducir movimiento").
-- **Sin amarillo ni otros colores de apoyo.** El marcador de texto (`.hl`) es tinte ladrillo con texto en tinta.
+- **La home termina en el cierre** (celda ladrillo): sin pie ni copyright. La política de privacidad va en chico debajo del botón del cierre (la pide la ley: el formulario junta datos).
+- **Mucho rojo, siempre en degradé**: negro con el ladrillo en degradé (`.cell--glow`) en el hero, las cifras, las etapas, la frase de Quién soy y las celdas "Quiero algo así". **Franjas ladrillo a lo ancho** (`.band`, botón en hueso `.band__btn`): la solución de "Lo caro no es el proyecto", el testimonio y el cierre. Nunca dos a la vista a la vez: entre una y otra va una sección entera, y la sección de antes no termina en celda roja (por eso Quién soy no tiene `EndRow`: la sigue el testimonio).
+- **Verde de apoyo, solo para lo que está bien**: `--verde-texto` en los checks (lo que incluye, "te va a servir si", "con proyecto"), `--c-verde` en el punto de estado "aprobada" y en el "en línea" de la videollamada. Nunca botones, títulos ni fondos grandes: el CTA es ladrillo. Sin amarillo ni azul.
+- Datos clave (cifras, número de paso, sección activa) en `--ladrillo-texto` y en mono.
 - Ladrillo puro (`--c-ladrillo`) en texto solo a 24 px o más; texto chico → `--ladrillo-texto`. `--c-hormigon` nunca es texto. Cuerpo mínimo 17 px (le habla a una pareja que invierte en su casa, no a diseñadores).
 - Títulos en Archivo ancha (`font-stretch: 112 %`, 700–800); lo técnico (etiquetas, m², medidas, precios) en IBM Plex Mono.
 - Ángulos rectos: radios de 2–4 px (8 px solo el pop-up del formulario y el video cuando queda chico en la esquina). Íconos de trazo 1,5 px, esquinas rectas (`Icon.astro`).
 - La cota (`.cota`): máximo una por pantalla. Grilla de plano (`.cell--grid`, `.s-grid`): siempre tenue.
 - Un solo H1 (hero). H2 por sección (`HeadRow`), H3 adentro. Contraste AA.
 - El hero: celda del titular (con la cota) + celda CTA + línea en mono a la izquierda, el video horizontal a la derecha; en el celular, título → video → botón. El botón entra en la primera pantalla en 1280×720 y en 390×844 (también en 375×667).
-- Celular: grilla de 2 columnas, sin rieles (su contenido va al pie), barra superior logo + "Precio", barra fija "Calculá el precio de tus planos" después del hero (el aviso de cookies va arriba de ella: `--bar-h`), tiras de renders en carrusel con scroll-snap.
+- Celular: grilla de 2 columnas, barra superior logo + "Cotizar", barra fija "Quiero cotizar mi proyecto" después del hero (el aviso de cookies va arriba de ella: `--bar-h`), renders en carrusel con scroll-snap (1,15 a la vista).
+- Proyectos: carrusel grande solo para los que tienen imágenes; los demás van como fichas chicas ("También proyecté"), nunca lugares vacíos. Planos publicados siempre sin datos personales del rótulo (ver `src/assets/img/LEEME.md`).
 - Animaciones al hacer scroll: solo un fade de 180 ms del contenido de cada celda, nada con "reducir movimiento".
 - La web vende una cosa: la videollamada con Hernán. Cada sección termina en un botón al formulario.
 - Pocos bloques de texto: lo que se pueda mostrar como lista, línea de tiempo, barra o ficha, no va en párrafo.

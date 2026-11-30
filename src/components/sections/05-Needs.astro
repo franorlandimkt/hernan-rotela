@@ -10,7 +10,7 @@ import { needs as t } from "../../content/landing";
 ---
 
 <section class="needs" id="que-necesitas" aria-labelledby="needs-title">
-  <HeadRow label={t.label} title={t.h2} id="needs-title" />
+  <HeadRow title={t.h2} id="needs-title" />
   <div class="g">
     <div class="cell s-3 st-6 cell--glow needs__text reveal" style="--glow-at:0% 0%;--glow-size:90% 100%;--glow-a:.22">
       <p class="t-big">{t.text}</p>
@@ -18,9 +18,7 @@ import { needs as t } from "../../content/landing";
     {
       t.items.map((it, i) => (
         <div class="cell s-1 st-2 cell--split needs__item reveal" style={`--delay:${i * 0.05}s`}>
-          <p class="cell__label etiqueta">
-            <span class="needs__n">{it.n}</span> · {it.tag}
-          </p>
+          <p class="needs__n" aria-hidden="true">{it.n}</p>
           <div class="needs__body">
             <h3 class="t-h3">{it.title}</h3>
             <p class="needs__desc">{it.text}</p>
@@ -41,6 +39,10 @@ import { needs as t } from "../../content/landing";
     gap: var(--space-5);
   }
   .needs__n {
+    font-family: var(--f-mono);
+    font-weight: 500;
+    font-size: var(--fs-num);
+    line-height: 1;
     color: var(--ladrillo-texto);
   }
   .needs__body {

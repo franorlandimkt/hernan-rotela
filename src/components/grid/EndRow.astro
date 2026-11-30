@@ -1,7 +1,8 @@
 ---
 /**
- * Cierre de cada sección: una línea en mono (4 columnas) + la celda CTA (2 columnas). La web vende una
- * cosa, la videollamada con Hernán: cada sección termina en el formulario.
+ * Cierre de cada sección (v3.0): una celda a lo ancho, centrada, con la línea en mono arriba y la celda CTA
+ * ladrillo debajo (un bloque del ancho del botón, no media fila). La web vende una cosa, la videollamada con
+ * Hernán: cada sección termina en el formulario.
  */
 import CtaCell from "./CtaCell.astro";
 interface Props {
@@ -13,24 +14,30 @@ const { label, cta, note } = Astro.props;
 ---
 
 <div class="g end-row">
-  {
-    note && (
-      <div class="cell s-4 st-3 cell--alt end-row__note reveal">
-        <p class="dato">{note}</p>
-      </div>
-    )
-  }
-  <CtaCell label={label} cta={cta} s={note ? 2 : 6} st={note ? 3 : 6} />
+  <div class="cell s-6 cell--alt end-row__cell">
+    {note && <p class="end-row__note reveal">{note}</p>}
+    <CtaCell label={label} cta={cta} class="end-row__cta" />
+  </div>
 </div>
 
 <style>
-  .end-row__note {
-    justify-content: center;
-    color: var(--tinta-2);
+  .end-row__cell {
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    text-align: center;
   }
-  @media (max-width: 767px) {
-    .end-row__note {
-      padding-block: 0.75rem;
-    }
+  .end-row__note {
+    max-width: 52ch;
+    color: var(--tinta-2);
+    font-size: var(--fs-body-lg);
+    text-wrap: balance;
+  }
+  .end-row__cell > :global(.end-row__cta) {
+    width: min(100%, 26rem);
+    min-height: 4.25rem;
+    grid-template-rows: auto;
+    align-items: center;
+    text-align: left;
   }
 </style>

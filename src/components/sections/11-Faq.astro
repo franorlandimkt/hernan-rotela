@@ -1,7 +1,8 @@
 ---
 /**
- * Preguntas frecuentes: cada pregunta es una fila de celdas (número + pregunta) que se expande con
- * <details>/<summary> (abre al primer toque, accesible sin JS). La respuesta cae en las columnas 2 a 6.
+ * Preguntas frecuentes: cada pregunta es una celda a lo ancho que se expande con <details>/<summary> (abre
+ * al primer toque, accesible sin JS). La respuesta cae debajo, en una celda secundaria (v3.0: sin la columna
+ * de números).
  * El mismo texto alimenta el JSON-LD FAQPage. Textos: landing.ts → faq.
  */
 import HeadRow from "../grid/HeadRow.astro";
@@ -10,15 +11,12 @@ import { faq as t } from "../../content/landing";
 ---
 
 <section class="faq" id="preguntas" aria-labelledby="faq-title">
-  <HeadRow label={t.label} title={t.h2} id="faq-title" />
+  <HeadRow title={t.h2} id="faq-title" />
   <div class="faq__list">
     {
-      t.items.map((f, i) => (
+      t.items.map((f) => (
         <details class="faq__item reveal">
           <summary class="faq__row">
-            <span class="cell faq__n" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <span class="cell faq__q">
               <h3 class="faq__qt">{f.q}</h3>
               <span class="faq__icon" aria-hidden="true" />
@@ -43,7 +41,6 @@ import { faq as t } from "../../content/landing";
   }
   .faq__row {
     display: grid;
-    grid-template-columns: 3.25rem minmax(0, 1fr);
     gap: var(--gap);
   }
   .faq__item summary {
@@ -53,21 +50,13 @@ import { faq as t } from "../../content/landing";
   .faq__item summary::-webkit-details-marker {
     display: none;
   }
-  .faq__n {
-    justify-content: center;
-    padding-inline: 0;
-    align-items: center;
-    font-family: var(--f-mono);
-    font-size: 0.875rem;
-    color: var(--tinta-2);
-  }
   .faq__q {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    min-height: 3.75rem;
-    padding-block: 1rem;
+    min-height: 4rem;
+    padding-block: 1.25rem;
     transition: background-color var(--dur);
   }
   .faq__item summary:hover .faq__q {
@@ -109,27 +98,13 @@ import { faq as t } from "../../content/landing";
   .faq__item[open] .faq__icon::after {
     transform: rotate(0deg);
   }
-  .faq__item[open] .faq__n {
+  .faq__item[open] .faq__qt {
     color: var(--ladrillo-texto);
   }
   .faq__arow {
     margin-top: var(--gap);
   }
-  .faq__a {
-    grid-column: 2;
-    max-width: none;
-  }
   .faq__a p {
     max-width: 68ch;
-  }
-  /* Desktop y tablet: número en la primera columna de la grilla, pregunta en las otras cinco */
-  @media (min-width: 768px) {
-    .faq__row {
-      grid-template-columns: calc((100% - var(--gap) * 5) / 6) minmax(0, 1fr);
-    }
-    .faq__n {
-      align-items: flex-start;
-      padding-inline: var(--cell-pad);
-    }
   }
 </style>

@@ -1,9 +1,8 @@
 ---
 /**
- * Barra superior fija de la carátula (home).
- *  - Desktop (≥1024): logo horizontal inverso (encima del riel izquierdo + la primera columna) · SERVICIO ·
- *    PROCESO · CASOS · PREGUNTAS · celda ladrillo "Calculá tu precio" (encima de la sexta columna y el riel
- *    derecho). Las columnas coinciden con las de la grilla.
+ * Barra superior fija (home), alineada con el ancho de la página (--sheet-max, centrada).
+ *  - Desktop (≥1024): logo · Proyectos · Servicio · Proceso · Preguntas (al centro) · celda ladrillo
+ *    "Cotizá tu proyecto".
  *  - Celular y tablet: logo + celda ladrillo "Precio".
  * La celda ladrillo abre el formulario (data-cta="nav") y se apaga mientras haya otra celda roja a la vista
  * (src/scripts/frame.ts). La sección a la vista se marca en ladrillo-texto.
@@ -20,7 +19,7 @@ import { frame as t, header } from "../../content/landing";
   <nav class="tbar__nav" aria-label={t.navLabel}>
     {
       t.nav.map((n, i) => (
-        <a class="cell tbar__link" href={n.href} data-nav-link>
+        <a class="tbar__link" href={n.href} data-nav-link>
           <span class="tbar__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
           <span class="etiqueta tbar__txt">{n.label}</span>
         </a>
@@ -41,17 +40,19 @@ import { frame as t, header } from "../../content/landing";
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--gap);
-    padding: var(--gap);
-    background: var(--linea);
+    padding: 0.375rem max(var(--sheet-x), calc((100% - var(--sheet-max)) / 2));
+    background: rgb(13 13 13 / 0.92);
+    border-bottom: 1px solid var(--linea);
+    backdrop-filter: blur(8px);
   }
-  .tbar > .cell,
-  .tbar__link {
-    height: var(--bar-top);
+  .tbar > .cell {
+    height: calc(var(--bar-top) - 0.75rem);
     padding-block: 0;
     justify-content: center;
   }
   .tbar__logo {
-    padding-inline: 0.875rem;
+    padding-inline: 0;
+    background: none;
   }
   .tbar__logo :global(.logo) {
     width: 140px;
@@ -82,32 +83,27 @@ import { frame as t, header } from "../../content/landing";
   }
   @media (min-width: 1024px) {
     .tbar {
-      grid-template-columns: var(--rail) repeat(6, minmax(0, 1fr)) var(--rail);
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
     }
     .tbar__logo {
-      grid-column: 1 / 3;
-      padding-inline: var(--cell-pad);
+      padding-inline: 0;
     }
     .tbar__logo :global(.logo) {
       width: 156px;
     }
     .tbar__nav {
-      grid-column: 3 / 7;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--gap);
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 0.2rem + 2vw, 2.5rem);
     }
     .tbar__link {
-      flex-direction: row;
+      position: relative;
+      display: inline-flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 0.75rem;
-      padding-inline: var(--cell-pad);
+      gap: 0.5rem;
+      padding-block: 0.5rem;
       text-decoration: none;
-      transition: color var(--dur), background-color var(--dur);
-    }
-    .tbar__link:hover {
-      background: var(--superficie);
     }
     .tbar__n {
       font-family: var(--f-mono);
@@ -116,7 +112,9 @@ import { frame as t, header } from "../../content/landing";
     }
     .tbar__txt {
       color: var(--tinta);
+      transition: color var(--dur);
     }
+    .tbar__link:hover .tbar__txt,
     .tbar__link[aria-current="true"] .tbar__txt,
     .tbar__link[aria-current="true"] .tbar__n {
       color: var(--ladrillo-texto);
@@ -124,15 +122,14 @@ import { frame as t, header } from "../../content/landing";
     .tbar__link[aria-current="true"]::after {
       content: "";
       position: absolute;
-      left: var(--cell-pad);
-      right: var(--cell-pad);
+      left: 0;
+      right: 0;
       bottom: 0;
       height: 2px;
       background: var(--c-ladrillo);
     }
     .tbar__cta {
-      grid-column: 7 / 9;
-      padding-inline: var(--cell-pad);
+      padding-inline: 1.25rem;
     }
   }
 </style>

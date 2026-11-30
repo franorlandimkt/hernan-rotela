@@ -1,17 +1,16 @@
 ---
 /**
- * HOME — la carátula de un plano: toda la página son celdas (src/styles/grid.css) dentro de un marco con
- * barra superior, rieles a los costados y barra inferior de rótulos (src/components/frame/).
+ * HOME — láminas de celdas centradas (src/styles/grid.css) debajo de la barra superior
+ * (src/components/frame/). Desde v3.0 sin rieles ni barra de rótulos: más aire y todo al centro.
  * El orden de las secciones se controla acá. Para ocultar una sección: comentá su línea.
- * Orden (v2.1, pedido de Franco): Hero (solo zona sur y oeste) → La videollamada (te llevás esto) →
+ * Orden (v3.0, pedido de Franco): Hero (solo zona sur y oeste) → La videollamada (te llevás esto) →
  * Proyectos (carrusel) → Lo caro no es el proyecto (fundamentos económicos) → Qué necesitás → Servicio →
- * Proceso → Testimonio → Quién soy → Para quién es → Preguntas → El próximo paso (cierre: la última celda,
- * sin pie). El formulario es un pop-up (sin JS queda abajo de todo).
+ * Proceso → Quién soy → Testimonio (franja ladrillo) → Para quién es → Preguntas → El próximo paso (cierre:
+ * la última celda, sin pie). El formulario es un pop-up (sin JS queda abajo de todo).
  * Todos los botones: "Quiero cotizar mi proyecto". Una sola celda roja por pantalla.
  */
 import Base from "../layouts/Base.astro";
 import TopBar from "../components/frame/TopBar.astro";
-import Rail from "../components/frame/Rail.astro";
 import BottomBar from "../components/frame/BottomBar.astro";
 import Hero from "../components/sections/01-Hero.astro";
 import Call from "../components/sections/02-Call.astro";
@@ -34,8 +33,6 @@ import { meta } from "../content/landing";
 
 <Base title={meta.homeTitle} description={meta.homeDescription} path="/" schema={homeSchema({ title: meta.homeTitle, description: meta.homeDescription })}>
   <TopBar />
-  <Rail side="left" />
-  <Rail side="right" />
   <div class="frame">
     <main id="contenido" class="sheet">
       <Hero />
@@ -45,8 +42,8 @@ import { meta } from "../content/landing";
       <Needs />
       <Stages />
       <Process />
-      <Testimonial />
       <About />
+      <Testimonial />
       <Fit />
       <Faq />
       <Closing />

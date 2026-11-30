@@ -1,17 +1,44 @@
 ---
 /**
- * Casos: un módulo por proyecto (ProjectModule.astro), solo de Hernán y con su estado real. Las filas de
- * datos de cada módulo caen debajo de los rótulos de la barra inferior (desktop).
- * Textos: landing.ts → projects. Renders: src/assets/img/proyecto-<key>-1.jpg … -5.jpg.
+ * Proyectos (v3.0): un módulo grande con carrusel por cada proyecto que ya tiene renders o planos en
+ * src/assets/img/ (ProjectModule.astro) y, debajo, "También proyecté": fichas chicas de los que todavía no
+ * tienen imágenes (sin lugares vacíos). Cuando se suben las imágenes de uno, pasa solo al módulo grande.
+ * Textos: landing.ts → projects. Imágenes: src/assets/img/proyecto-<key>-1.jpg, -2.jpg…
  */
 import HeadRow from "../grid/HeadRow.astro";
 import ProjectModule from "../grid/ProjectModule.astro";
 import { projects as t } from "../../content/landing";
+import { imgSeries } from "../../lib/images";
+
+const withImages = t.items.filter((p) => imgSeries(`proyecto-${p.key}`).length > 0);
+const rest = t.items.filter((p) => !withImages.includes(p));
 ---
 
 <section class="cases" id="casos" aria-labelledby="casos-title">
-  <HeadRow label={t.label} title={t.h2} sub={t.sub} id="casos-title" />
-  {t.items.map((item, i) => <ProjectModule item={item} index={i} />)}
+  <HeadRow title={t.h2} sub={t.sub} id="casos-title" />
+  {withImages.map((item) => <ProjectModule item={item} />)}
+  {
+    rest.length > 0 && (
+      <div class="g cases__more">
+        <div class="cell s-6 cell--alt cases__morehead reveal">
+          <h3 class="t-h3">{t.moreTitle}</h3>
+        </div>
+        {rest.map((p) => (
+          <article class="cell s-3 st-3 cases__card reveal" aria-labelledby={`caso-${p.key}-title`}>
+            <h4 class="t-h3 cases__name" id={`caso-${p.key}-title`}>
+              {p.name}
+              <span class="sup">{p.m2}</span>
+            </h4>
+            {p.note && <p class="cases__note">{p.note}</p>}
+            <p class="cases__meta dato">
+              <span class:list={["cases__dot", { "cases__dot--off": p.state === "tramite" }]} aria-hidden="true" />
+              {p.stage} · {p.status}
+            </p>
+          </article>
+        ))}
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -19,8 +46,42 @@ import { projects as t } from "../../content/landing";
     display: grid;
     gap: var(--gap);
   }
-  /* entre un caso y el siguiente, una línea doble: se lee como otra lámina */
-  .cases > :global(.pm + .pm) {
-    margin-top: calc(var(--gap) * 3);
+  /* entre un proyecto y el siguiente, aire: se lee como otra lámina */
+  .cases > :global(.pm + .pm),
+  .cases > :global(.pm + .cases__more) {
+    margin-top: calc(var(--gap) * 6);
+  }
+  .cases__morehead {
+    padding-block: 1rem;
+    align-items: center;
+    text-align: center;
+  }
+  .cases__card {
+    gap: var(--space-3);
+  }
+  .cases__name {
+    font-stretch: var(--stretch-display);
+  }
+  .cases__note {
+    color: var(--tinta-2);
+  }
+  .cases__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    color: var(--tinta);
+  }
+  .cases__dot {
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--c-verde);
+    box-shadow: 0 0 0 3px var(--verde-tinte);
+  }
+  .cases__dot--off {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--tinta);
   }
 </style>

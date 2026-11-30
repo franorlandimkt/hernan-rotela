@@ -14,16 +14,22 @@
   --c-ladrillo-hondo: #7a1f10; /* fondo del degradé de las celdas CTA (blanco encima: 10:1) */
   --c-hormigon: #8c8a85; /* bloques y gráficos, NUNCA texto */
   --c-white: #ffffff;
+  /* Verde de apoyo (v3.0, pedido de Franco): solo para lo que está bien / aprobado (checks, estado
+     "aprobada", "en línea"). Nunca botones ni títulos: el CTA sigue siendo ladrillo. */
+  --c-verde: #2f8a55; /* rellenos chicos (punto de estado, fondo de check) */
 
   /* ---- Tema oscuro (por defecto: toda la web) ---- */
   --fondo: #161616; /* celdas */
   --superficie: #232221; /* celdas secundarias, vacías, campos */
   --tinta: #f2ede6; /* texto: 15,9:1 sobre fondo */
   --tinta-2: #b9b4ac; /* etiquetas y secundario: 8,9:1 sobre fondo, 7,6:1 sobre superficie */
-  --linea: #3a3836; /* el gap entre celdas (las "líneas" de la carátula). No para texto */
+  --linea: #2e2c2a; /* el gap entre celdas (las "líneas" de cada lámina). No para texto */
   --ladrillo-texto: #f07a5e; /* ladrillo para texto chico: 6,4:1 sobre fondo */
   --sobre-ladrillo: #ffffff; /* texto sobre ladrillo: 4,7:1 (sobre el degradé, más) */
   --ladrillo-tinte: #4a231a; /* fondo de resaltado (marcador): texto en tinta encima (10:1) */
+  --verde-texto: #6fcf8f; /* verde para íconos y texto chico: 10:1 sobre fondo */
+  --verde-tinte: #17301f; /* fondo suave verde (con tinta encima) */
+  --pagina: #0d0d0d; /* el fondo de la página, entre una lámina y la otra */
   --focus: var(--c-hueso);
 
   /* Degradés ladrillo (negro con el rojo en degradé: la identidad de la web). Nunca rojo plano a sangre
@@ -74,11 +80,14 @@
 
   /* ---- La carátula (grilla de celdas) ---- */
   --gap: 1px; /* línea entre celdas: 1 px en el celular, 2 px desde 768 */
-  --cell-pad: clamp(1rem, 0.75rem + 0.8vw, 1.5rem);
-  --rail: 3rem; /* riel lateral (solo ≥1024) */
-  --rail-x: 0px; /* lo que ocupa el riel a cada lado (0 sin rieles): para lo que flota en las esquinas */
+  --cell-pad: clamp(1.25rem, 0.85rem + 1.5vw, 2.5rem); /* más aire adentro de cada celda (v3.0) */
+  --sheet-max: 76rem; /* ancho máximo de la página: todo centrado */
+  --sheet-x: clamp(0.75rem, 0.2rem + 2.4vw, 2.5rem); /* margen a los costados de la página */
+  --sheet-gap: clamp(2.5rem, 1.6rem + 3.6vw, 5rem); /* aire entre una sección y la siguiente */
+  --rail: 0px; /* sin rieles desde v3.0 */
+  --rail-x: 0px; /* lo que flota en las esquinas (video chico, cookies) se apoya en el borde */
   --bar-top: 3.25rem; /* barra superior */
-  --bar-bottom: 0px; /* barra inferior de rótulos (solo ≥1024) */
+  --bar-bottom: 0px; /* sin barra inferior de rótulos desde v3.0 */
   --cols: 2; /* columnas de la grilla: 2 en el celular, 6 desde 768 */
 
   /* ---- Formas (ángulos rectos) ---- */
@@ -115,7 +124,7 @@
   --superficie: #232221;
   --tinta: #f2ede6;
   --tinta-2: #b9b4ac;
-  --linea: #3a3836;
+  --linea: #2e2c2a;
   --ladrillo-texto: #f07a5e;
   --ladrillo-tinte: #4a231a;
   --focus: var(--c-hueso);
@@ -130,8 +139,6 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --bar-top: 3.5rem;
-    --bar-bottom: 2.5rem;
-    --rail-x: calc(var(--rail) + var(--gap) * 2);
+    --bar-top: 4rem;
   }
 }

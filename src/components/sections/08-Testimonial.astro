@@ -1,13 +1,12 @@
 ---
 /**
- * Testimonio en celdas: la cita grande (fragmento textual del audio, con la frase marcada) en 4 columnas +
- * la celda del audio (reproductor si hay archivo en public/audio/, la persona y el origen) en 2.
+ * Testimonio (v3.0): franja ladrillo a lo ancho (.band, como el cierre) con la cita grande (fragmento
+ * textual del audio, la frase marcada subrayada), la persona, el reproductor del audio (si hay archivo en
+ * public/audio/) y el botón a cotizar en hueso. Sin título repetido arriba (el H2 es para lectores).
  * Solo testimonios reales. Con publish: false (falta la autorización, [CONFIRMAR]) NO se publica: en
  * `npm run dev` se ve con el borde de pendiente. Sin schema Review hasta tener reseñas públicas verificables.
  * Fotos (src/assets/img/, aparecen solas): <key>.jpg = la persona · testimonio-<key>.jpg = captura del chat.
  */
-import HeadRow from "../grid/HeadRow.astro";
-import EndRow from "../grid/EndRow.astro";
 import Img from "../ui/Img.astro";
 import Icon from "../illustrations/Icon.astro";
 import { testimonial as t } from "../../content/landing";
@@ -32,6 +31,7 @@ const items = t.items
     };
   });
 const pending = items.some((i) => !i.publish);
+const videos = t.videos.filter((v) => hasFile(v.src)).map((v) => ({ ...v, poster: hasFile(v.poster) ? v.poster : undefined }));
 // barras de la "onda" del audio (decorativas)
 const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8, 14, 10, 6, 12, 7];
 ---
@@ -39,23 +39,21 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
 {
   items.length > 0 && (
     <section class:list={["testimonial", { pendiente: pending }]} id="testimonio" aria-labelledby="testimonio-title">
-      <HeadRow label={t.label} title={t.h2} id="testimonio-title" />
+      <h2 class="sr-only" id="testimonio-title">{t.h2}</h2>
       {items.map((it) => (
         <figure class="g testimonial__item">
-          <div class="cell s-4 st-6 cell--glow testimonial__main reveal" style="--glow-at:0% 0%;--glow-size:80% 110%;--glow-a:.3">
+          <div class="cell s-6 band testimonial__band">
             <span class="testimonial__mark" aria-hidden="true">
               “
             </span>
-            <blockquote class="testimonial__quote">
+            <blockquote class="testimonial__quote reveal">
               <p>
                 {it.parts[0]}
-                {it.parts[1] && <span class="hl">{it.parts[1]}</span>}
+                {it.parts[1] && <span class="testimonial__hl">{it.parts[1]}</span>}
                 {it.parts[2]}
               </p>
             </blockquote>
-          </div>
-          <figcaption class="stack s-2 st-6">
-            <div class="cell testimonial__who reveal">
+            <figcaption class="testimonial__who">
               <span class="testimonial__avatar">
                 {it.photo ? <Img name={it.key} alt={t.photoAlt.replace("{nombre}", it.name)} widths={[96, 192]} sizes="56px" aspect="1/1" /> : <span aria-hidden="true">{it.name.charAt(0)}</span>}
               </span>
@@ -63,13 +61,9 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
                 <strong class="t-h3">{it.name}</strong>
                 <span class="dato">{it.detail}</span>
               </span>
-            </div>
+            </figcaption>
             {(it.hasAudio || DEV) && (
-              <div class="cell cell--alt testimonial__audio reveal" data-audio>
-                <p class="cell__label etiqueta">
-                  <Icon name="audio" size={16} />
-                  {it.source}
-                </p>
+              <div class="testimonial__audio" data-audio>
                 <div class="testimonial__player">
                   <button type="button" class="testimonial__play" data-audio-play aria-label={`${t.audioPlay}: ${it.name}`} data-label-play={`${t.audioPlay}: ${it.name}`} data-label-pause={`${t.audioPause}: ${it.name}`} disabled={!it.hasAudio}>
                     <span class="testimonial__playico" aria-hidden="true">
@@ -85,21 +79,41 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
                     ))}
                   </span>
                   <span class="dato testimonial__time" data-audio-time>
-                    {t.audioPlay}
+                    {it.source}
                   </span>
                 </div>
                 {it.hasAudio ? <audio preload="none" src={it.audio} data-audio-el /> : <p class="slot-dev">{t.audioPending}</p>}
               </div>
             )}
             {it.capture && (
-              <div class="cell cell--flush testimonial__capture reveal">
+              <div class="testimonial__capture">
                 <Img name={`testimonio-${it.key}`} alt={t.captureAlt.replace("{nombre}", it.name)} lightbox="testimonios" widths={[400, 800]} sizes="(min-width: 1024px) 28vw, 80vw" />
               </div>
             )}
-          </figcaption>
+            {videos.length > 0 && (
+              <div class="testimonial__videos">
+                <p class="t-h3">{t.videosTitle}</p>
+                <ul class="testimonial__vlist">
+                  {videos.map((v) => (
+                    <li class="testimonial__vitem">
+                      <video class="testimonial__video" src={v.src} poster={v.poster} controls playsinline preload="none" aria-label={t.videoLabel.replace("{nombre}", v.name)} data-tvideo />
+                      <span class="testimonial__vname">
+                        <strong>{v.name}</strong>
+                        <span class="dato">{v.detail}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {DEV && videos.length === 0 && <p class="slot-dev">{t.videosPending}</p>}
+            <a class="band__btn" href="#cotiza" data-cta="testimonio" data-cta-cell="page">
+              <span>{t.cta}</span>
+              <Icon name="arrow-right" size={22} class="arrow" />
+            </a>
+          </div>
         </figure>
       ))}
-      <EndRow label={t.cta} cta="testimonio" note={t.note} />
     </section>
   )
 }
@@ -108,10 +122,8 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
   .testimonial__item {
     margin: 0;
   }
-  .testimonial__main {
-    justify-content: space-between;
+  .testimonial__band {
     gap: var(--space-4);
-    min-height: 18rem;
   }
   .testimonial__mark {
     display: block;
@@ -120,23 +132,33 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
     font-weight: 800;
     font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
     line-height: 1;
-    color: var(--c-ladrillo);
+    color: rgb(255 255 255 / 0.9);
   }
   .testimonial__quote {
     margin: 0;
   }
   .testimonial__quote p {
+    max-width: 30ch;
+    margin-inline: auto;
     font-family: var(--f-display);
     font-stretch: var(--stretch-display);
     font-weight: 700;
-    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.75rem);
     line-height: 1.2;
     text-wrap: balance;
   }
+  /* sobre el ladrillo, la frase marcada va subrayada en blanco */
+  .testimonial__hl {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.14em;
+  }
   .testimonial__who {
-    flex-direction: row;
+    display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-3);
+    text-align: left;
   }
   .testimonial__avatar {
     display: grid;
@@ -145,9 +167,9 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
     width: 3.5rem;
     height: 3.5rem;
     overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--g-cta);
-    color: var(--c-white);
+    border-radius: 50%;
+    background: var(--c-hueso);
+    color: var(--c-ladrillo-hondo);
     font-family: var(--f-display);
     font-weight: 800;
     font-size: 1.5rem;
@@ -157,34 +179,36 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
     gap: 0.125rem;
   }
   .testimonial__whotxt .dato {
-    color: var(--tinta-2);
+    color: var(--c-white);
   }
   .testimonial__audio {
-    flex-grow: 1;
-    justify-content: space-between;
+    width: min(100%, 26rem);
   }
   .testimonial__player {
     display: flex;
     align-items: center;
     gap: 0.875rem;
+    padding: 0.625rem 1rem 0.625rem 0.625rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.22);
   }
   .testimonial__play {
     display: grid;
     place-items: center;
     flex: none;
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 3rem;
+    height: 3rem;
     border: 0;
     border-radius: 50%;
-    background: var(--g-cta);
-    color: var(--c-white);
+    background: var(--c-hueso);
+    color: var(--c-ladrillo-hondo);
     transition: transform 0.15s var(--ease);
   }
   .testimonial__play:hover:not(:disabled) {
     transform: scale(1.06);
   }
   .testimonial__play:disabled {
-    opacity: 0.5;
+    opacity: 0.6;
     cursor: default;
   }
   .testimonial__playico :global(.ico) {
@@ -199,11 +223,18 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
   }
   .testimonial__time {
     margin-left: auto;
-    color: var(--tinta-2);
+    color: rgb(255 255 255 / 0.9);
     white-space: nowrap;
   }
-  /* la onda se "llena" mientras suena */
+  .testimonial__wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 2rem;
+  }
   .testimonial__wave i {
+    width: 3px;
+    background: rgb(255 255 255 / 0.85);
     transition: opacity 0.2s;
   }
   .is-playing .testimonial__wave i {
@@ -220,16 +251,59 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
       transform: scaleY(0.45);
     }
   }
-  .testimonial__wave {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    height: 2rem;
+  .testimonial__capture {
+    width: min(100%, 22rem);
+    overflow: hidden;
+    border-radius: var(--radius-md);
   }
-  .testimonial__wave i {
-    width: 3px;
-    background: var(--ladrillo-texto);
-    opacity: 0.85;
+  /* Videos testimonio (verticales, del celular): fila centrada, se desliza en el celular */
+  .testimonial__videos {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    margin-top: var(--space-3);
+  }
+  .testimonial__vlist {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+  .testimonial__vitem {
+    flex: 0 0 min(13.5rem, 62vw);
+    display: grid;
+    gap: 0.5rem;
+    scroll-snap-align: center;
+    text-align: left;
+  }
+  .testimonial__video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: rgb(0 0 0 / 0.35);
+  }
+  .testimonial__vname {
+    display: grid;
+    gap: 0.125rem;
+  }
+  .testimonial__vname .dato {
+    color: var(--c-white);
+    font-size: 0.8125rem;
+  }
+  @media (max-width: 767px) {
+    .testimonial__vlist {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 479px) {
+    .testimonial__wave {
+      display: none;
+    }
   }
 </style>
 
@@ -254,4 +328,8 @@ const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 6, 9, 17, 11, 5, 8,
     });
     document.addEventListener("hr:form-open", () => audio.pause());
   });
+  // Videos testimonio: uno a la vez, y se pausan si se abre el formulario.
+  const tvideos = Array.from(document.querySelectorAll<HTMLVideoElement>("[data-tvideo]"));
+  tvideos.forEach((v) => v.addEventListener("play", () => tvideos.forEach((o) => o !== v && o.pause())));
+  document.addEventListener("hr:form-open", () => tvideos.forEach((v) => v.pause()));
 </script>

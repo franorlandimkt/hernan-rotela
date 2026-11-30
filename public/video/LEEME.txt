@@ -13,3 +13,12 @@ Comprimir (ffmpeg):
     ffmpeg -ss 00:00:01 -i hernan.mp4 -frames:v 1 -q:v 3 hernan-poster.jpg
   Confirmación (vertical):
     ffmpeg -i original.mp4 -vf "scale=720:-2,setsar=1" -c:v libx264 -crf 24 -preset slow -c:a aac -b:a 128k -movflags +faststart confirmacion.mp4
+
+3) Videos testimonio (franja roja del testimonio, home). Originales en el Drive de Hernán → Testimonios
+   (Casa Jeremy Santa Clara.mov, Casas Sergio.mov, Casa Lucas.mov, Casa Giselle.MP4). Nombres:
+     testimonio-jeremy.mp4 · testimonio-sergio.mp4 · testimonio-lucas.mp4 · testimonio-giselle.mp4
+   (+ el póster opcional con el mismo nombre en .jpg). Aparecen solos cuando el archivo está acá.
+   Verticales del celular → 720 px de ancho, sin pasar de ~10 MB cada uno:
+    ffmpeg -i "Casa Jeremy Santa Clara.mov" -vf "scale=720:-2,setsar=1" -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k -movflags +faststart testimonio-jeremy.mp4
+    ffmpeg -ss 00:00:02 -i testimonio-jeremy.mp4 -frames:v 1 -q:v 3 testimonio-jeremy.jpg
+   Si el video es horizontal, igual se ve recortado al centro (9:16).

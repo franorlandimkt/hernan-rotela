@@ -1,55 +1,45 @@
 ---
 /**
- * Módulo de proyecto:
- *  1. celda de título (con la superficie como superíndice en mono) + celda de una línea con las flechas
- *  2. carrusel de imágenes (scroll-snap, flechas, deslizable): los renders del proyecto (lightbox) y, al
- *     final, "Quiero cotizar algo así" (abre el formulario con data-cta="caso-<key>"). Cada imagen ocupa 2
- *     columnas de la grilla (se ven 3 en desktop, 1,5 en el celular).
- *     Mientras no estén los renders, cada lugar se ve como una lámina vacía (grilla de plano + isotipo +
- *     "Imagen n de N"); en `npm run dev` dice qué archivo espera. Franco pidió el carrusel con placeholders.
- *  3. fila de datos alineada con la barra inferior: OBRA · UBICACIÓN · SUPERFICIE · ETAPA · ESTADO · PROFESIONAL.
- *     En desktop la etiqueta la pone la barra de abajo (acá queda para lectores de pantalla); en el celular
- *     cada dato lleva su etiqueta.
- * Renders: src/assets/img/proyecto-<key>-1.jpg, -2.jpg… (solo material propio de Hernán; los que haya).
- * Nunca "obra terminada".
+ * Módulo de proyecto (v3.0), solo para los proyectos con imágenes (los que no tienen van como ficha chica en
+ * 03-Cases.astro):
+ *  1. celda de título: nombre con la superficie como superíndice en mono, una línea y las flechas.
+ *  2. carrusel (scroll-snap, flechas, deslizable): renders y planos del proyecto (se abren en grande) y, al
+ *     final, "Quiero cotizar algo así" (abre el formulario con data-cta="caso-<key>"). 2 a la vista en
+ *     desktop, 1,15 en el celular (se nota que sigue).
+ *  3. ficha: ubicación · superficie · etapa · estado (punto verde = aprobada; hueco = en aprobación).
+ * Imágenes: src/assets/img/proyecto-<key>-1.jpg, -2.jpg… (solo material propio de Hernán). Nunca "obra
+ * terminada".
  */
 import Img from "../ui/Img.astro";
 import Icon from "../illustrations/Icon.astro";
-import { projects as t, frame } from "../../content/landing";
-import { site } from "../../data/site";
-import { imgSeries, DEV } from "../../lib/images";
+import { projects as t } from "../../content/landing";
+import { imgSeries } from "../../lib/images";
 
 interface Props {
   item: (typeof t.items)[number];
-  index: number;
 }
-const { item: p, index } = Astro.props;
+const { item: p } = Astro.props;
 const images = imgSeries(`proyecto-${p.key}`);
-const total = Math.max(images.length, t.stripSlots);
-const slots = Array.from({ length: total }, (_, i) => images[i] ?? null);
 const alt = (n: number) => p.alts?.[n] ?? t.imageAlt.replace("{titulo}", p.title).replace("{lugar}", p.place).replace("{n}", String(n));
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 const id = `caso-${p.key}`;
 const data: [string, string][] = [
-  [frame.bottom[0], p.title],
-  [frame.bottom[1], p.place],
-  [frame.bottom[2], p.m2],
-  [frame.bottom[3], p.stage],
-  [frame.bottom[4], p.status],
-  [frame.bottom[5], t.professional],
+  [t.fields.place, p.place],
+  [t.fields.m2, p.m2],
+  [t.fields.stage, p.stage],
+  [t.fields.status, p.status],
 ];
 ---
 
 <article class="pm" aria-labelledby={`${id}-title`} data-carousel>
   <div class="g">
-    <div class="cell s-2 st-6 pm__title reveal">
-      <p class="cell__label etiqueta">{t.caseTag} {String(index + 1).padStart(2, "0")}</p>
-      <h3 class="t-h2 pm__name" id={`${id}-title`}>
-        {p.name}<span class="sup">{p.m2}</span>
-      </h3>
-    </div>
-    <div class="cell s-4 st-6 pm__line reveal">
-      {p.note && <p class="t-big">{p.note}</p>}
+    <div class="cell s-6 pm__head reveal">
+      <div class="pm__headtxt">
+        <h3 class="t-h2 pm__name" id={`${id}-title`}>
+          {p.name}<span class="sup">{p.m2}</span>
+        </h3>
+        {p.note && <p class="pm__note">{p.note}</p>}
+      </div>
       <div class="pm__nav">
         <button type="button" class="pm__btn" data-prev aria-label={t.carousel.prev} disabled>
           <Icon name="arrow-left" size={20} />
@@ -63,17 +53,9 @@ const data: [string, string][] = [
 
   <ul class="pm__track" data-track aria-label={fill(t.carousel.label, { nombre: p.name })}>
     {
-      slots.map((name, i) => (
+      images.map((name, i) => (
         <li class="cell cell--flush pm__slot">
-          {name ? (
-            <Img name={name} alt={alt(i + 1)} lightbox={`caso-${p.key}`} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 32vw, 64vw" aspect="4/3" class="pm__img" />
-          ) : (
-            <div class="pm__ph cell--grid">
-              <img src={site.logo.isoInverse} alt="" width="72" height="58" loading="lazy" decoding="async" class="pm__iso" />
-              <span class="etiqueta pm__phn">{fill(t.carousel.slot, { n: i + 1, total })}</span>
-              {DEV && <span class="slot-dev pm__dev">src/assets/img/proyecto-{p.key}-{i + 1}.jpg [PLACEHOLDER]</span>}
-            </div>
-          )}
+          <Img name={name} alt={alt(i + 1)} lightbox={id} widths={[560, 900, 1400]} sizes="(min-width: 1216px) 600px, (min-width: 768px) 49vw, 86vw" aspect="3/2" class="pm__img" />
         </li>
       ))
     }
@@ -88,13 +70,13 @@ const data: [string, string][] = [
     </li>
   </ul>
 
-<dl class="g pm__data">
+  <dl class="g pm__data">
     {
       data.map(([k, v], i) => (
-        <div class:list={["cell cell--alt s-1 st-2 sm-1 pm__datum reveal", { "pm__datum--state": i === 4 }]}>
+        <div class:list={["cell cell--alt s-1 sm-1 pm__datum reveal", { "pm__datum--state": i === 3 }]}>
           <dt class="etiqueta pm__dt">{k}</dt>
-          <dd class="dato">
-            {i === 4 && <span class:list={["pm__dot", { "pm__dot--off": p.state === "tramite" }]} aria-hidden="true" />}
+          <dd class="pm__dd">
+            {i === 3 && <span class:list={["pm__dot", { "pm__dot--off": p.state === "tramite" }]} aria-hidden="true" />}
             {v}
           </dd>
         </div>
@@ -108,25 +90,28 @@ const data: [string, string][] = [
     display: grid;
     gap: var(--gap);
   }
-  .pm__title {
+  .pm__head {
+    flex-direction: row;
+    align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-4);
+  }
+  .pm__headtxt {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 46rem;
   }
   .pm__name {
     font-stretch: var(--stretch-display);
   }
-  .pm__line {
-    justify-content: flex-end;
+  .pm__note {
     color: var(--tinta-2);
-  }
-  .pm__line {
-    position: relative;
+    font-size: var(--fs-body-lg);
   }
   .pm__nav {
     display: flex;
-    gap: var(--gap);
-    align-self: flex-end;
-    margin-top: auto;
+    flex: none;
+    gap: 0.5rem;
   }
   .pm__btn {
     display: grid;
@@ -150,7 +135,7 @@ const data: [string, string][] = [
     opacity: 0.35;
     cursor: default;
   }
-  /* El carrusel: cada lugar = 2 columnas de la grilla (3 a la vista en desktop) */
+  /* El carrusel: 2 imágenes a la vista en desktop y tablet */
   .pm__track {
     list-style: none;
     display: flex;
@@ -165,9 +150,9 @@ const data: [string, string][] = [
     display: none;
   }
   .pm__slot {
-    flex: 0 0 calc((100% - var(--gap) * 2) / 3);
+    flex: 0 0 calc((100% - var(--gap)) / 2);
     scroll-snap-align: start;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     background: var(--superficie);
   }
   .pm__slot :global(.lb-trigger),
@@ -178,27 +163,6 @@ const data: [string, string][] = [
   }
   .pm__slot :global(.pm__img) {
     object-fit: cover;
-  }
-  .pm__ph {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 100%;
-    background-color: var(--superficie);
-  }
-  .pm__iso {
-    opacity: 0.35;
-  }
-  .pm__phn {
-    position: absolute;
-    left: var(--cell-pad);
-    bottom: var(--cell-pad);
-    font-size: 0.6875rem;
-  }
-  .pm__dev {
-    position: absolute;
-    inset: auto var(--cell-pad) 3rem;
-    padding: 0.5rem;
   }
   .pm__slot--cta {
     display: grid;
@@ -235,13 +199,20 @@ const data: [string, string][] = [
   .pm__more .arrow {
     transition: transform 0.2s var(--ease);
   }
+  .pm__data {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pm__data > .pm__datum {
+    grid-column: auto;
+  }
   .pm__datum {
     gap: 0.375rem;
-    padding-block: 0.875rem;
+    padding-block: 1rem;
   }
-  .pm__datum dd {
+  .pm__dd {
     margin: 0;
     color: var(--tinta);
+    font-weight: 500;
   }
   .pm__dt {
     font-size: 0.6875rem;
@@ -249,38 +220,28 @@ const data: [string, string][] = [
   }
   .pm__dot {
     display: inline-block;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.625rem;
+    height: 0.625rem;
     margin-right: 0.5rem;
-    background: var(--c-ladrillo);
+    border-radius: 50%;
+    background: var(--c-verde);
+    box-shadow: 0 0 0 3px var(--verde-tinte);
     vertical-align: 0.05em;
   }
   .pm__dot--off {
     background: transparent;
     box-shadow: inset 0 0 0 1.5px var(--tinta);
   }
-  /* Celular: 1,5 imágenes a la vista (se nota que sigue) */
+  /* Celular: 1,15 imágenes a la vista (se nota que sigue); ficha en 2 columnas */
   @media (max-width: 767px) {
     .pm__slot {
-      flex-basis: calc((100% - var(--gap)) / 1.5);
+      flex-basis: calc((100% - var(--gap)) / 1.15);
     }
     .pm__nav {
       display: none;
     }
-    .pm__datum--state,
-    .pm__datum:last-child {
-      grid-column: 1 / -1;
-    }
-  }
-  /* Desktop: la etiqueta de cada dato la pone la barra inferior, alineada con esta fila */
-  @media (min-width: 1024px) {
-    .pm__dt {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+    .pm__data {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

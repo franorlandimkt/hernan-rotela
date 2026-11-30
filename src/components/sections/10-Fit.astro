@@ -11,7 +11,7 @@ import { fit as t, remote } from "../../content/landing";
 ---
 
 <section class="fit" id="para-quien" aria-labelledby="fit-title">
-  <HeadRow label={t.label} title={t.h2} id="fit-title" />
+  <HeadRow title={t.h2} id="fit-title" />
   <div class="g">
     <div class="stack s-3 st-3 fit__col">
       <div class="cell cell--glow fit__head reveal" style="--glow-at:0% 0%;--glow-size:120% 160%;--glow-a:.35">
@@ -41,13 +41,9 @@ import { fit as t, remote } from "../../content/landing";
     </div>
   </div>
   <div class="g" id="a-distancia">
-    <div class="cell s-2 st-6 cell--split reveal">
-      <p class="cell__label cell__label--sq etiqueta">{remote.label}</p>
-      <p class="dato fit__tag">{remote.tag}</p>
-    </div>
-    <div class="cell s-4 st-6 reveal">
-      <h3 class="t-h3">{remote.h2}</h3>
-      <p>{remote.text}</p>
+    <div class="cell s-6 fit__remote reveal">
+      <h3 class="t-h2 fit__rtitle">{remote.h2}</h3>
+      <p class="fit__rtext">{remote.text}</p>
       <p class="fit__muted">{remote.note}</p>
     </div>
   </div>
@@ -71,10 +67,21 @@ import { fit as t, remote } from "../../content/landing";
     color: var(--tinta-2);
   }
   .fit__item :global(.fit__ico--yes) {
-    color: var(--ladrillo-texto);
+    color: var(--verde-texto);
   }
-  .fit__tag {
-    color: var(--ladrillo-texto);
+  .fit__remote {
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    text-align: center;
+  }
+  .fit__rtitle {
+    font-stretch: var(--stretch-display);
+    text-wrap: balance;
+  }
+  .fit__rtext {
+    max-width: 60ch;
+    font-size: var(--fs-body-lg);
   }
   .fit__muted {
     color: var(--tinta-2);

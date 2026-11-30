@@ -319,13 +319,18 @@ export const projects = {
     {
       key: "santa-clara",
       name: "Casa en Santa Clara",
-      title: "Casa",
+      title: "Casa en dos plantas",
       place: "Barrio Santa Clara", // [CONFIRMAR] localidad
       m2: "350 m²",
-      stage: "Anteproyecto", // [CONFIRMAR] etapa contratada
-      status: "En aprobación en el barrio",
+      stage: "Proyecto completo", // [CONFIRMAR] en Drive están el anteproyecto, el ejecutivo y el plano municipal
+      status: "En aprobación", // [CONFIRMAR] barrio o municipio
       state: "tramite",
-      note: "Casa en barrio cerrado. El anteproyecto está en aprobación en el barrio.",
+      note: "Dos plantas mirando al lago: doble altura, galería y pileta. Del render al plano de estructura.",
+      /** Texto alternativo de las imágenes que no son renders (n = número de archivo). */
+      alts: {
+        9: "Planta baja de arquitectura de la casa en Santa Clara, dibujada por Hernán Rotela Báez",
+        10: "Vista de frente de la casa en Santa Clara, con cotas y materiales",
+      },
     },
     {
       key: "san-sebastian",
@@ -342,14 +347,17 @@ export const projects = {
       key: "sourdeaux",
       name: "Vivienda multifamiliar en Ingeniero Sourdeaux",
       title: "Vivienda multifamiliar",
-      place: "Ingeniero Sourdeaux",
+      place: "Ing. Adolfo Sourdeaux, Malvinas Argentinas",
       m2: "176 m²",
       stage: "Proyecto completo", // [CONFIRMAR] etapa contratada
       status: "Aprobada, en construcción",
       state: "obra",
       note: "El cliente pensaba en pileta y quincho para alquilar. Le propuse 3 unidades funcionales para dividirlas.",
+      alts: {
+        9: "Plano municipal de la vivienda multifamiliar en Ingeniero Sourdeaux, con los datos del cliente y del lote tapados",
+      },
     },
-  ] as { key: string; name: string; title: string; place: string; m2: string; stage: string; status: string; state: "obra" | "tramite"; note?: string }[],
+  ] as { key: string; name: string; title: string; place: string; m2: string; stage: string; status: string; state: "obra" | "tramite"; note?: string; alts?: Record<number, string> }[],
   /** Fila de datos de cada caso: el profesional (columna PROFESIONAL de la barra inferior). */
   professional: `${site.person} · ${site.professionShort}`,
   caseTag: "Caso",

@@ -27,7 +27,7 @@ const { item: p, index } = Astro.props;
 const images = imgSeries(`proyecto-${p.key}`);
 const total = Math.max(images.length, t.stripSlots);
 const slots = Array.from({ length: total }, (_, i) => images[i] ?? null);
-const alt = (n: number) => t.imageAlt.replace("{titulo}", p.title).replace("{lugar}", p.place).replace("{n}", String(n));
+const alt = (n: number) => p.alts?.[n] ?? t.imageAlt.replace("{titulo}", p.title).replace("{lugar}", p.place).replace("{n}", String(n));
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 const id = `caso-${p.key}`;
 const data: [string, string][] = [

@@ -14,9 +14,9 @@ trabajos de terceros. Si hay duda, no se sube.
 | `giselle.jpg` | Testimonio (foto de la persona) | Cuadrada. Con su autorización. |
 | `testimonio-giselle.jpg` | Testimonio (captura del chat o del audio de WhatsApp) | Captura tal cual, con el número tapado. |
 | `proyecto-escobar-1.jpg`, `-2.jpg`, … | Carrusel del proyecto de Escobar | Renders o planos de ESE proyecto, horizontales 4:3 (mínimo 1200 px de ancho). Los que haya: mientras falten, el carrusel muestra 5 lugares vacíos con la grilla de plano. |
-| `proyecto-santa-clara-1.jpg`, … | Ficha de Santa Clara | Ídem. |
+| `proyecto-santa-clara-1.jpg`, … | Carrusel de Santa Clara (Casa Jeremy) | Ídem. **Cargadas** (Drive de Hernán, 2026-11-30): 8 renders + planta baja (9) + vista de frente (10), sin el rótulo con el nombre del cliente. |
 | `proyecto-san-sebastian-1.jpg`, … | Ficha de San Sebastián | Ídem. |
-| `proyecto-sourdeaux-1.jpg`, … | Ficha de Ingeniero Sourdeaux | Ídem. |
+| `proyecto-sourdeaux-1.jpg`, … | Carrusel de Ingeniero Sourdeaux (Casa Sergio, multifamiliar) | Ídem. **Cargadas** (Drive de Hernán, 2026-11-30): 8 renders + el plano municipal (9) con el rótulo, la calle y la partida tapados. |
 | `aprobado-1.jpg`, `aprobado-2.jpg`, … | (Fuera de la home desde v2.0) | Carátula del plano aprobado, con datos personales del cliente tapados. |
 
 Para otro testimonio: se agrega en `src/content/landing.ts → testimonial.items` con una `key` (ej. `sergio`) y las
@@ -29,3 +29,20 @@ El audio de WhatsApp de Giselle va en `public/audio/giselle.mp3` (nombre en `lan
 El video del hero va en `public/video/` (ver `public/video/LEEME.txt`).
 
 En `npm run dev` los lugares donde falta una foto se ven marcados con el nombre del archivo a subir.
+
+## Planos (PDF) → imagen
+Los planos se publican como imagen recortada, **nunca con datos personales**: el rótulo con el nombre del cliente,
+CUIT, domicilios, calle y número del lote, partida y nomenclatura se recortan o se tapan con un bloque gris.
+Ejemplo (ImageMagick + poppler):
+
+```bash
+pdftoppm -r 100 -png plano.pdf plano
+convert plano-1.png -fill '#232221' -draw "rectangle X1,Y1 X2,Y2" -resize 2000x -strip -quality 88 proyecto-<key>-N.jpg
+```
+
+## Lo que está en el Drive y todavía no está en la web
+- `Hernán/Testimonios/`: videos de Jeremy, Lucas, Sergio y Giselle (.mov / .mp4, 39 a 205 MB). Para la web van
+  comprimidos (ver `public/video/LEEME.txt`).
+- `Casa Jeremy/Anteproyecto`: planta alta, cortes, vistas laterales y techos (PDF). Se pueden sumar con el mismo
+  recorte.
+- `Casa Sergio`: planta, estructura, desagües y memoria descriptiva (PDF).

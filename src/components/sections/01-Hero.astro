@@ -213,6 +213,18 @@ import { DEV } from "../../lib/images";
     .hero__cota {
       display: none;
     }
+    .hero__tickeritem {
+      padding-block: 0.625rem;
+    }
+    .hero__text {
+      padding-block: 1.25rem;
+    }
+  }
+  /* Celulares angostos (360–399 px): el botón en un solo renglón */
+  @media (max-width: 399px) {
+    .hero > :global(.hero__cta .cta-cell__label) {
+      font-size: 1.125rem;
+    }
   }
   @media (max-width: 767px) and (max-height: 720px) {
     .hero__tickeritem {

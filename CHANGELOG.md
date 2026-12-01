@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-01 — v3.1.1 ("el diseño de tu casa, en PDF, renders y DWG")
+- Por qué: Hernán pidió que en todos los lugares donde se habla de la entrega del diseño diga "en PDF, renders y DWG".
+- Bajada del hero: "Desde el diseño de tu casa en PDF, renders y DWG, los planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra." (también la descripción del JSON-LD).
+- Etapa 01 (anteproyecto), en "Incluye": "Entrega en PDF, renders y DWG" (también en el JSON-LD y `llms.txt`).
+- Formulario, opción "Solo el anteproyecto": "El diseño de tu casa, en PDF, renders y DWG." Solo cambia el texto en pantalla: el valor que se guarda en Sheets y GHL es el mismo.
+- Planos a distancia: "te entrego el diseño en PDF, renders y DWG, y los planos para que lo construya…".
+- Celular: el botón del hero va en un renglón en pantallas de menos de 400 px y el hero tiene un poco menos de aire arriba y abajo, para que el botón siga entrando en la primera pantalla con la bajada más larga (360×740, 375×667, 390×844).
+- No cambia: precios, validación, tracking, funciones. Tests 59/59.
+
 ## 2026-11-30 — v3.1 (hero: filtro AMBA en franja clara que se desliza, título y bajada nuevos)
 - Por qué: Franco pidió que arriba diga solo para gente con lote en barrio abierto o cerrado del AMBA, más claro y brillante, "con fondo blanco o algo que gire de a poco, tipo banner giratorio", y un título y una bajada nuevos.
 - **Franja del filtro** (`hero.ticker`): fila a lo ancho arriba del hero, fondo hueso con texto grafito en mono y un cuadradito ladrillo entre repeticiones: "Solo para quienes tienen lote en barrio abierto o cerrado del AMBA". Se desliza sola (60 s por vuelta, se frena al pasar el mouse, quieta con "reducir movimiento"); los lectores de pantalla la leen una vez. Reemplaza la etiqueta "Solo si tenés lote en zona sur o zona oeste del GBA".

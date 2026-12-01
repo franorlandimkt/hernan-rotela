@@ -139,7 +139,7 @@ export const ETAPAS: readonly EtapaOption[] = [
   {
     key: "ante",
     value: "Solo el anteproyecto",
-    ui: "El diseño de tu casa, en PDF y DWG.",
+    ui: "El diseño de tu casa, en PDF, renders y DWG.",
     wa: "solo el anteproyecto",
     stages: ["anteproyecto"],
   },

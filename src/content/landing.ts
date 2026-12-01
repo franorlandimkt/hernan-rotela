@@ -75,7 +75,7 @@ export const hero = {
   ticker: "Solo para quienes tienen lote en barrio abierto o cerrado del AMBA",
   /** Único H1 de la página. *…* = ladrillo. Corto: en el celular tiene que entrar con el video y el botón. */
   h1: "Diseño tu casa y *apruebo tu proyecto en la municipalidad*.",
-  sub: "Desde el anteproyecto, planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra.",
+  sub: "Desde el diseño de tu casa en PDF, renders y DWG, los planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra.",
   /**
    * Garantía (debajo de la bajada). [CONFIRMAR] qué garantía da Hernán: hasta definirla, text vacío = no se
    * muestra (en `npm run dev` se ve el lugar marcado).
@@ -200,7 +200,7 @@ export const stages = {
       title: "Anteproyecto",
       time: t.anteproyecto,
       text: "Arrancamos por lo que necesitan (tus referencias de Pinterest, fotos o un croquis) y lo llevo a la planta de tu casa.",
-      list: ["Planta de arquitectura", "Aberturas y materialidad", "Entrega en PDF y DWG", `${site.corrections} instancias de correcciones completas`],
+      list: ["Planta de arquitectura", "Aberturas y materialidad", "Entrega en PDF, renders y DWG", `${site.corrections} instancias de correcciones completas`],
       note: "En barrio cerrado, con el anteproyecto se pide la aprobación del barrio.",
       /** Rótulo de la etapa (celdas etiqueta / dato). */
       /** Rótulo de la etapa: solo lo que la lista no dice (v3.0: sin repetir entrega ni correcciones). */
@@ -533,7 +533,7 @@ export const beforeLot = {
 export const remote = {
   /** Un solo título (antes eran tres: "Planos a distancia" + "Todo el país y el exterior" + la pregunta). */
   h2: "¿Construís en otra provincia o fuera del país?",
-  text: "Te hago el anteproyecto y el proyecto ejecutivo a distancia: trabajamos por videollamada y WhatsApp, y te entrego el PDF y el DWG para que lo construya y lo presente un profesional de tu zona.",
+  text: "Te hago el anteproyecto y el proyecto ejecutivo a distancia: trabajamos por videollamada y WhatsApp, y te entrego el diseño en PDF, renders y DWG, y los planos para que lo construya y lo presente un profesional de tu zona.",
   proof: "Ya tuve clientes que me contrataron y me pagaron desde el exterior.",
   note: `El plano municipal y la dirección de obra los hago hasta ${site.radiusKm} km de ${site.base.locality}.`,
   /** Rótulos del esquema del radio. */

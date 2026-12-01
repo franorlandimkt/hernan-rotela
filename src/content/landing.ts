@@ -337,16 +337,17 @@ export const projects = {
       key: "santa-clara",
       name: "Casa en Santa Clara",
       title: "Casa en dos plantas",
-      place: "Barrio Santa Clara", // [CONFIRMAR] localidad
+      place: "Santa Clara al Sur, San Vicente",
       m2: "350 m²",
       stage: "Proyecto completo", // [CONFIRMAR] en Drive están el anteproyecto, el ejecutivo y el plano municipal
       status: "En aprobación", // [CONFIRMAR] barrio o municipio
       state: "tramite",
-      note: "Dos plantas mirando al lago: doble altura, galería y pileta. Del render al plano de estructura.",
+      note: "Dos plantas mirando al lago: doble altura, galería y pileta. Del render al plano municipal y permiso de obra.",
       /** Texto alternativo de las imágenes que no son renders (n = número de archivo). */
       alts: {
-        9: "Planta baja de arquitectura de la casa en Santa Clara, dibujada por Hernán Rotela Báez",
-        10: "Vista de frente de la casa en Santa Clara, con cotas y materiales",
+        12: "Planta baja de arquitectura de la casa en Santa Clara, dibujada por Hernán Rotela Báez",
+        13: "Vista de frente de la casa en Santa Clara, con cotas y materiales",
+        14: "Plano municipal de la casa en Santa Clara, con los datos del cliente y del lote tapados",
       },
     },
     {

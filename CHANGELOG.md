@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — v3.2.1 (Santa Clara: renders nuevos de Hernán y plano municipal)
+- Por qué: Hernán reemplazó fotos de la casa de Santa Clara en su Drive (borró tres renders y subió cinco "Showroom") y Franco pidió que el proyecto diga "del render al plano municipal y permiso de obra" y sume el plano municipal al final.
+- **Renders**: fuera los dos que Hernán borró y estaban en la web (el interior con la escalera y el frente al atardecer con las camionetas); entran los cinco interiores nuevos (living en doble altura, comedor y cocina al lago, dos dormitorios y el estar de planta alta). El carrusel queda en 14 imágenes: 11 renders + planta baja + vista de frente + **plano municipal** (último, con el rótulo tapado: titular, DNI, domicilios, calle y catastro).
+- **Texto**: "Dos plantas mirando al lago: doble altura, galería y pileta. Del render al plano municipal y permiso de obra." Ubicación: "Santa Clara al Sur, San Vicente" (sale del plano municipal; antes "[CONFIRMAR] localidad").
+- No cambia: etapa y estado del proyecto ("Proyecto completo · En aprobación", [CONFIRMAR]), formulario, tracking, funciones. Tests 59/59.
+
 ## 2026-12-01 — v3.2 ("De tu croquis a la planta profesional": comparador deslizable)
 - Por qué: Hernán vio en la web de Víctor el plano improvisado por el cliente al lado del plano profesional y lo quiere con un caso suyo: el croquis a mano del cliente de Santa Clara y la planta que se dibujó.
 - **Sección nueva** (`03b-Sketch.astro`, entre Proyectos y "Lo caro…"): título "De tu croquis a *la planta profesional*.", bajada en primera persona y dos comparadores (planta baja y planta alta). Se arrastra la línea ladrillo (o se toca en cualquier lado, o con las flechas del teclado: es un `<input type="range">` real); la primera vez que se ve hace un vaivén corto para mostrar que se desliza (nada con "reducir movimiento"; sin JS queda partido al medio). Etiquetas "Croquis del cliente" / "Planta profesional" (cortas en el celular). Termina en "Mandanos tu croquis, fotos o tu Pinterest: arrancamos de ahí." + el botón (origen nuevo `croquis` en `CTA_ORIGINS`; solo se agregó la clave).

@@ -1,0 +1,187 @@
+---
+/**
+ * "De tu croquis a la planta profesional" (idea de Hernán, como la web de Víctor): un comparador por planta
+ * (baja y alta). Abajo la planta profesional; arriba el croquis del cliente, recortado hasta la línea que se
+ * arrastra. Es un <input type="range"> real encima de la imagen (teclado y lectores de pantalla); sin JS
+ * queda partido al medio. La primera vez que se ve, la línea hace un vaivén corto para mostrar que se
+ * desliza (nada con "reducir movimiento").
+ * Imágenes: src/assets/img/croquis-santa-clara-<pb|pa>.jpg y planta-santa-clara-<pb|pa>.jpg (mismo tamaño,
+ * 1200 × 1200). Si falta alguna, ese comparador no se muestra. Textos: landing.ts → sketch.
+ */
+import HeadRow from "../grid/HeadRow.astro";
+import EndRow from "../grid/EndRow.astro";
+import Img from "../ui/Img.astro";
+import { sketch as t } from "../../content/landing";
+import { hasImg } from "../../lib/images";
+
+const floors = t.floors.filter((f) => hasImg(`croquis-santa-clara-${f.key}`) && hasImg(`planta-santa-clara-${f.key}`));
+const fill = (tpl: string, planta: string) => tpl.replace("{planta}", planta.toLowerCase());
+---
+
+{
+  floors.length > 0 && (
+    <section class="sketch" id="croquis" aria-labelledby="croquis-title">
+      <HeadRow title={t.h2} sub={t.sub} id="croquis-title" />
+      <div class="g">
+        {floors.map((f) => (
+          <figure class="cell cell--flush s-3 st-3 sketch__fig reveal">
+            <div class="sketch__cmp" data-cmp style="--pos:50%">
+              <Img name={`planta-santa-clara-${f.key}`} alt={fill(t.afterAlt, f.title)} widths={[480, 800, 1200]} sizes="(min-width: 1216px) 600px, (min-width: 768px) 49vw, 96vw" aspect="1/1" class="sketch__img" />
+              <div class="sketch__before" aria-hidden="true">
+                <Img name={`croquis-santa-clara-${f.key}`} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1216px) 600px, (min-width: 768px) 49vw, 96vw" aspect="1/1" class="sketch__img" />
+              </div>
+              <span class="sketch__tag sketch__tag--before etiqueta"><span class="sketch__long">{t.before}</span><span class="sketch__short">{t.beforeShort}</span></span>
+              <span class="sketch__tag sketch__tag--after etiqueta"><span class="sketch__long">{t.after}</span><span class="sketch__short">{t.afterShort}</span></span>
+              <span class="sketch__line" aria-hidden="true">
+                <span class="sketch__knob">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square">
+                    <path d="M9 6 3 12l6 6M15 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </span>
+              <input class="sketch__range" type="range" min="0" max="100" value="50" step="1" aria-label={fill(t.range, f.title)} data-cmp-range />
+            </div>
+            <figcaption class="sketch__cap">
+              <span class="t-h3">{f.title}</span>
+              <span class="sr-only">{fill(t.beforeAlt, f.title)}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <EndRow label={t.cta} cta="croquis" note={t.note} />
+    </section>
+  )
+}
+
+<style>
+  .sketch__fig {
+    margin: 0;
+  }
+  .sketch__cmp {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--c-white);
+    touch-action: pan-y;
+  }
+  .sketch__cmp :global(picture),
+  .sketch__cmp :global(.sketch__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* el croquis arriba, recortado hasta la línea */
+  .sketch__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .sketch__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--c-ladrillo);
+    pointer-events: none;
+  }
+  .sketch__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--g-cta);
+    color: var(--c-white);
+    transform: translate(-50%, -50%);
+  }
+  .sketch__tag {
+    position: absolute;
+    top: 0.75rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--radius-sm);
+    background: rgb(22 22 22 / 0.85);
+    color: var(--c-hueso);
+    font-size: 0.6875rem;
+    pointer-events: none;
+  }
+  .sketch__short {
+    display: none;
+  }
+  @media (max-width: 479px) {
+    .sketch__long {
+      display: none;
+    }
+    .sketch__short {
+      display: inline;
+    }
+  }
+  .sketch__tag--before {
+    left: 0.75rem;
+  }
+  .sketch__tag--after {
+    right: 0.75rem;
+  }
+  /* el control real: invisible, ocupa toda la imagen (arrastrar en cualquier lado) */
+  .sketch__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .sketch__cmp:has(.sketch__range:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+  .sketch__cap {
+    padding: 1rem var(--cell-pad);
+    text-align: center;
+  }
+</style>
+
+<script>
+  // Comparador: el range mueve --pos. La primera vez que se ve, un vaivén corto (50 → 30 → 70 → 50) avisa
+  // que se desliza; se corta si la persona lo toca. Nada con "reducir movimiento".
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-cmp]").forEach((box) => {
+    const range = box.querySelector<HTMLInputElement>("[data-cmp-range]")!;
+    const set = (v: number) => box.style.setProperty("--pos", `${v}%`);
+    let touched = false;
+    range.addEventListener("input", () => {
+      touched = true;
+      set(Number(range.value));
+    });
+    if (still || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const steps = [50, 35, 65, 50];
+        const t0 = performance.now();
+        const dur = 1600;
+        const tick = (now: number) => {
+          if (touched) return;
+          const p = Math.min(1, (now - t0) / dur);
+          const seg = p * (steps.length - 1);
+          const i = Math.min(steps.length - 2, Math.floor(seg));
+          const k = seg - i;
+          const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          const v = steps[i] + (steps[i + 1] - steps[i]) * ease;
+          set(v);
+          range.value = String(Math.round(v));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        setTimeout(() => requestAnimationFrame(tick), 400);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(box);
+  });
+</script>

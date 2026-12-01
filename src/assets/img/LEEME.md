@@ -17,6 +17,7 @@ trabajos de terceros. Si hay duda, no se sube.
 | `proyecto-santa-clara-1.jpg`, … | Carrusel de Santa Clara (Casa Jeremy) | Ídem. **Cargadas** (Drive de Hernán, 2026-11-30): 8 renders + planta baja (9) + vista de frente (10), sin el rótulo con el nombre del cliente. |
 | `proyecto-san-sebastian-1.jpg`, … | Ficha de San Sebastián | Ídem. |
 | `proyecto-sourdeaux-1.jpg`, … | Carrusel de Ingeniero Sourdeaux (Casa Sergio, multifamiliar) | Ídem. **Cargadas** (Drive de Hernán, 2026-11-30): 8 renders + el plano municipal (9) con el rótulo, la calle y la partida tapados. |
+| `croquis-santa-clara-pb.jpg` / `-pa.jpg` + `planta-santa-clara-pb.jpg` / `-pa.jpg` | "De tu croquis a la planta profesional" (comparador deslizable, debajo de Proyectos) | Cuadradas, 1200 × 1200, el croquis y la planta del mismo piso con el mismo encuadre. **Cargadas** (2026-12-01): el croquis es la foto que mandó Hernán, limpiada como un escaneo (recta, papel blanco; no se redibujó); las plantas salen de los PDF del anteproyecto sin el rótulo. Para otro proyecto, mismo formato y se cambia el nombre en `03b-Sketch.astro`. |
 | `aprobado-1.jpg`, `aprobado-2.jpg`, … | (Fuera de la home desde v2.0) | Carátula del plano aprobado, con datos personales del cliente tapados. |
 
 Para otro testimonio: se agrega en `src/content/landing.ts → testimonial.items` con una `key` (ej. `sergio`) y las

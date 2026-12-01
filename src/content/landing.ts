@@ -256,6 +256,32 @@ export const stages = {
   cta: CTA,
 };
 
+/**
+ * "De tu croquis a la planta profesional" (idea de Hernán, como la web de Víctor): el croquis a mano que mandó
+ * el cliente de Santa Clara y la planta que se dibujó, con un deslizador para comparar. Imágenes en
+ * src/assets/img/: croquis-santa-clara-pb/pa.jpg (foto del croquis, limpiada como un escaneo: no se redibujó)
+ * y planta-santa-clara-pb/pa.jpg (de los PDF del anteproyecto, sin el rótulo con el nombre del cliente).
+ */
+export const sketch = {
+  h2: "De tu croquis a *la planta profesional*.",
+  sub: "Así me llegó el croquis de un cliente para su casa en Santa Clara, y así quedó la planta. Deslizá para comparar.",
+  before: "Croquis del cliente",
+  after: "Planta profesional",
+  /** En el celular (las dos etiquetas no entran largas). */
+  beforeShort: "Croquis",
+  afterShort: "Planta",
+  /** Un comparador por planta: clave = sufijo de las imágenes. */
+  floors: [
+    { key: "pb", title: "Planta baja" },
+    { key: "pa", title: "Planta alta" },
+  ],
+  range: "Comparar el croquis del cliente con la planta profesional: {planta}",
+  beforeAlt: "Croquis a mano del cliente de la casa en Santa Clara: {planta}",
+  afterAlt: "Planta de arquitectura profesional de la casa en Santa Clara: {planta}",
+  note: "Mandanos tu croquis, fotos o tu Pinterest: arrancamos de ahí.",
+  cta: CTA,
+};
+
 /** Paso a paso (desplegable dentro de "El servicio"; también alimenta el JSON-LD HowTo y llms.txt). */
 export const process = {
   h2: "Te explico cada parte del plano, *en video*.",

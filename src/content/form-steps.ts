@@ -285,6 +285,7 @@ export const CTA_ORIGINS: Record<string, string> = {
   hero: "Portada (hero)",
   necesitas: "Qué necesitás para construir",
   "lo-caro": "Lo caro no es el proyecto (fundamentos)",
+  croquis: "Del croquis a la planta (comparador)",
   proceso: "Cómo trabajo (proceso)",
   "caso-escobar": "Caso: Casa en Escobar (Quiero algo así)",
   "caso-santa-clara": "Caso: Casa en Santa Clara (Quiero algo así)",

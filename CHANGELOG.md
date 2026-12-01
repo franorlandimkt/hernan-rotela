@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — v3.2 ("De tu croquis a la planta profesional": comparador deslizable)
+- Por qué: Hernán vio en la web de Víctor el plano improvisado por el cliente al lado del plano profesional y lo quiere con un caso suyo: el croquis a mano del cliente de Santa Clara y la planta que se dibujó.
+- **Sección nueva** (`03b-Sketch.astro`, entre Proyectos y "Lo caro…"): título "De tu croquis a *la planta profesional*.", bajada en primera persona y dos comparadores (planta baja y planta alta). Se arrastra la línea ladrillo (o se toca en cualquier lado, o con las flechas del teclado: es un `<input type="range">` real); la primera vez que se ve hace un vaivén corto para mostrar que se desliza (nada con "reducir movimiento"; sin JS queda partido al medio). Etiquetas "Croquis del cliente" / "Planta profesional" (cortas en el celular). Termina en "Mandanos tu croquis, fotos o tu Pinterest: arrancamos de ahí." + el botón (origen nuevo `croquis` en `CTA_ORIGINS`; solo se agregó la clave).
+- **Imágenes** (`croquis-santa-clara-pb/pa.jpg`, `planta-santa-clara-pb/pa.jpg`, 1200 × 1200): el croquis es la foto que mandó Hernán, **limpiada como un escaneo** (fondo de papel parejo, trazo nítido, sin la madera); no se redibujó ni se generó con IA, para que siga siendo el croquis real del cliente. Las plantas salen de los PDF del anteproyecto (`Planta de Arquitectura PB/PA`), recortadas sin el rótulo con el nombre del cliente.
+- Copy en `landing.ts → sketch`. No cambia: formulario, precios, tracking, funciones. Tests 59/59; botón del hero en la primera pantalla de 360 a 1920 px.
+
 ## 2026-12-01 — v3.1.1 ("el diseño de tu casa, en PDF, renders y DWG")
 - Por qué: Hernán pidió que en todos los lugares donde se habla de la entrega del diseño diga "en PDF, renders y DWG".
 - Bajada del hero: "Desde el diseño de tu casa en PDF, renders y DWG, los planos de estructura e instalaciones, hasta el plano municipal aprobado con permiso y cartel de obra." (también la descripción del JSON-LD).

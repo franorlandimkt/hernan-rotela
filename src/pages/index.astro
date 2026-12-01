@@ -4,7 +4,7 @@
  * (src/components/frame/). Desde v3.0 sin rieles ni barra de rótulos: más aire y todo al centro.
  * El orden de las secciones se controla acá. Para ocultar una sección: comentá su línea.
  * Orden (v3.0, pedido de Franco): Hero (solo zona sur y oeste) → La videollamada (te llevás esto) →
- * Proyectos (carrusel) → Lo caro no es el proyecto (fundamentos económicos) → Qué necesitás → Servicio →
+ * Proyectos (carrusel) → De tu croquis a la planta (comparador) → Lo caro no es el proyecto (fundamentos económicos) → Qué necesitás → Servicio →
  * Proceso → Quién soy → Testimonio (franja ladrillo) → Para quién es → Preguntas → El próximo paso (cierre:
  * la última celda, sin pie). El formulario es un pop-up (sin JS queda abajo de todo).
  * Todos los botones: "Quiero cotizar mi proyecto". Una sola celda roja por pantalla.
@@ -15,6 +15,7 @@ import BottomBar from "../components/frame/BottomBar.astro";
 import Hero from "../components/sections/01-Hero.astro";
 import Call from "../components/sections/02-Call.astro";
 import Cases from "../components/sections/03-Cases.astro";
+import Sketch from "../components/sections/03b-Sketch.astro";
 import Economics from "../components/sections/04-Economics.astro";
 import Needs from "../components/sections/05-Needs.astro";
 import Stages from "../components/sections/06-Stages.astro";
@@ -38,6 +39,7 @@ import { meta } from "../content/landing";
       <Hero />
       <Call />
       <Cases />
+      <Sketch />
       <Economics />
       <Needs />
       <Stages />

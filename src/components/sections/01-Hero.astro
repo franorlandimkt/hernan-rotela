@@ -2,9 +2,10 @@
 /**
  * Hero en celdas (arriba del pliegue en 1280×720 y en 390×844).
  *  Desktop: a la izquierda (3 columnas), la celda del titular (único H1, cota, bajada) con el degradé ladrillo,
- *  la celda CTA ladrillo y la línea en mono. A la derecha (3 columnas), la celda del video (VSL horizontal,
- *  Vsl.astro) sobre la grilla de plano, con un resplandor ladrillo detrás.
- *  Celular: titular → video → celda CTA → línea (el botón entra en la primera pantalla).
+ *  la celda CTA ladrillo y la línea en mono. A la derecha (3 columnas), la celda del video (VSL vertical,
+ *  Vsl.astro) sobre la grilla de plano, con un resplandor ladrillo detrás y la ficha del video al lado.
+ *  Celular: titular → video + ficha → celda CTA → línea (el botón entra en la primera pantalla). El alto del
+ *  video (--vsl-h) sale del alto de la pantalla; al tocar play la ficha se va y el video toma la celda.
  *  La cota es la única de la pantalla. Nada depende del evento `load`.
  */
 import Marked from "../ui/Marked.astro";
@@ -13,6 +14,10 @@ import CtaCell from "../grid/CtaCell.astro";
 import Icon from "../illustrations/Icon.astro";
 import { hero as t } from "../../content/landing";
 import { DEV } from "../../lib/images";
+import { site } from "../../data/site";
+
+const ar = `${site.video.width} / ${site.video.height}`;
+const aside = t.video.aside;
 ---
 
 <section class="hero g" id="inicio" aria-labelledby="hero-title">
@@ -50,9 +55,23 @@ import { DEV } from "../../lib/images";
     </div>
   </div>
 
-  <div class="cell cell--grid hero__video">
+  <div class="cell cell--grid hero__video" style={`--hero-ar:${ar}`}>
     <div class="hero__vsl">
       <Vsl />
+    </div>
+    <div class="hero__vaside">
+      <p class="hero__vmeta">{aside.meta}</p>
+      <p class="hero__vtitle">{aside.title}</p>
+      <ol class="hero__vpoints">
+        {
+          aside.points.map((p, i) => (
+            <li>
+              <span class="hero__vnum">{String(i + 1).padStart(2, "0")}</span>
+              {p}
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 
@@ -165,9 +184,13 @@ import { DEV } from "../../lib/images";
   }
   .hero__video {
     grid-area: video;
+    flex-direction: row;
+    align-items: center;
     justify-content: center;
-    gap: var(--space-3);
+    gap: var(--space-4);
     padding: var(--cell-pad);
+    /* alto del video: lo ajustan los media queries de abajo */
+    --vsl-h: 26rem;
   }
   /* resplandor ladrillo detrás del video */
   .hero__video::before {
@@ -179,9 +202,57 @@ import { DEV } from "../../lib/images";
     pointer-events: none;
   }
   .hero__vsl {
-    width: 100%;
-    margin-inline: auto;
+    flex: none;
+    width: min(100%, calc(var(--vsl-h) * var(--hero-ar) + 20px));
     padding: 10px; /* lugar para las marcas de corte del video */
+  }
+  /* Video chico en la esquina: la celda (isolation: isolate) pasa adelante de las secciones de abajo */
+  :global(.hero__video:has(.vsl.is-docked)) {
+    z-index: 48;
+  }
+  /* Ficha al lado del video */
+  .hero__vaside {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+    max-width: 19rem;
+  }
+  .hero__vmeta {
+    font-family: var(--f-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ladrillo-texto);
+  }
+  .hero__vtitle {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-stretch: var(--stretch-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .hero__vpoints {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--tinta-2);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .hero__vpoints li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.625rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--linea);
+  }
+  .hero__vnum {
+    font-family: var(--f-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ladrillo-texto);
   }
   .hero > :global(.hero__cta) {
     grid-area: cta;
@@ -199,9 +270,30 @@ import { DEV } from "../../lib/images";
   @media (max-width: 767px) {
     .hero__video {
       padding: 0.75rem;
+      gap: var(--space-3);
+      /* el botón tiene que entrar en la primera pantalla: el video toma el alto que sobra */
+      --vsl-h: clamp(12rem, 100svh - 34.5rem, 20rem);
     }
     .hero__vsl {
       padding: 6px;
+      width: min(100%, calc(var(--vsl-h) * var(--hero-ar) + 12px));
+    }
+    .hero__vpoints {
+      display: none;
+    }
+    /* el video es angosto: el "Mirá el video" ya lo dice la ficha de al lado */
+    .hero__video :global(.vsl__cue) {
+      display: none;
+    }
+    .hero__vtitle {
+      font-size: 1.125rem;
+    }
+    /* Tocó play: la ficha se va y el video ocupa la celda (ya eligió verlo, puede bajar) */
+    :global(.hero__video:has(.vsl.is-started) .hero__vaside) {
+      display: none;
+    }
+    :global(.hero__video:has(.vsl.is-started) .hero__vsl) {
+      width: min(100%, calc((100svh - 8rem) * var(--hero-ar) + 12px));
     }
     .hero__sub {
       font-size: 1.0625rem;
@@ -260,9 +352,11 @@ import { DEV } from "../../lib/images";
     .hero > :global(.hero__cta) {
       min-height: 4.5rem;
     }
-    .hero__vsl {
+    .hero__video {
       /* el video se achica con el alto de la pantalla para que entre */
-      max-width: min(100%, calc((100svh - var(--bar-top) - 12rem) * 16 / 9));
+      /* tope 27rem: más alto, la ficha de al lado queda apretada en una columna de 605 px */
+      --vsl-h: clamp(20rem, 100svh - var(--bar-top) - 15rem, 27rem);
+      gap: var(--space-4);
     }
   }
 </style>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 — v3.3 (video de Hernán en el hero, vertical)
+- Por qué: Hernán subió el video de presentación (VSL) a su Drive. Está grabado con el celular, en vertical, y el hero esperaba uno horizontal. Franco pidió adaptar la página a vertical y comprimirlo al máximo.
+- **Video** (`public/video/hernan.mp4`): de 303 MB (1080×1920 HEVC .mov) a **9,5 MB** (540×960, H.264 CRF 35, AAC mono 64 kbps con volumen normalizado, faststart). Los subtítulos quemados se siguen leyendo bien. Póster `hernan-poster.jpg` (36 KB): un cuadro mirando a cámara y sin subtítulo.
+- **Corte de 2,3 s (72,32 → 74,60)**: decía "Rotela, yo soy Maestro Mayor de Obras matriculado" y el subtítulo quemado lo mostraba (el título no va en la web, pedido de Hernán del 30/11). Queda "Mi nombre es Hernán. Trabajo con dos arquitectos…", sin ningún cuadro con ese texto. De paso se va el "Rotella" mal escrito del subtítulo. Dura 3:30.
+- **Hero**: la celda del video lleva el video vertical y al lado una ficha (`hero.video.aside`): "Video · 3:30", "Cómo hago el proyecto de tu casa" y lo que cuenta, en cuatro puntos (desde la tablet). En el celular, el alto del video sale del alto de la pantalla para que el botón siga entrando en la primera pantalla (360×740, 375×667, 390×844). Al tocar play, la ficha se va y el video ocupa la celda. En la compu, el video llega como mucho a 27rem de alto para que la ficha no quede apretada.
+- **Vsl.astro**: la proporción sale de `site.video` (width/height). Si algún día vuelve a ser horizontal, se cambia ahí y el hero se acomoda solo. El video chico de la esquina va angosto cuando es vertical y ahora aparece adelante de las secciones de abajo (antes la celda del hero, con `isolation: isolate`, lo dejaba tapado).
+- `_headers`: `/video/*` con caché de 7 días.
+- Pendiente con el editor de Hernán (no es código): subtítulos con palabras partidas ("COMISIÓ / N", "DISTRIBUCIÓ / N"…), "la casa de tus sueños" al principio y sumar renders y planos durante la parte de las etapas.
+- No cambia: el video no arranca solo (carga recién al tocar play), formulario, tracking, funciones. Tests 59/59.
+
 ## 2026-12-01 — v3.2.1 (Santa Clara: renders nuevos de Hernán y plano municipal)
 - Por qué: Hernán reemplazó fotos de la casa de Santa Clara en su Drive (borró tres renders y subió cinco "Showroom") y Franco pidió que el proyecto diga "del render al plano municipal y permiso de obra" y sume el plano municipal al final.
 - **Renders**: fuera los dos que Hernán borró y estaban en la web (el interior con la escalera y el frente al atardecer con las camionetas); entran los cinco interiores nuevos (living en doble altura, comedor y cocina al lago, dos dormitorios y el estar de planta alta). El carrusel queda en 14 imágenes: 11 renders + planta baja + vista de frente + **plano municipal** (último, con el rótulo tapado: titular, DNI, domicilios, calle y catastro).

@@ -1,6 +1,7 @@
 ---
 /**
- * Video de Hernán (VSL) del hero: HORIZONTAL 16:9, centrado.
+ * Video de Hernán (VSL) del hero. La proporción sale de site.video (width/height): hoy VERTICAL 9:16.
+ * El ancho lo pone quien lo usa (01-Hero.astro); el alto sale de la proporción.
  *  - Sin video todavía (site.video.src vacío): se ve el póster [PLACEHOLDER] y el play no hace nada.
  *  - NO se reproduce solo: quieto con el póster hasta que la persona toca el play. Ahí carga el archivo
  *    (antes no baja nada) y arranca con sonido y con los controles del navegador.
@@ -19,10 +20,11 @@ import { site } from "../../data/site";
 const v = site.video;
 const t = hero.video;
 const has = !!v.src;
+const portrait = v.height > v.width;
 ---
 
-<div class:list={["vsl", { "vsl--pending": !has }]} data-vsl>
-  <!-- .vsl__stage guarda el lugar 16:9 en la página; .vsl__frame es lo que se achica a la esquina -->
+<div class:list={["vsl", { "vsl--pending": !has, "vsl--portrait": portrait }]} style={`--vsl-ar:${v.width} / ${v.height}`} data-vsl>
+  <!-- .vsl__stage guarda el lugar en la página (con la proporción del video); .vsl__frame es lo que se achica a la esquina -->
   <div class="vsl__stage ticks">
     <div class="vsl__frame" data-vsl-frame>
       <video class="vsl__video" playsinline preload="none" poster={v.poster} data-src={v.src} width={v.width} height={v.height} aria-label={t.label}></video>
@@ -46,16 +48,10 @@ const has = !!v.src;
   }
   .vsl__stage {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--vsl-ar, 16 / 9);
     width: 100%;
     --tick-off: 9px;
     --tick-len: 18px;
-  }
-  @supports not (aspect-ratio: 1) {
-    .vsl__stage {
-      height: 0;
-      padding-bottom: 56.25%;
-    }
   }
   .vsl__frame {
     position: absolute;
@@ -147,7 +143,7 @@ const has = !!v.src;
     inset: auto 0.75rem calc(0.75rem + var(--cookie-h, 0px) + var(--bar-h, 0px)) auto;
     z-index: 48;
     width: min(62vw, 15rem);
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--vsl-ar, 16 / 9);
     height: auto;
     border-radius: var(--radius-lg);
     box-shadow: 0 12px 32px rgb(22 22 22 / 0.35);
@@ -156,6 +152,15 @@ const has = !!v.src;
     .vsl.is-docked .vsl__frame {
       inset: auto calc(var(--rail-x, 0px) + 1.5rem) calc(1rem + var(--cookie-h, 0px) + var(--bar-h, 0px)) auto;
       width: 22rem;
+    }
+  }
+  /* Vertical: en la esquina va angosto (si no, tapa media pantalla) */
+  .vsl--portrait.is-docked .vsl__frame {
+    width: min(34vw, 8.5rem);
+  }
+  @media (min-width: 768px) {
+    .vsl--portrait.is-docked .vsl__frame {
+      width: 12rem;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

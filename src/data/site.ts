@@ -254,15 +254,17 @@ export const site = {
   themeColor: "#161616",
 
   /**
-   * Video de Hernán (VSL) del hero: HORIZONTAL 16:9, centrado debajo del título. src vacío = se muestra el
-   * póster [PLACEHOLDER] y no se intenta reproducir. Arranca con sonido cuando la persona toca el play; si
-   * sigue bajando mientras suena, queda chico en una esquina (Vsl.astro).
+   * Video de Hernán (VSL) del hero: VERTICAL 9:16 (grabado con el celular), al lado de una ficha corta
+   * (landing.ts → hero.video.aside). width/height dan la proporción: si algún día es horizontal, se cambian
+   * acá y el hero se acomoda. src vacío = se muestra el póster y no se intenta reproducir. Arranca con
+   * sonido cuando la persona toca el play; si sigue bajando mientras suena, queda chico en una esquina.
+   * Archivo: 540x960, H.264 CRF 35 + AAC mono 64 kbps, 9,5 MB (ver public/video/LEEME.txt).
    */
   video: {
-    src: "", // [COMPLETAR] "/video/hernan.mp4" (horizontal, 1280x720)
-    poster: "/video/hernan-poster.svg", // [PLACEHOLDER] reemplazar por "/video/hernan-poster.jpg"
-    width: 1280,
-    height: 720,
+    src: "/video/hernan.mp4",
+    poster: "/video/hernan-poster.jpg",
+    width: 540,
+    height: 960,
   },
   /**
    * Video de /llamada-agendada (después de agendar). La barra de avance no es lineal: llega a barTo cuando

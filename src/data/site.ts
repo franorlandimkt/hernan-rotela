@@ -258,13 +258,13 @@ export const site = {
    * (landing.ts → hero.video.aside). width/height dan la proporción: si algún día es horizontal, se cambian
    * acá y el hero se acomoda. src vacío = se muestra el póster y no se intenta reproducir. Arranca con
    * sonido cuando la persona toca el play; si sigue bajando mientras suena, queda chico en una esquina.
-   * Archivo: 540x960, H.264 CRF 35 + AAC mono 64 kbps, 9,5 MB (ver public/video/LEEME.txt).
+   * Archivo: 720x1280, H.264 CRF 26 + AAC mono 96 kbps, ~40 MB (ver public/video/LEEME.txt).
    */
   video: {
     src: "/video/hernan.mp4",
     poster: "/video/hernan-poster.jpg",
-    width: 540,
-    height: 960,
+    width: 720,
+    height: 1280,
   },
   /**
    * Video de /llamada-agendada (después de agendar). La barra de avance no es lineal: llega a barTo cuando

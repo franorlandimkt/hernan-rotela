@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 — v3.3.1 (video del hero en más calidad)
+- Por qué: Franco vio el video publicado y se notaba de baja calidad (540×960 a CRF 35 quedaba blando en la cara y en los subtítulos, sobre todo en el celular al tocar play o en pantalla completa).
+- `hernan.mp4` vuelve a salir del original: **720×1280, H.264 CRF 26** (1,5 Mbps, lo de un 720p de YouTube) con un filtro de ruido suave, y audio AAC mono a 96 kbps. Pesa ~40 MB, pero no baja nada hasta que se toca play y arranca a reproducirse sin esperar a que baje entero (faststart). Mismo corte (72,32 → 74,60) y póster del mismo cuadro, a 720 px.
+- `site.ts → video`: 720×1280 (misma proporción: el hero no cambia).
+- Deploy: el sitio de Netlify (`hernanrotela`) publicaba desde una rama vieja (`claude/zen-cerf-swgakd`) y no desde `main`; desde hoy publica desde `main`.
+- No cambia: diseño del hero, formulario, tracking, funciones.
+
 ## 2026-12-11 — v3.3 (video de Hernán en el hero, vertical)
 - Por qué: Hernán subió el video de presentación (VSL) a su Drive. Está grabado con el celular, en vertical, y el hero esperaba uno horizontal. Franco pidió adaptar la página a vertical y comprimirlo al máximo.
 - **Video** (`public/video/hernan.mp4`): de 303 MB (1080×1920 HEVC .mov) a **9,5 MB** (540×960, H.264 CRF 35, AAC mono 64 kbps con volumen normalizado, faststart). Los subtítulos quemados se siguen leyendo bien. Póster `hernan-poster.jpg` (36 KB): un cuadro mirando a cámara y sin subtítulo.

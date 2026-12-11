@@ -1,13 +1,13 @@
 Videos de Hernán.
 
-1) hernan.mp4  → video del hero de la home (VSL). YA ESTÁ. VERTICAL 9:16 (540x960), H.264 CRF 35 + AAC
-   mono 64 kbps, faststart (3:30, 9,5 MB). Póster: hernan-poster.jpg. Ruta en src/data/site.ts → video.
+1) hernan.mp4  → video del hero de la home (VSL). YA ESTÁ. VERTICAL 9:16 (720x1280), H.264 CRF 26 + AAC
+   mono 96 kbps, faststart (3:30, ~40 MB; 540x960 a CRF 35 se veía con baja calidad). Póster: hernan-poster.jpg. Ruta en src/data/site.ts → video.
    Original: Drive de Hernán → "Video de presentación.mov" (1080x1920 HEVC). Se cortó 72,32 s → 74,60 s
    ("Rotela, yo soy Maestro Mayor de Obras matriculado": el título no va en la web, y el subtítulo quemado
    de ese tramo lo mostraba). Queda "Mi nombre es Hernán. Trabajo con dos arquitectos…". Si llega una
    versión nueva editada, repetir el corte si hace falta (mirando también los subtítulos) y comprimir igual:
-    ffmpeg -i original.mov -vf "scale=540:960:flags=lanczos,setsar=1,fps=30" -c:v libx264 -preset slower -crf 35 -tune film -pix_fmt yuv420p -g 120 -af "pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 64k -ac 1 -movflags +faststart hernan.mp4
-    ffmpeg -ss 93.05 -i hernan.mp4 -frames:v 1 -q:v 5 hernan-poster.jpg   (cuadro sin subtítulo, mirando a cámara)
+    ffmpeg -i original.mov -vf "hqdn3d=1.5:1.5:4:4,scale=720:1280:flags=lanczos,setsar=1,fps=30" -c:v libx264 -preset slower -crf 26 -tune film -pix_fmt yuv420p -g 120 -af "pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 96k -ac 1 -movflags +faststart hernan.mp4
+    ffmpeg -ss 93.05 -i hernan.mp4 -frames:v 1 -q:v 4 hernan-poster.jpg   (cuadro sin subtítulo, mirando a cámara)
    Si algún día es horizontal: cambiar width/height en site.ts → video y el hero se acomoda solo.
 2) confirmacion.mp4 → página /llamada-agendada (después de agendar). Vertical 9:16.
    Póster: confirmacion-poster.jpg. Ruta, ancho y alto en src/data/site.ts → bookedVideo.

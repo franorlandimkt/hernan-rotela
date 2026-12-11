@@ -27,7 +27,7 @@ const portrait = v.height > v.width;
   <!-- .vsl__stage guarda el lugar en la página (con la proporción del video); .vsl__frame es lo que se achica a la esquina -->
   <div class="vsl__stage ticks">
     <div class="vsl__frame" data-vsl-frame>
-      <video class="vsl__video" playsinline preload="none" poster={v.poster} data-src={v.src} width={v.width} height={v.height} aria-label={t.label}></video>
+      <video class="vsl__video" playsinline preload="none" poster={v.poster} data-src={v.src} data-src-hevc={v.srcHevc || undefined} width={v.width} height={v.height} aria-label={t.label}></video>
       <button type="button" class="vsl__play" data-vsl-play aria-label={has ? t.play : t.label} disabled={!has}>
         <span class="vsl__play-ico" aria-hidden="true"><Icon name="play-solid" size={30} /></span>
         {(has ? t.cue : t.pending) && <span class="vsl__cue etiqueta">{has ? t.cue : t.pending}</span>}
@@ -194,8 +194,15 @@ const portrait = v.height > v.width;
     };
     const sync = () => dock(started && outOfView && !dismissed && !video.paused && !document.documentElement.classList.contains("lf-open"));
 
+    // HEVC (más liviano) si el navegador dice que lo reproduce; si no, H.264
+    const pickSrc = () => {
+      const hevc = video.dataset.srcHevc;
+      if (hevc && video.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"')) return hevc;
+      return video.dataset.src;
+    };
+
     play.addEventListener("click", () => {
-      const src = video.dataset.src;
+      const src = pickSrc();
       if (!src) return;
       if (!started) {
         video.src = src;
@@ -213,6 +220,15 @@ const portrait = v.height > v.width;
       sync();
     });
     video.addEventListener("ended", () => dock(false));
+    // si el HEVC falla al cargar, pasa al H.264 desde donde iba
+    video.addEventListener("error", () => {
+      const h264 = video.dataset.src;
+      if (!h264 || video.src.endsWith(h264)) return;
+      const t = video.currentTime;
+      video.src = h264;
+      video.currentTime = t;
+      video.play().catch(() => {});
+    });
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(

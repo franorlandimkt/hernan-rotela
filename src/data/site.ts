@@ -258,10 +258,13 @@ export const site = {
    * (landing.ts → hero.video.aside). width/height dan la proporción: si algún día es horizontal, se cambian
    * acá y el hero se acomoda. src vacío = se muestra el póster y no se intenta reproducir. Arranca con
    * sonido cuando la persona toca el play; si sigue bajando mientras suena, queda chico en una esquina.
-   * Archivo: 720x1280, H.264 CRF 26 + AAC mono 96 kbps, ~40 MB (ver public/video/LEEME.txt).
+   * Dos archivos, misma imagen: srcHevc (HEVC, el más liviano) si el navegador lo reproduce (iPhone, Mac,
+   * Chrome/Edge con decodificador), si no src (H.264, lo reproduce todo). 720x1280 + AAC mono 96 kbps
+   * (ver public/video/LEEME.txt). srcHevc vacío = siempre src.
    */
   video: {
     src: "/video/hernan.mp4",
+    srcHevc: "/video/hernan-hevc.mp4",
     poster: "/video/hernan-poster.jpg",
     width: 720,
     height: 1280,

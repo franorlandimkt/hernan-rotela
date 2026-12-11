@@ -1,13 +1,19 @@
 Videos de Hernán.
 
-1) hernan.mp4  → video del hero de la home (VSL). YA ESTÁ. VERTICAL 9:16 (720x1280), H.264 CRF 26 + AAC
-   mono 96 kbps, faststart (3:30, ~40 MB; 540x960 a CRF 35 se veía con baja calidad). Póster: hernan-poster.jpg. Ruta en src/data/site.ts → video.
-   Original: Drive de Hernán → "Video de presentación.mov" (1080x1920 HEVC). Se cortó 72,32 s → 74,60 s
+1) Video del hero de la home (VSL). VERTICAL 9:16, 720x1280, 3:30. Dos archivos con la misma imagen; el
+   navegador usa el HEVC si lo reproduce (iPhone, Mac, Chrome/Edge) y si no el H.264 (Vsl.astro).
+     hernan-hevc.mp4 → HEVC CRF 32 (hvc1) + AAC mono 96 kbps, faststart, 19 MB (el liviano)
+     hernan.mp4      → H.264 CRF 30 + AAC mono 96 kbps, faststart, 25 MB (respaldo: lo reproduce todo)
+   Póster: hernan-poster.jpg. Rutas en src/data/site.ts → video (src / srcHevc).
+   Original: Drive de Hernán → "Video de presentación.mov" (1080x1920 HEVC, 303 MB). Se cortó 72,32 s → 74,60 s
    ("Rotela, yo soy Maestro Mayor de Obras matriculado": el título no va en la web, y el subtítulo quemado
    de ese tramo lo mostraba). Queda "Mi nombre es Hernán. Trabajo con dos arquitectos…". Si llega una
-   versión nueva editada, repetir el corte si hace falta (mirando también los subtítulos) y comprimir igual:
-    ffmpeg -i original.mov -vf "hqdn3d=1.5:1.5:4:4,scale=720:1280:flags=lanczos,setsar=1,fps=30" -c:v libx264 -preset slower -crf 26 -tune film -pix_fmt yuv420p -g 120 -af "pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 96k -ac 1 -movflags +faststart hernan.mp4
+   versión nueva editada, repetir el corte si hace falta (mirando también los subtítulos) y comprimir igual
+   (hqdn3d = filtro de ruido suave: baja mucho el peso sin que se note):
+    ffmpeg -i original.mov -vf "hqdn3d=2:2:6:6,scale=720:1280:flags=lanczos,setsar=1,fps=30" -c:v libx265 -preset slow -crf 32 -tag:v hvc1 -pix_fmt yuv420p -af "pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 96k -ac 1 -movflags +faststart hernan-hevc.mp4
+    ffmpeg -i original.mov -vf "hqdn3d=2:2:6:6,scale=720:1280:flags=lanczos,setsar=1,fps=30" -c:v libx264 -preset slower -crf 30 -tune film -pix_fmt yuv420p -g 120 -af "pan=mono|c0=0.5*c0+0.5*c1,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 96k -ac 1 -movflags +faststart hernan.mp4
     ffmpeg -ss 93.05 -i hernan.mp4 -frames:v 1 -q:v 4 hernan-poster.jpg   (cuadro sin subtítulo, mirando a cámara)
+   Historia: 540x960 a CRF 35 (9,5 MB) se veía blando; 720 H.264 CRF 26 (40 MB) pesaba de más.
    Si algún día es horizontal: cambiar width/height en site.ts → video y el hero se acomoda solo.
 2) confirmacion.mp4 → página /llamada-agendada (después de agendar). Vertical 9:16.
    Póster: confirmacion-poster.jpg. Ruta, ancho y alto en src/data/site.ts → bookedVideo.

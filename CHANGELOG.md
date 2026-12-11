@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 — v3.3.2 (video del hero: menos peso, misma calidad)
+- Por qué: Franco pidió poco peso y buena calidad (el de 720p H.264 CRF 26 pesaba 40 MB).
+- Dos archivos con la misma imagen (720×1280, mismo corte, filtro de ruido suave un poco más fuerte, audio AAC mono 96 kbps): **`hernan-hevc.mp4` (HEVC, 19 MB)** y **`hernan.mp4` (H.264, 25 MB)**. Comparados cuadro a cuadro con el de 40 MB (cara, manos en movimiento y subtítulos), no se ve diferencia.
+- `Vsl.astro` elige al tocar play: HEVC si el navegador lo reproduce (`canPlayType`: iPhone, Mac, Chrome/Edge con decodificador), si no H.264. Si el HEVC falla al cargar, pasa solo al H.264 desde el mismo segundo. `site.ts → video.srcHevc` (vacío = siempre H.264).
+- No cambia: diseño del hero, póster, formulario, tracking, funciones.
+
 ## 2026-12-11 — v3.3.1 (video del hero en más calidad)
 - Por qué: Franco vio el video publicado y se notaba de baja calidad (540×960 a CRF 35 quedaba blando en la cara y en los subtítulos, sobre todo en el celular al tocar play o en pantalla completa).
 - `hernan.mp4` vuelve a salir del original: **720×1280, H.264 CRF 26** (1,5 Mbps, lo de un 720p de YouTube) con un filtro de ruido suave, y audio AAC mono a 96 kbps. Pesa ~40 MB, pero no baja nada hasta que se toca play y arranca a reproducirse sin esperar a que baje entero (faststart). Mismo corte (72,32 → 74,60) y póster del mismo cuadro, a 720 px.

@@ -125,6 +125,14 @@ export const qualifies = (a: FlowAnswers) => validAnswers(a) && hasLand(a);
  */
 export const isHot = (a: FlowAnswers) => qualifies(a) && etapaOf(a.etapas)?.key !== "albanil";
 
+/**
+ * "Estado CRM" que escribe la web en Sheets (columna "Estado CRM"). Es el primer paso del embudo: el resto
+ * (Agendó, Cotizado, No se presentó, Vendido, Cerrado) lo mueve el equipo a mano, igual que en el pipeline
+ * de GHL (docs/ghl-setup.json). La lista completa vive en integrations/google-sheets/Code.gs (ESTADOS);
+ * tests/crm.test.ts avisa si se desfasan.
+ */
+export const ESTADO_CRM = { nuevo: "Completó formulario", sinTerreno: "Filtrado", prueba: "Prueba" } as const;
+
 /** "Con lote" / "Sin terreno" (Sheets "Tipo de lead", GHL tipo_lead). */
 export const leadType = (a: FlowAnswers) => (qualifies(a) ? "Con lote" : "Sin terreno");
 

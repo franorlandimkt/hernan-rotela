@@ -8,7 +8,7 @@
  *     EMAIL_RE, parsePhone; lead.ts cleanAnswers / validAnswers). Un dato obligatorio inválido → 400 (el
  *     navegador no reintenta un 400) y el lead completo queda en el log ("LEAD NO GUARDADO").
  *     Se guarda todo envío con respuestas válidas: con lote = Lead; "Todavía no, lo estoy buscando" =
- *     "Sin terreno" (Estado CRM "Sin terreno" y a Meta va LeadSinTerreno en lugar de Lead).
+ *     "Sin terreno" (Estado CRM "Filtrado" y a Meta va LeadSinTerreno en lugar de Lead).
  *     Los campos opcionales (atribución, URLs, cookies, botón, intención) NUNCA rechazan un lead: si vienen
  *     raros se descartan (ej. el referrer "android-app://…" de la app de Facebook/Instagram).
  *  b) Honeypot ("hr_k9"): si viene completo → responde OK, pero no guarda ni manda eventos.
@@ -39,7 +39,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { OPTIONS, LIMITS, EMAIL_RE, parsePhone, originLabel, countryOfCc, inRadius, etapaOf, PROV_BA } from "../../src/content/form-steps";
 import { site, waLink } from "../../src/data/site";
-import { cleanAnswers, validAnswers, qualifies, isHot, originOf, leadType, quoteText, summary, type FlowAnswers } from "../../src/scripts/lead";
+import { cleanAnswers, validAnswers, qualifies, isHot, originOf, leadType, quoteText, summary, ESTADO_CRM, type FlowAnswers } from "../../src/scripts/lead";
 
 /** Versión de la Graph API (la de la web de Víctor; actualizar acá cuando Meta publique una nueva). */
 const GRAPH_API_VERSION = "v26.0";
@@ -218,7 +218,7 @@ function sheetRow(l: Lead, device: string): Record<string, string> {
     // E.164 (+5491123456789); país fuera de la lista ("Otro país"): el número internacional completo
     WhatsApp: l.cc ? `+${l.cc}${l.phone}` : `+${l.phone}`,
     Email: l.email,
-    "Estado CRM": l.test ? "Prueba" : qualifies(l) ? "Nuevo" : "Sin terreno",
+    "Estado CRM": l.test ? ESTADO_CRM.prueba : qualifies(l) ? ESTADO_CRM.nuevo : ESTADO_CRM.sinTerreno,
     "Tipo de lead": leadType(l),
     "Lead caliente": isHot(l) ? "Sí" : "No",
     "¿Qué quiere proyectar?": l.tipo ?? "",
@@ -404,7 +404,7 @@ async function diagnose(writeTestRow: boolean) {
       out.google_sheets = `ERROR: no se pudo llamar a Apps Script (${String((e as Error)?.message ?? e)})`;
     }
     if (writeTestRow) {
-      const row: Record<string, string> = { "Fecha y hora": nowArgentina(), Nombre: "PRUEBA", Notas: "Diagnóstico (borrar esta fila)", "Estado CRM": "Prueba", event_id: randomUUID() };
+      const row: Record<string, string> = { "Fecha y hora": nowArgentina(), Nombre: "PRUEBA", Notas: "Diagnóstico (borrar esta fila)", "Estado CRM": ESTADO_CRM.prueba, event_id: randomUUID() };
       try {
         await sendSheets(row);
         out.fila_de_prueba = "ESCRITA: buscá la fila 'PRUEBA' en la pestaña 'Leads' de la planilla donde pegaste el script";

@@ -14,8 +14,8 @@
  *  - Si falta un encabezado de HEADERS, o llega un dato con un nombre de columna que la hoja todavía no
  *    tiene, lo agrega al final de la fila 1. No mueve ni borra columnas ni filas existentes.
  *  - No duplica: si ya hay una fila con el mismo event_id (reintento o reenvío), no agrega otra.
- *  - "Estado CRM" con lista desplegable (ESTADOS). La web escribe "Nuevo", "Sin terreno" o "Prueba"; el
- *    resto lo cambia el equipo a mano.
+ *  - "Estado CRM" con lista desplegable (ESTADOS). La web escribe "Completó formulario", "Filtrado" (sin
+ *    terreno) o "Prueba"; el resto lo cambia el equipo a mano.
  *  - Anti-inyección de fórmulas: un texto que empieza con =, +, - o @ se guarda con un apóstrofo adelante.
  * ============================================================================
  */
@@ -62,8 +62,12 @@ var HEADERS = [
   "Notas",
 ];
 
-/** Opciones de la lista desplegable de "Estado CRM" (incluye "Prueba" y "Sin terreno"). */
-var ESTADOS = ["Nuevo", "Contactado", "Videollamada agendada", "Cotizado", "Ganado", "Perdido", "Sin terreno", "Prueba"];
+/**
+ * Opciones de la lista desplegable de "Estado CRM": los mismos estados que el pipeline de GHL (el orden es el
+ * del embudo) más "Prueba" (solo Sheets: filas de ?modo=prueba). La web escribe "Completó formulario",
+ * "Filtrado" (sin terreno) o "Prueba"; el resto lo mueve el equipo a mano.
+ */
+var ESTADOS = ["Completó formulario", "Agendó", "Cotizado", "No se presentó", "Vendido", "Cerrado", "Filtrado", "Prueba"];
 
 /**
  * PRIMER PASO. Va primera en el archivo para que el editor la elija sola en la lista de funciones.

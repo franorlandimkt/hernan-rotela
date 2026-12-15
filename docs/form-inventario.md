@@ -28,7 +28,7 @@ Todo lo de esta lista tiene que seguir igual después de cualquier cambio de dis
 - Agenda (`ghl-booking`): además `hora_llamada_local` (campo personalizado), `timezone` y `country` (campos estándar), antes de crear la cita.
 
 ## 5. Sheets (`submit-lead` → `Code.gs`)
-Columnas en `integrations/google-sheets/README.md`. Estado CRM: `Nuevo` (con lote), `Sin terreno`, `Prueba`.
+Columnas en `integrations/google-sheets/README.md`. Estado CRM: `Completó formulario` (con lote), `Filtrado` (sin terreno), `Prueba` (constante `ESTADO_CRM` en `lead.ts`; la lista completa, igual al pipeline de GHL, está en `Code.gs → ESTADOS`).
 
 ## 6. Agenda
 GET `ghl-booking?tz=` → días y horarios en la hora local. Elegir horario → `ClickAgendar`. "Confirmar" → POST → 409 = ocupado (recarga; a la segunda, respaldo). OK → `Schedule`, `hr_nombre` en la pestaña (nunca en la URL) y `/llamada-agendada?cuando=<ISO>&tz=<zona>`. Respaldo si falla: iframe del calendario de GHL con datos precargados → WhatsApp (si hay número) → "Hernán te escribe por WhatsApp…".

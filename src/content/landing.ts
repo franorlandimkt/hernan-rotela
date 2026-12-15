@@ -81,7 +81,7 @@ export const hero = {
    * muestra (en `npm run dev` se ve el lugar marcado).
    */
   guarantee: { tag: "Garantía", text: "", pending: "Garantía [CONFIRMAR con Hernán]" },
-  /** Video (VSL, horizontal). Archivo y póster en site.ts → video. */
+  /** Video (VSL, vertical). Archivo y póster en site.ts → video. */
   video: {
     label: `Video de ${site.person}: cómo es el proyecto de tu casa`,
     cue: "Mirá el video",
@@ -90,6 +90,20 @@ export const hero = {
     pending: "",
     close: "Cerrar video",
     back: "Volver al video",
+    /**
+     * Ficha al lado del video vertical. meta y title se ven siempre; points (lo que cuenta el video, en
+     * orden) solo desde la tablet. En el celular, al tocar play la ficha se va y el video ocupa la celda.
+     */
+    aside: {
+      meta: "Video · 3:30",
+      title: "Cómo hago el proyecto de tu casa",
+      points: [
+        "Los errores que terminás pagando dos veces",
+        "Quién soy y con quién trabajo",
+        "Las 3 etapas, del anteproyecto al cartel de obra",
+        "Cómo cotizar tu proyecto en 2 minutos",
+      ],
+    },
   },
   ctaPrimary: CTA,
   /** Línea en mono debajo de la celda CTA. */

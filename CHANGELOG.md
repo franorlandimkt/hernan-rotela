@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-15 — v3.3 (Meta y Go High Level: Pixel real, qué crear en GHL, variables y pruebas)
+## 2026-12-15 — v3.4 (Meta y Go High Level: Pixel real, qué crear en GHL, variables y pruebas)
 - Por qué: ya existen el Pixel de Meta ("Pixel Rotela Hernan") y la subcuenta de GHL ("Habitar Rotela Báez"). Faltaba cargar el ID, revisar que el Pixel y la API de conversiones hagan lo que dice el brief y dejar escrito, sin ambigüedad, qué hay que crear en GHL, qué variables cargar en Netlify y cómo probar todo con las cuentas reales. No se tocó ninguna cuenta de Meta ni de GHL: lo que hay que crear lo crea Franco por API desde el chat.
 - **Pixel**: `site.ts → metaPixelId = "1587993733104852"`. Verificado en las 4 páginas compiladas: código base en el `<head>` (con `consent revoke` antes del `init`) y `<noscript>` pegado al `<body>`. El token de la API de conversiones, el token y el Location ID de GHL, la URL del webhook y la cuenta publicitaria no están en ningún archivo ni commit (`META_CAPI_TOKEN` va en Netlify; en local, en un `.env` ignorado por git).
 - **Revisado y probado (Pixel + API de conversiones)**: `Lead` y `LeadSinTerreno` con el mismo `event_id` en el navegador y el servidor, `LeadCaliente` con `-hot` en los dos; `em`, `ph`, `fn` y `ln` hasheados con sha256 (nombre en dos campos: primera palabra y resto), `fbp`/`fbc`/IP/user agent sin hashear; ningún dato personal en claro; el token solo en el cuerpo del POST (ni en la URL ni en los logs). Tests nuevos con `fetch` simulado (`tests/capi.test.ts`, 15) y recorrido en el navegador contra los simuladores (nada salió a Meta): acepta cookies con anuncio y agenda (FormStart, FormStep ×9, Lead, LeadCaliente, CotizacionVista, ClickAgendar, Schedule), rechaza cookies, sin lote (solo `LeadSinTerreno`), modo prueba (el Pixel ni se carga) y descarte (`FormDisqualified {reason:"regularizacion"}` sin guardar nada).
@@ -12,6 +12,29 @@
 - Para tener en cuenta: (1) el Pixel carga de entrada (opt-out, como siempre): el `PageView` de la primera visita sale antes de que la persona elija; con "Rechazar" no sale nada más. (2) `ph` va con el 9 de WhatsApp (549…); si la calidad de coincidencia en el Administrador de eventos sale baja, se revisa. (3) `Schedule`, `ClickAgendar`, `ClickWhatsApp`, `CotizacionVista` y los eventos del formulario son solo del navegador; por la API de conversiones salen únicamente `Lead`, `LeadCaliente` y `LeadSinTerreno`.
 - No cambia: formulario, preguntas, precios, copy, diseño, orígenes de los botones, momentos y parámetros de los eventos, validación del navegador y de las funciones, ni el flujo de agenda. El Estado CRM de las filas nuevas cambia de nombre (ver arriba).
 - Probado: tests 81/81 (59 + 22 nuevos); build de las 4 páginas; recorrido en el navegador contra los simuladores en los 5 escenarios. **Pendiente (no se pudo sin las cuentas)**: crear en GHL lo de `ghl-setup.json`, cargar las variables en Netlify, días y horarios de Hernán y link de la videollamada en el calendario, dominio, WhatsApp y videos; y la prueba con las cuentas reales (checklist). Que `fbevents.js` respete el `revoke` de cookies solo se ve en "Probar eventos".
+
+## 2026-12-11 — v3.3.2 (video del hero: menos peso, misma calidad)
+- Por qué: Franco pidió poco peso y buena calidad (el de 720p H.264 CRF 26 pesaba 40 MB).
+- Dos archivos con la misma imagen (720×1280, mismo corte, filtro de ruido suave un poco más fuerte, audio AAC mono 96 kbps): **`hernan-hevc.mp4` (HEVC, 19 MB)** y **`hernan.mp4` (H.264, 25 MB)**. Comparados cuadro a cuadro con el de 40 MB (cara, manos en movimiento y subtítulos), no se ve diferencia.
+- `Vsl.astro` elige al tocar play: HEVC si el navegador lo reproduce (`canPlayType`: iPhone, Mac, Chrome/Edge con decodificador), si no H.264. Si el HEVC falla al cargar, pasa solo al H.264 desde el mismo segundo. `site.ts → video.srcHevc` (vacío = siempre H.264).
+- No cambia: diseño del hero, póster, formulario, tracking, funciones.
+
+## 2026-12-11 — v3.3.1 (video del hero en más calidad)
+- Por qué: Franco vio el video publicado y se notaba de baja calidad (540×960 a CRF 35 quedaba blando en la cara y en los subtítulos, sobre todo en el celular al tocar play o en pantalla completa).
+- `hernan.mp4` vuelve a salir del original: **720×1280, H.264 CRF 26** (1,5 Mbps, lo de un 720p de YouTube) con un filtro de ruido suave, y audio AAC mono a 96 kbps. Pesa ~40 MB, pero no baja nada hasta que se toca play y arranca a reproducirse sin esperar a que baje entero (faststart). Mismo corte (72,32 → 74,60) y póster del mismo cuadro, a 720 px.
+- `site.ts → video`: 720×1280 (misma proporción: el hero no cambia).
+- Deploy: el sitio de Netlify (`hernanrotela`) publicaba desde una rama vieja (`claude/zen-cerf-swgakd`) y no desde `main`; desde hoy publica desde `main`.
+- No cambia: diseño del hero, formulario, tracking, funciones.
+
+## 2026-12-11 — v3.3 (video de Hernán en el hero, vertical)
+- Por qué: Hernán subió el video de presentación (VSL) a su Drive. Está grabado con el celular, en vertical, y el hero esperaba uno horizontal. Franco pidió adaptar la página a vertical y comprimirlo al máximo.
+- **Video** (`public/video/hernan.mp4`): de 303 MB (1080×1920 HEVC .mov) a **9,5 MB** (540×960, H.264 CRF 35, AAC mono 64 kbps con volumen normalizado, faststart). Los subtítulos quemados se siguen leyendo bien. Póster `hernan-poster.jpg` (36 KB): un cuadro mirando a cámara y sin subtítulo.
+- **Corte de 2,3 s (72,32 → 74,60)**: decía "Rotela, yo soy Maestro Mayor de Obras matriculado" y el subtítulo quemado lo mostraba (el título no va en la web, pedido de Hernán del 30/11). Queda "Mi nombre es Hernán. Trabajo con dos arquitectos…", sin ningún cuadro con ese texto. De paso se va el "Rotella" mal escrito del subtítulo. Dura 3:30.
+- **Hero**: la celda del video lleva el video vertical y al lado una ficha (`hero.video.aside`): "Video · 3:30", "Cómo hago el proyecto de tu casa" y lo que cuenta, en cuatro puntos (desde la tablet). En el celular, el alto del video sale del alto de la pantalla para que el botón siga entrando en la primera pantalla (360×740, 375×667, 390×844). Al tocar play, la ficha se va y el video ocupa la celda. En la compu, el video llega como mucho a 27rem de alto para que la ficha no quede apretada.
+- **Vsl.astro**: la proporción sale de `site.video` (width/height). Si algún día vuelve a ser horizontal, se cambia ahí y el hero se acomoda solo. El video chico de la esquina va angosto cuando es vertical y ahora aparece adelante de las secciones de abajo (antes la celda del hero, con `isolation: isolate`, lo dejaba tapado).
+- `_headers`: `/video/*` con caché de 7 días.
+- Pendiente con el editor de Hernán (no es código): subtítulos con palabras partidas ("COMISIÓ / N", "DISTRIBUCIÓ / N"…), "la casa de tus sueños" al principio y sumar renders y planos durante la parte de las etapas.
+- No cambia: el video no arranca solo (carga recién al tocar play), formulario, tracking, funciones. Tests 59/59.
 
 ## 2026-12-01 — v3.2.1 (Santa Clara: renders nuevos de Hernán y plano municipal)
 - Por qué: Hernán reemplazó fotos de la casa de Santa Clara en su Drive (borró tres renders y subió cinco "Showroom") y Franco pidió que el proyecto diga "del render al plano municipal y permiso de obra" y sume el plano municipal al final.

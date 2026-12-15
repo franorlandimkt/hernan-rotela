@@ -15,6 +15,10 @@
  *   GET /__mock/state → todo lo que recibieron los simuladores (filas, contactos, citas, eventos, webhooks).
  *   POST /__mock/reset → vacía el estado.
  *   --ghl-down → la API y el webhook de GHL responden 503 (para probar el respaldo de la agenda).
+ * - Sin --mocks lee un .env de la raíz (está en .gitignore; plantilla: .env.example) y las funciones hablan con
+ *   las cuentas REALES: probá siempre con ?modo=prueba (fila "Prueba", sin Pixel ni API de conversiones). Si el
+ *   .env trae META_CAPI_TOKEN sin META_TEST_EVENT_CODE, se niega a arrancar (los eventos irían al Pixel real);
+ *   --eventos-reales lo permite a propósito. Solo se imprimen los NOMBRES de las variables, nunca los valores.
  * Nada de esto se publica: es solo para probar.
  */
 import http from "node:http";
@@ -31,6 +35,26 @@ const PORT = Number(process.env.PORT || 8788);
 const MOCKS = args.has("--mocks");
 const GHL_DOWN = args.has("--ghl-down");
 const base = `http://localhost:${PORT}`;
+
+// ---------- .env (solo sin --mocks: con los simuladores nunca se mezclan datos reales) ----------
+if (!MOCKS && fs.existsSync(path.join(root, ".env"))) {
+  const loaded = [];
+  for (const line of fs.readFileSync(path.join(root, ".env"), "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (!m || line.trim().startsWith("#")) continue;
+    let v = m[2];
+    if (/^(".*"|'.*')$/.test(v)) v = v.slice(1, -1);
+    if (!v || process.env[m[1]] !== undefined) continue; // vacía, o ya viene del entorno (esa gana)
+    process.env[m[1]] = v;
+    loaded.push(m[1]);
+  }
+  console.log(`.env leído (solo nombres): ${loaded.join(", ") || "ninguna variable con valor"}`);
+  if (loaded.length) console.log("Las funciones hablan con las cuentas REALES: probá con ?modo=prueba.");
+  if (process.env.META_CAPI_TOKEN && !process.env.META_TEST_EVENT_CODE && !args.has("--eventos-reales")) {
+    console.error("\nNo arranco: hay META_CAPI_TOKEN pero no META_TEST_EVENT_CODE, así que los eventos de tus pruebas irían al Pixel REAL.\nCargá META_TEST_EVENT_CODE en .env (Administrador de eventos → Probar eventos) o agregá --eventos-reales si es a propósito.");
+    process.exit(1);
+  }
+}
 
 if (MOCKS) {
   Object.assign(process.env, {

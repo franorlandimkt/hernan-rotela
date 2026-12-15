@@ -79,14 +79,20 @@ export function isTestMode(): boolean {
 }
 
 // ---------- Eventos del Pixel ----------
-/** Evento estándar con event_id (Lead, Schedule). Nunca en modo prueba. */
+/**
+ * Sin eventos: modo prueba o cookies rechazadas. Con "Rechazar" el Pixel ya queda revocado (setConsent,
+ * Base.astro), pero además la web no le entrega nada: dos seguros en vez de uno.
+ */
+const muted = () => isTestMode() || consentDenied();
+
+/** Evento estándar con event_id (Lead, Schedule). Nunca en modo prueba ni con cookies rechazadas. */
 export function track(event: string, eventID: string, params: Record<string, string> = {}) {
-  if (isTestMode()) return;
+  if (muted()) return;
   window.fbq?.("track", event, params, { eventID });
 }
 /** Evento propio con event_id (LeadCaliente, LeadSinTerreno, CotizacionVista, ClickAgendar, ClickWhatsApp). */
 export function trackCustom(event: string, eventID: string, params: Record<string, string> = {}) {
-  if (isTestMode()) return;
+  if (muted()) return;
   window.fbq?.("trackCustom", event, params, { eventID });
 }
 
@@ -114,13 +120,13 @@ export function once(key: string): boolean {
 }
 /** Embudo del formulario (solo Pixel, sin API de conversiones). */
 export function trackFunnel(key: string, event: string, params?: Record<string, string | number>) {
-  if (isTestMode() || !once(key)) return;
+  if (muted() || !once(key)) return;
   if (params) window.fbq?.("trackCustom", event, params);
   else window.fbq?.("trackCustom", event);
 }
 /** Evento propio una vez por sesión, con event_id nuevo (CotizacionVista, ClickAgendar, ClickWhatsApp). */
 export function trackOnce(key: string, event: string, params: Record<string, string> = {}) {
-  if (isTestMode() || !once(key)) return;
+  if (muted() || !once(key)) return;
   window.fbq?.("trackCustom", event, params, { eventID: newEventId() });
 }
 

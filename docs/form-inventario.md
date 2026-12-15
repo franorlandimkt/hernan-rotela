@@ -6,7 +6,7 @@ Todo lo de esta lista tiene que seguir igual después de cualquier cambio de dis
 - **Cuándo:** al tocar "Sí, es correcto" en "¿Este es tu WhatsApp?", una sola vez por página.
 - **Qué (navegador):** con lote → `fbq("track", "Lead", {}, { eventID })` y, si no busca "solo un plano para el albañil", `fbq("trackCustom", "LeadCaliente", {}, { eventID: eventID + "-hot" })`. Sin lote → `fbq("trackCustom", "LeadSinTerreno", {}, { eventID })`.
 - **CAPI (`submit-lead`):** los mismos nombres y event_id, con em, ph, fn, ln, country (por el código del WhatsApp), IP, user agent, fbp, fbc (armado con fbclid si no hay cookie) y custom_data (tipo_proyecto, tiene_lote, provincia, partido, dentro_radio, m2, etapas, etapa_clave, precio_estimado, cuando_arranca, quien_decide, boton_origen).
-- **No se manda:** en modo prueba (`?modo=prueba`), con honeypot lleno, sin ID de Pixel en `site.ts`, o (solo CAPI) si rechazó cookies.
+- **No se manda:** en modo prueba (`?modo=prueba`), con honeypot lleno, sin ID de Pixel en `site.ts`, o si rechazó cookies (CAPI no sale y el navegador tampoco le entrega eventos al Pixel: `tracking.ts → muted`, además del `consent revoke`).
 
 ## 2. Otros eventos (Pixel, una vez por sesión, nunca en modo prueba)
 | Evento | Cuándo | Parámetros |

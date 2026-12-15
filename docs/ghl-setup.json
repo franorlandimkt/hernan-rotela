@@ -1,0 +1,632 @@
+{
+  "_leeme": [
+    "Lista exacta de lo que hay que crear en la subcuenta de GHL 'Habitar Rotela Báez'. La crea Franco por API desde el chat; el código de la web no crea nada en GHL.",
+    "Fuente de verdad: lo que usan netlify/functions/ghl-lead.mts (41 datos) y ghl-booking.mts (1 dato). tests/crm.test.ts falla si esta lista se desfasa del código o de Code.gs.",
+    "No va en el repo (es público): el Location ID (variable GHL_LOCATION_ID de Netlify), el token de la Private Integration, la URL del webhook ni ningún dato de cuentas de Meta.",
+    "Los nombres de las propiedades de la API de GHL (calendario, pipeline) están escritos según la documentación pública a la fecha: confirmarlos contra la API al crear cada objeto."
+  ],
+  "version": "2026-12-15",
+  "subcuenta": {
+    "nombre": "Habitar Rotela Báez",
+    "location_id": "Va en la variable GHL_LOCATION_ID de Netlify. No se escribe en el repo."
+  },
+  "campos_personalizados": {
+    "cantidad": 42,
+    "reglas": [
+      "Modelo: contacto. Se crean con el NOMBRE IGUAL A LA CLAVE (snake_case, sin espacios ni acentos): GHL arma la clave contact.<nombre>. La función los encuentra por clave o por nombre.",
+      "Todos son Texto, salvo 'resumen' que es Texto largo. Es a propósito: con campos de lista, si el valor no coincide exacto con una opción, GHL rechaza o descarta el dato (lección de Víctor). Para filtrar en un workflow se compara contra el texto.",
+      "Los booleanos llegan como los textos 'true' y 'false'. Si algún día se prefiere casilla (CHECKBOX), la función también la acepta, pero la opción tiene que llamarse 'Sí' (o true/yes/1).",
+      "Las listas de 'valores' son lo que puede llegar; sirven para armar las ramas del workflow. 'Vacío' (texto sin valor) es normal en las preguntas opcionales.",
+      "Reusan las claves de la web de Víctor: utm_*, campaign_id, adset_id, ad_id, placement, fbclid, fbp, fbc, boton_origen, url_entrada, referrer, dispositivo, ubicacion_ip, cookies_aceptadas, event_id, califica, tipo_lead, origen, test, resumen, consentimiento_whatsapp, consentimiento_fecha_hora. Son propias de Hernán: las respuestas del formulario, lead_caliente, url_pagina, pais_whatsapp, fecha y hora_llamada_local.",
+      "No se crean cita_dia, cita_hora, cita_zona, link_reagenda ni motivo_no_calificado (de Víctor): nada del código de Hernán los escribe; la agenda guarda un solo campo, hora_llamada_local. Se pueden sumar después si el workflow los necesita."
+    ],
+    "campos": [
+      {
+        "grupo": "Respuestas",
+        "name": "tipo_proyecto",
+        "fieldKey": "contact.tipo_proyecto",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Una casa en un barrio cerrado",
+          "Una casa en un lote urbano",
+          "Departamentos o vivienda multifamiliar"
+        ],
+        "ejemplo": "Una casa en un barrio cerrado"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "tiene_lote",
+        "fieldKey": "contact.tiene_lote",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Sí, ya tengo el lote",
+          "Lo estoy comprando (este mes o el próximo)",
+          "Todavía no, lo estoy buscando"
+        ],
+        "ejemplo": "Sí, ya tengo el lote"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "provincia",
+        "fieldKey": "contact.provincia",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Una de las 25 opciones del formulario (24 jurisdicciones + 'Fuera de Argentina'): src/content/form-steps.ts → PROVINCIAS",
+        "ejemplo": "Buenos Aires"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "partido",
+        "fieldKey": "contact.partido",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Solo si la provincia es Buenos Aires: un partido de site.ts → partidosInRadius o 'Otro partido'. Vacío en las otras provincias",
+        "ejemplo": "Pilar"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "dentro_radio",
+        "fieldKey": "contact.dentro_radio",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "true"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "direccion_obra",
+        "fieldKey": "contact.direccion_obra",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Sí, también quiero la dirección de obra",
+          "Solo el proyecto",
+          "Todavía no lo sé",
+          ""
+        ],
+        "ejemplo": "Solo el proyecto"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "m2",
+        "fieldKey": "contact.m2",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Menos de 150 m²",
+          "150 a 200 m²",
+          "200 a 300 m²",
+          "Más de 300 m²"
+        ],
+        "ejemplo": "200 a 300 m²"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "etapas",
+        "fieldKey": "contact.etapas",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Solo el anteproyecto",
+          "Anteproyecto + proyecto ejecutivo",
+          "Proyecto completo con plano municipal",
+          "Solo un plano para dárselo al albañil"
+        ],
+        "ejemplo": "Proyecto completo con plano municipal"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "precio_estimado",
+        "fieldKey": "contact.precio_estimado",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "El rango que vio en pantalla, en USD (form-steps.ts → quoteFor)",
+        "ejemplo": "USD 8.000 – USD 11.500"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "cuando_arranca",
+        "fieldKey": "contact.cuando_arranca",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Ya, este mes",
+          "En 1 a 3 meses",
+          "En 3 a 6 meses",
+          "En más de 6 meses",
+          "Todavía no lo sé",
+          ""
+        ],
+        "ejemplo": "En 1 a 3 meses"
+      },
+      {
+        "grupo": "Respuestas",
+        "name": "quien_decide",
+        "fieldKey": "contact.quien_decide",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Yo solo/a",
+          "Con mi pareja",
+          "Con mi familia",
+          ""
+        ],
+        "ejemplo": "Con mi pareja"
+      },
+      {
+        "grupo": "Calificación",
+        "name": "califica",
+        "fieldKey": "contact.califica",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "true"
+      },
+      {
+        "grupo": "Calificación",
+        "name": "lead_caliente",
+        "fieldKey": "contact.lead_caliente",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "true"
+      },
+      {
+        "grupo": "Calificación",
+        "name": "tipo_lead",
+        "fieldKey": "contact.tipo_lead",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Con lote",
+          "Sin terreno"
+        ],
+        "ejemplo": "Con lote"
+      },
+      {
+        "grupo": "Calificación",
+        "name": "test",
+        "fieldKey": "contact.test",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "false"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "origen",
+        "fieldKey": "contact.origen",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "Pauta Meta",
+          "Bio TikTok",
+          "Bio Instagram",
+          "Bio Facebook",
+          "Orgánico / directo"
+        ],
+        "ejemplo": "Pauta Meta"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "boton_origen",
+        "fieldKey": "contact.boton_origen",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Una etiqueta de src/content/form-steps.ts → CTA_ORIGINS, o 'Sin botón (bajó hasta el formulario)'",
+        "ejemplo": "Portada (hero)"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "utm_source",
+        "fieldKey": "contact.utm_source",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Texto libre del anuncio o la bio",
+        "ejemplo": "facebook"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "utm_medium",
+        "fieldKey": "contact.utm_medium",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "paid (pauta) · bio (links de las bios)",
+        "ejemplo": "paid"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "utm_campaign",
+        "fieldKey": "contact.utm_campaign",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Nombre de la campaña ({{campaign.name}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "utm_content",
+        "fieldKey": "contact.utm_content",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Nombre del anuncio ({{ad.name}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "utm_term",
+        "fieldKey": "contact.utm_term",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Nombre del conjunto de anuncios ({{adset.name}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "campaign_id",
+        "fieldKey": "contact.campaign_id",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "ID de la campaña ({{campaign.id}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "adset_id",
+        "fieldKey": "contact.adset_id",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "ID del conjunto ({{adset.id}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "ad_id",
+        "fieldKey": "contact.ad_id",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "ID del anuncio ({{ad.id}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "placement",
+        "fieldKey": "contact.placement",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Ubicación del anuncio ({{placement}})"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "fbclid",
+        "fieldKey": "contact.fbclid",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Parámetro que agrega Meta al hacer clic"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "url_pagina",
+        "fieldKey": "contact.url_pagina",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "URL desde la que se envió el formulario",
+        "ejemplo": "https://…/"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "url_entrada",
+        "fieldKey": "contact.url_entrada",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "URL por la que entró a la web (first-touch, 30 días)",
+        "ejemplo": "https://…/?utm_source=facebook&utm_medium=paid…"
+      },
+      {
+        "grupo": "Atribución",
+        "name": "referrer",
+        "fieldKey": "contact.referrer",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Sitio desde el que llegó (puede venir vacío)"
+      },
+      {
+        "grupo": "Meta",
+        "name": "fbp",
+        "fieldKey": "contact.fbp",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Cookie _fbp del Pixel (vacía si rechazó cookies)",
+        "ejemplo": "fb.1.1700000000000.1234567890"
+      },
+      {
+        "grupo": "Meta",
+        "name": "fbc",
+        "fieldKey": "contact.fbc",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Cookie _fbc, o armada con el fbclid: fb.1.{ms}.{fbclid}"
+      },
+      {
+        "grupo": "Meta",
+        "name": "event_id",
+        "fieldKey": "contact.event_id",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "El mismo event_id del Pixel, la API de conversiones y la fila de Sheets (UUID)",
+        "ejemplo": "3f2b8c1e-7a4d-4e5f-9b6a-1c2d3e4f5a6b"
+      },
+      {
+        "grupo": "Meta",
+        "name": "cookies_aceptadas",
+        "fieldKey": "contact.cookies_aceptadas",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "true"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "dispositivo",
+        "fieldKey": "contact.dispositivo",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "mobile",
+          "desktop"
+        ],
+        "ejemplo": "mobile"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "ubicacion_ip",
+        "fieldKey": "contact.ubicacion_ip",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Ciudad, provincia y país aproximados por IP (puede venir vacío)",
+        "ejemplo": "Quilmes, Buenos Aires, AR"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "pais_whatsapp",
+        "fieldKey": "contact.pais_whatsapp",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "País del WhatsApp, código de 2 letras",
+        "ejemplo": "AR"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "fecha",
+        "fieldKey": "contact.fecha",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "AAAA-MM-DD, hora de Argentina",
+        "ejemplo": "2026-12-15"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "consentimiento_whatsapp",
+        "fieldKey": "contact.consentimiento_whatsapp",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": [
+          "true",
+          "false"
+        ],
+        "ejemplo": "true"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "consentimiento_fecha_hora",
+        "fieldKey": "contact.consentimiento_fecha_hora",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Fecha y hora ISO con -03:00 de cuando aceptó que lo contacten por WhatsApp",
+        "ejemplo": "2026-12-15T14:30:05-03:00"
+      },
+      {
+        "grupo": "Contexto",
+        "name": "resumen",
+        "fieldKey": "contact.resumen",
+        "dataType": "LARGE_TEXT",
+        "model": "contact",
+        "escribe": "ghl-lead",
+        "valores": "Todas las respuestas, un renglón por dato (lead.ts → summary)",
+        "ejemplo": "Proyecto: Una casa en un barrio cerrado\nLote: Sí, ya tengo el lote\nUbicación: Pilar, Buenos Aires\n…"
+      },
+      {
+        "grupo": "Agenda",
+        "name": "hora_llamada_local",
+        "fieldKey": "contact.hora_llamada_local",
+        "dataType": "TEXT",
+        "model": "contact",
+        "escribe": "ghl-booking",
+        "valores": "Frase con día y hora de la videollamada en la zona de la persona",
+        "ejemplo": "martes 15 de diciembre, 18:00 (hora de Argentina)"
+      }
+    ]
+  },
+  "contacto_estandar": {
+    "nota": "Estos van a los campos normales del contacto, no a campos personalizados (los llenan ghl-lead y ghl-booking en /contacts/upsert).",
+    "firstName": "primera palabra del nombre",
+    "lastName": "el resto",
+    "name": "nombre completo",
+    "email": "en minúscula",
+    "phone": "WhatsApp en E.164 (+5491123456789)",
+    "source": "Web HABITAR",
+    "country": "código de 2 letras según el WhatsApp",
+    "timezone": "solo desde la agenda: zona IANA del navegador"
+  },
+  "pipeline": {
+    "nombre_sugerido": "Cotizaciones HABITAR",
+    "etapas": [
+      "Completó formulario",
+      "Agendó",
+      "Cotizado",
+      "No se presentó",
+      "Vendido",
+      "Cerrado",
+      "Filtrado"
+    ],
+    "igual_a": "integrations/google-sheets/Code.gs → ESTADOS (más 'Prueba', que existe solo en Sheets). tests/crm.test.ts lo verifica.",
+    "significado": {
+      "Completó formulario": "Llegó un lead con lote (o comprándolo) desde la web. Es el estado con el que entra a Sheets.",
+      "Agendó": "Tiene una videollamada agendada con Hernán.",
+      "Cotizado": "Hernán ya le dio el precio exacto después de la videollamada.",
+      "No se presentó": "Tenía videollamada agendada y no se conectó.",
+      "Vendido": "Contrató.",
+      "Cerrado": "Se cerró sin venta. [CONFIRMAR] con Hernán que 'Cerrado' sea eso y no 'cerrado con venta'.",
+      "Filtrado": "Sin terreno todavía (tipo_lead = 'Sin terreno'): deja sus datos y ve el precio, pero no ve la agenda. Es el estado con el que entra a Sheets."
+    },
+    "quien_mueve_cada_etapa": {
+      "automatico_sugerido (workflow de GHL)": [
+        "tipo_lead = 'Con lote' → Completó formulario",
+        "tipo_lead = 'Sin terreno' → Filtrado",
+        "Cita agendada en el calendario → Agendó"
+      ],
+      "a_mano (Hernán o el equipo)": [
+        "Cotizado",
+        "No se presentó (o con el estado 'No show' de la cita)",
+        "Vendido",
+        "Cerrado"
+      ]
+    },
+    "nota_api": "Si la API de GHL no permite crear pipelines, se crea a mano en Settings → Pipelines con este nombre, este orden y estos nombres de etapa."
+  },
+  "calendario": {
+    "nombre": "Videollamada con Hernán",
+    "duracion_minutos": 30,
+    "intervalo_minutos": 30,
+    "buffer_minutos": 15,
+    "buffer_donde": "después de cada llamada",
+    "citas_por_horario": 1,
+    "confirmacion_automatica": true,
+    "permite_reagendar": true,
+    "permite_cancelar": true,
+    "zona_horaria": "America/Argentina/Buenos_Aires",
+    "ventana_de_reserva_dias": "mínimo 21: la web ofrece los próximos 21 días (ghl-booking.mts → DAYS). Si el calendario permite menos, se ven menos.",
+    "por_que_30": "La web dice '30 minutos' en todos lados (site.ts → call.minutes). Si Franco cambia la duración, hay que cambiar call.minutes y el copy.",
+    "propiedades_api_gohighlevel": {
+      "slotDuration": 30,
+      "slotDurationUnit": "mins",
+      "slotInterval": 30,
+      "slotIntervalUnit": "mins",
+      "slotBuffer": 15,
+      "slotBufferUnit": "mins",
+      "appoinmentPerSlot": 1,
+      "autoConfirm": true,
+      "allowReschedule": true,
+      "allowCancellation": true,
+      "nota": "'appoinmentPerSlot' se escribe así (con esa errata) en la API de GHL. Confirmar los nombres al crear."
+    },
+    "pendiente_de_completar": {
+      "dias_y_horarios_de_atencion": "[COMPLETAR] días y franjas de Hernán",
+      "persona_del_equipo": "[COMPLETAR] Hernán como usuario de la subcuenta",
+      "link_de_la_videollamada": "[COMPLETAR] Google Meet, Zoom u otro: la confirmación tiene que llevar el link",
+      "aviso_minimo_antes_de_agendar": "[CONFIRMAR] horas de anticipación mínimas"
+    },
+    "ids_que_se_cargan_en_el_codigo": {
+      "ID del calendario": "src/data/site.ts → ghlCalendarId (o la variable opcional GHL_CALENDAR_ID de Netlify, que gana)",
+      "Link de booking (respaldo)": "src/data/site.ts → ghlCalendarUrl"
+    }
+  },
+  "workflow": {
+    "nota": "Lo arma Franco en GHL; el código solo le manda el lead. Antes de que el webhook llegue, ghl-lead ya guardó el contacto con todos los campos personalizados (upsert por API), así que el workflow puede usarlos desde el primer paso.",
+    "disparador": "Inbound Webhook → su URL va en la variable GHL_WEBHOOK_URL de Netlify. Mandar un primer lead de prueba (?modo=prueba) para poder mapear el payload.",
+    "payload": "Una clave por dato: las 41 del grupo ghl-lead de 'campos' más nombre, nombre_pila, apellido, email y whatsapp.",
+    "ramas_sugeridas": [
+      "test = 'true' → no avisar a Hernán ni mandar mensajes al cliente; solo para probar.",
+      "tipo_lead = 'Con lote' → oportunidad en 'Completó formulario'; 'Sin terreno' → 'Filtrado'.",
+      "lead_caliente = 'true' → aviso a Hernán.",
+      "Disparador aparte: 'Customer Booked Appointment' → mover a 'Agendó' y mandar la confirmación con {{contact.hora_llamada_local}}."
+    ]
+  },
+  "private_integration": {
+    "donde": "Settings → Private Integrations (en la subcuenta). Marcar el token como secreto al cargarlo en Netlify.",
+    "scopes_minimos": [
+      {
+        "nombre_en_la_pantalla": "Edit Contacts",
+        "scope": "contacts.write",
+        "para": "POST /contacts/upsert (ghl-lead y ghl-booking)"
+      },
+      {
+        "nombre_en_la_pantalla": "View Custom Fields",
+        "scope": "locations/customFields.readonly",
+        "para": "GET /locations/{id}/customFields (ghl-lead y ghl-booking)"
+      },
+      {
+        "nombre_en_la_pantalla": "View Calendars",
+        "scope": "calendars.readonly",
+        "para": "GET /calendars/{id}/free-slots (ghl-booking)"
+      },
+      {
+        "nombre_en_la_pantalla": "Edit Calendar Events",
+        "scope": "calendars/events.write",
+        "para": "POST /calendars/events/appointments (ghl-booking)"
+      }
+    ],
+    "no_hacen_falta": [
+      "Edit Calendars",
+      "View Contacts",
+      "Edit Custom Fields",
+      "Opportunities (el workflow mueve las etapas, no el código)"
+    ],
+    "si_algo_falla": "Un 401/403 que nombre un scope en el log de la función ('[ghl-lead] …' o '[ghl-booking] …') indica cuál agregar; el más probable es View Contacts (contacts.readonly) si GHL lo exige para el upsert."
+  },
+  "verificacion": {
+    "ghl-lead": "/.netlify/functions/ghl-lead?diagnostico=1 → 'OK: 41 de 41 datos tienen campo en GHL' y 'sin_campo_en_ghl' vacío.",
+    "ghl-booking": "/.netlify/functions/ghl-booking?diagnostico=1 → 'horarios: OK…' y 'campo_hora_llamada_local: OK…' (con eso están los 42)."
+  }
+}

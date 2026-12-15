@@ -26,7 +26,8 @@
  *   GHL_LOCATION_ID   Location ID de la subcuenta
  * El ID del calendario está en site.ts → ghlCalendarId (o en la variable opcional GHL_CALENDAR_ID, que gana).
  *
- * Diagnóstico: GET ?diagnostico=1 → si están las variables y si GHL devuelve horarios.
+ * Diagnóstico: GET ?diagnostico=1 → si están las variables, si GHL devuelve horarios y si existe el campo
+ * personalizado hora_llamada_local.
  */
 import { LIMITS, EMAIL_RE, toE164, parsePhone, countryOfCc } from "../../src/content/form-steps";
 import { site } from "../../src/data/site";
@@ -255,6 +256,15 @@ export default async (req: Request) => {
         out.horarios = `OK: ${Object.values(s).flat().length} horarios libres en ${Object.keys(s).length} días`;
       } catch (e) {
         out.horarios = `ERROR: ${String((e as Error)?.message ?? e)}`;
+      }
+      // El campo 42 de GHL (los otros 41 los revisa ghl-lead?diagnostico=1)
+      try {
+        fieldCache = null;
+        out.campo_hora_llamada_local = (await localTimeFieldId(Date.now() + TIMEOUT_MS))
+          ? `OK: existe el campo personalizado "${LOCAL_TIME_FIELD}"`
+          : `FALTA: crear el campo personalizado de contacto "${LOCAL_TIME_FIELD}" (Texto); sin él la cita se agenda igual, pero sin la hora en la zona de la persona`;
+      } catch (e) {
+        out.campo_hora_llamada_local = `ERROR: ${String((e as Error)?.message ?? e)} (¿el token tiene View Custom Fields?)`;
       }
       return json(out);
     }

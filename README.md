@@ -88,18 +88,35 @@ Flujo de un envío:
 
 ### Variables de entorno (Netlify → Site configuration → Environment variables)
 
-| Variable | Obligatoria | Qué es |
-|---|---|---|
-| `SHEETS_WEBHOOK_URL` | Sí | URL `/exec` de la aplicación web de Apps Script ([`integrations/google-sheets/README.md`](integrations/google-sheets/README.md)). |
-| `SHEETS_SECRET` | Sí | El secreto que muestra `setup()` en Apps Script. Va en el cuerpo del POST, nunca en la URL. |
-| `META_CAPI_TOKEN` | Sí (con Pixel) | Token de la API de conversiones: Administrador de eventos → el Pixel → Configuración → API de conversiones → Generar token de acceso. El ID del Pixel va en `site.ts → metaPixelId`. |
-| `META_TEST_EVENT_CODE` | Solo para probar | Código de **Probar eventos** (ej. `TEST12345`). Mientras exista, los eventos del servidor van a esa pestaña. **Borrala al terminar.** |
-| `GHL_API_TOKEN` | Sí (GHL) | Private Integration de la subcuenta (Settings → Private Integrations) con **View/Edit Contacts, View Custom Fields, View Calendars, View/Edit Calendar Events**. Marcar como secreto. |
-| `GHL_LOCATION_ID` | Sí (GHL) | Location ID de la subcuenta (Settings → Business Profile). |
-| `GHL_WEBHOOK_URL` | Sí (GHL) | URL del webhook entrante del workflow (Automation → Workflows → disparador **Inbound Webhook**). |
-| `GHL_CALENDAR_ID` | No | Opcional: gana sobre `site.ts → ghlCalendarId`. |
+Alcance de cada variable: **Functions** (y Runtime). Las que son secretas, marcarlas como **"Contains secret values"** (después no se pueden volver a leer en Netlify). Después de crear o cambiar una: **Deploys → Trigger deploy → Deploy site**.
 
-Ninguna va en el código ni en el repo. Sin estas variables la web funciona igual: el formulario muestra el precio y la agenda cae al respaldo (widget de GHL, WhatsApp o el aviso de que Hernán escribe).
+| Variable | Obligatoria | Quién la crea | De dónde sale | Secreta |
+|---|---|---|---|---|
+| `META_CAPI_TOKEN` | Sí (con Pixel) | Franco, la carga en Netlify | Administrador de eventos → el conjunto de datos "Pixel Rotela Hernan" → Configuración → API de conversiones → **Generar token de acceso**. El ID del Pixel no es esto: está en `site.ts → metaPixelId`. | **Sí** |
+| `META_TEST_EVENT_CODE` | Solo para probar | Franco | Administrador de eventos → **Probar eventos** (el código `TEST…` que se ve arriba). Mientras exista, los eventos del servidor van a esa pestaña y no cuentan para la pauta. **Borrala al terminar y hacé Trigger deploy.** | No |
+| `SHEETS_WEBHOOK_URL` | Sí | Franco | Apps Script → Implementar → aplicación web → URL que termina en `/exec` ([guía](integrations/google-sheets/README.md)). | No |
+| `SHEETS_SECRET` | Sí | Lo genera `setup()` de `Code.gs`; Franco lo copia | Registro de ejecución de `setup`, o Apps Script → ⚙ Configuración del proyecto → Propiedades de la secuencia de comandos. Va en el cuerpo del POST, nunca en la URL. | **Sí** |
+| `GHL_API_TOKEN` | Sí (GHL) | Franco | GHL, subcuenta "Habitar Rotela Báez" → Settings → **Private Integrations** → crear con los 4 permisos de abajo → copiar el token (se muestra una sola vez). | **Sí** |
+| `GHL_LOCATION_ID` | Sí (GHL) | Franco | GHL → Settings → Business Profile → **Location ID** de la subcuenta. No es un secreto, pero tampoco se escribe en el repo. | No |
+| `GHL_WEBHOOK_URL` | Sí (GHL) | Franco | GHL → Automation → Workflows → el workflow de la web → disparador **Inbound Webhook** → su URL. | **Sí** (con la URL se puede mandar leads falsos) |
+| `GHL_CALENDAR_ID` | No | Franco | Opcional: gana sobre `site.ts → ghlCalendarId`. | No |
+
+**Permisos exactos del Private Integration (`GHL_API_TOKEN`)**: solo estos cuatro, nada más.
+
+| Permiso (como aparece en GHL) | Para qué lo usa el código |
+|---|---|
+| **Edit Contacts** | `POST /contacts/upsert`: crea o actualiza el contacto (`ghl-lead` y `ghl-booking`). |
+| **View Custom Fields** | `GET /locations/{id}/customFields`: encuentra el campo de cada dato (`ghl-lead` y `ghl-booking`). |
+| **View Calendars** | `GET /calendars/{id}/free-slots`: horarios libres (`ghl-booking`). |
+| **Edit Calendar Events** | `POST /calendars/events/appointments`: crea la cita (`ghl-booking`). |
+
+No hacen falta Edit Calendars, Edit Custom Fields ni Opportunities: los campos, el calendario y el pipeline se crean aparte ([`docs/ghl-setup.json`](docs/ghl-setup.json)) y el workflow de GHL mueve las etapas. Si GHL responde 401/403 y el log de la función nombra un permiso que falta (lo más probable: *View Contacts*), se agrega solo ese.
+
+**IDs que van en el código y no son secretos** (`src/data/site.ts`): `metaPixelId` (cargado: Pixel Rotela Hernan), `ghlCalendarId` y `ghlCalendarUrl` (cuando exista el calendario), `ghlTrackingId` (External Tracking, opcional), `url` (dominio). **No van en el repo**: el token de la API de conversiones, el token de GHL, la URL del webhook, el Location ID ni el ID de la cuenta publicitaria (solo de referencia: el código no la usa).
+
+Solo para pruebas locales (no cargarlas en Netlify): `META_PIXEL_ID`, `META_GRAPH_BASE`, `GHL_API_BASE`; las completa solas `npm run local -- --mocks`.
+
+Sin estas variables la web funciona igual: el formulario muestra el precio y la agenda cae al respaldo (widget de GHL, WhatsApp o el aviso de que Hernán escribe).
 
 **Diagnósticos** (en el navegador, no escriben nada):
 - `/.netlify/functions/submit-lead?diagnostico=1` → variables, Pixel, si Apps Script responde y si el secreto coincide (`&prueba=1` escribe una fila "PRUEBA").
@@ -123,6 +140,8 @@ npm run local -- --mocks      # http://localhost:8788
 ```
 
 Sirve la web compilada y corre las funciones **reales**, con simuladores de Apps Script (ejecuta el `Code.gs` real sobre una planilla en memoria), la API y el webhook de GHL y la API de conversiones. `http://localhost:8788/__mock/state` muestra las filas, contactos, citas, webhooks y eventos que llegaron. Sin `--mocks`, las funciones corren sin variables (como Netlify hoy). `--ghl-down` simula GHL caído.
+
+**Con tus cuentas reales, en local** (cuando ya existan): copiá [`.env.example`](.env.example) como `.env` (está en `.gitignore`: nunca se sube) y completá solo lo que vayas a probar; después `npm run local` (sin `--mocks`) las lee e imprime **solo los nombres** de las variables, no los valores. Las funciones hablan con las cuentas **reales**: probá siempre con `?modo=prueba` (fila "Prueba", sin Pixel ni API de conversiones). Si el `.env` trae `META_CAPI_TOKEN` sin `META_TEST_EVENT_CODE`, el servidor no arranca (los eventos de tus pruebas irían al Pixel real); `--eventos-reales` lo permite a propósito. Con `--mocks` el `.env` se ignora.
 
 ---
 

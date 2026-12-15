@@ -1,6 +1,6 @@
 # Lo que hay que crear para la prueba completa
 
-Nada de esto existe todavía. La web funciona sin ello en modo prueba (`?modo=prueba`). Cuando esté todo, se carga y se prueba de punta a punta (punto 7). Ningún token ni secreto va al repo (es público): todo va en las variables de Netlify.
+Ya existen el Pixel de Meta y la subcuenta de GHL; el resto de la lista todavía no. La web funciona sin ello en modo prueba (`?modo=prueba`). Cuando esté todo, se carga y se prueba de punta a punta (punto 7). Ningún token ni secreto va al repo (es público): todo va en las variables de Netlify.
 
 ## 1. Sitio en Netlify
 - Conectar el repo `franorlandimkt/hernan-rotela` (rama `main` cuando se mergee). Build y funciones ya están en `netlify.toml`.
@@ -14,36 +14,23 @@ Nada de esto existe todavía. La web funciona sin ello en modo prueba (`?modo=pr
 - Variables de Netlify: `SHEETS_WEBHOOK_URL` y `SHEETS_SECRET`.
 
 ## 4. Meta
-- Pixel (conjunto de datos) en el Business Manager de Hernán → el ID va en `site.ts → metaPixelId`.
-- Token de la API de conversiones (Administrador de eventos → Configuración → API de conversiones) → `META_CAPI_TOKEN`.
+- **Pixel** "Pixel Rotela Hernan" (Business Manager de Hernán): **listo**, el ID ya está en `site.ts → metaPixelId`.
+- Token de la API de conversiones (Administrador de eventos → el Pixel → Configuración → API de conversiones) → variable `META_CAPI_TOKEN` en Netlify. Lo carga Franco: no va en ningún archivo.
 - Para probar: código de "Probar eventos" → `META_TEST_EVENT_CODE` (borrarla después).
-- Eventos personalizados que va a recibir: `LeadCaliente`, `LeadSinTerreno`, `CotizacionVista`, `ClickAgendar`, `ClickWhatsApp`, `FormStart`, `FormStep`, `FormDisqualified`. Estándar: `PageView`, `Lead`, `Schedule`. Sugerencia: conversiones personalizadas para `LeadCaliente` (optimizar la pauta) y `LeadSinTerreno` (audiencia de nutrición).
+- Eventos personalizados que va a recibir: `LeadCaliente`, `LeadSinTerreno`, `CotizacionVista`, `ClickAgendar`, `ClickWhatsApp`, `FormStart`, `FormStep`, `FormDisqualified`. Estándar: `PageView`, `Lead`, `Schedule`. Sugerencia: conversiones personalizadas para `LeadCaliente` (optimizar la pauta) y `LeadSinTerreno` (audiencia de nutrición). Solo `Lead`, `LeadCaliente` y `LeadSinTerreno` pasan también por la API de conversiones (con el mismo `event_id`); el resto es solo del Pixel.
 
-## 5. Go High Level (subcuenta de Hernán)
-- **Private Integration** (Settings → Private Integrations) con: View/Edit Contacts, **View Custom Fields**, View Calendars, View/Edit Calendar Events → `GHL_API_TOKEN`. **Location ID** (Settings → Business Profile) → `GHL_LOCATION_ID`.
-- **Calendario** de la videollamada (duración en `site.ts → call.minutes`, hoy 30 min, zona horaria de Argentina) → el ID va en `site.ts → ghlCalendarId` y el link de booking (respaldo) en `site.ts → ghlCalendarUrl`.
-- **Workflow** con disparador **Inbound Webhook** → su URL en `GHL_WEBHOOK_URL`. Mandar el primer lead de prueba, mapear el payload y armar las ramas (ej. `tipo_lead` = "Con lote" / "Sin terreno", `lead_caliente`, `test`).
+## 5. Go High Level (subcuenta "Habitar Rotela Báez")
+**La lista exacta (campos personalizados, pipeline, calendario, workflow y permisos del token) está en [`docs/ghl-setup.json`](ghl-setup.json).** Resumen:
+- **42 campos personalizados de contacto**, todos Texto (`resumen`: Texto largo), con el nombre igual a la clave.
+- **Pipeline** "Cotizaciones HABITAR" con las etapas: Completó formulario · Agendó · Cotizado · No se presentó · Vendido · Cerrado · Filtrado (las mismas que el "Estado CRM" de Sheets).
+- **Calendario** "Videollamada con Hernán": 30 min, intervalo 30, buffer 15, 1 por horario, confirmación automática, permite reagendar y cancelar. Falta completar días y horarios de Hernán y el link de la videollamada → el ID va en `site.ts → ghlCalendarId` y el link de booking (respaldo) en `ghlCalendarUrl`.
+- **Workflow** con disparador **Inbound Webhook** → su URL en `GHL_WEBHOOK_URL`.
+- **Private Integration** con solo cuatro permisos (README, sección 5) → `GHL_API_TOKEN`. **Location ID** → `GHL_LOCATION_ID`.
 - **External Tracking** (Settings → External Tracking) → el ID en `site.ts → ghlTrackingId` (opcional; si duplica contactos, dejarlo vacío).
-- **Campos personalizados de contacto** (tipo **Texto** salvo `resumen`, que va como **Texto largo**). Crear cada uno con el **nombre igual a la clave** (GHL arma la clave `contact.<nombre>`); la función los encuentra por clave o por nombre. Diagnóstico: `/.netlify/functions/ghl-lead?diagnostico=1` lista cuáles faltan.
-
-| Grupo | Claves |
-|---|---|
-| Respuestas | `tipo_proyecto`, `tiene_lote`, `provincia`, `partido`, `dentro_radio`, `direccion_obra`, `m2`, `etapas`, `precio_estimado`, `cuando_arranca`, `quien_decide` |
-| Calificación | `califica`, `lead_caliente`, `tipo_lead`, `test` |
-| Atribución | `origen`, `boton_origen`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `campaign_id`, `adset_id`, `ad_id`, `placement`, `fbclid`, `url_pagina`, `url_entrada`, `referrer` |
-| Meta | `fbp`, `fbc`, `event_id`, `cookies_aceptadas` |
-| Contexto | `dispositivo`, `ubicacion_ip`, `pais_whatsapp`, `fecha`, `consentimiento_whatsapp`, `consentimiento_fecha_hora`, `resumen` (texto largo) |
-| Agenda | `hora_llamada_local` |
-
-(42 campos. Los booleanos llegan como `true`/`false`; si preferís casilla de verificación, la función también lo acepta.)
+- Diagnóstico: `/.netlify/functions/ghl-lead?diagnostico=1` revisa 41 campos y `/.netlify/functions/ghl-booking?diagnostico=1` revisa el 42.º (`hora_llamada_local`) y los horarios.
 
 ## 6. Datos que faltan en `site.ts`
 `whatsapp` / `whatsappDisplay`, `email`, URLs y handles de TikTok, Instagram, Facebook (y YouTube si tiene), `video.src` y `bookedVideo.src` (archivos en `public/video/`, ver `LEEME.txt`).
 
 ## 7. Prueba completa (cuando esté todo)
-1. `/.netlify/functions/submit-lead?diagnostico=1&prueba=1` → secreto OK y fila "PRUEBA".
-2. `/.netlify/functions/ghl-lead?diagnostico=1` → 42 de 42 campos.
-3. `/.netlify/functions/ghl-booking?diagnostico=1` → horarios libres.
-4. Con `META_TEST_EVENT_CODE` cargada: completar el formulario SIN `?modo=prueba` (modo prueba no manda a Meta) → ver Lead + LeadCaliente del navegador y del servidor deduplicados en "Probar eventos".
-5. Completar con `?modo=prueba` → fila "Prueba", contacto con `test=true` y cita "[PRUEBA]" (borrarla).
-6. Borrar `META_TEST_EVENT_CODE` y hacer Trigger deploy.
+El paso a paso, con lo que tiene que aparecer en Sheets, GHL, Meta y la agenda, está en **[`docs/prueba-punta-a-punta.md`](prueba-punta-a-punta.md)**.

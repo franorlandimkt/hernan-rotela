@@ -16,7 +16,7 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 | Datos de negocio (precios por etapa, umbral, rangos de m², partidos del radio, stats, redes, WhatsApp, IDs) | `src/data/site.ts` |
 | Copy de todas las secciones, del formulario y de las páginas | `src/content/landing.ts` |
 | Preguntas del formulario, cálculo del precio (`quoteFor`), radio, teléfono (+54), botón de origen | `src/content/form-steps.ts` |
-| Ramas del formulario, Lead / LeadCaliente / Sin terreno, Origen | `src/scripts/lead.ts` |
+| Ramas del formulario, Lead / LeadCaliente / Sin terreno, Origen, Estado CRM que escribe la web (`ESTADO_CRM`) | `src/scripts/lead.ts` |
 | Pixel, atribución, cookies, modo prueba | `src/scripts/tracking.ts` (Pixel base en `Base.astro`) |
 | WhatsApp en el navegador (libphonenumber) | `src/scripts/phone.ts` |
 | JSON-LD | `src/data/schema.ts` |
@@ -31,6 +31,9 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 | Envío a Go High Level (campos personalizados + webhook) | `netlify/functions/ghl-lead.mts` |
 | Agenda (horarios libres y cita en GHL) | `netlify/functions/ghl-booking.mts` |
 | Google Sheets (Apps Script) | `integrations/google-sheets/Code.gs` + `README.md` |
+| Lo que hay que crear en GHL (42 campos, pipeline, calendario, permisos del token) | `docs/ghl-setup.json` (lo verifica `tests/crm.test.ts`) |
+| Prueba de punta a punta con las cuentas reales | `docs/prueba-punta-a-punta.md` |
+| Variables de Netlify (quién las crea y de dónde salen) / `.env` local | `README.md` sección 5 / `.env.example` |
 | Prueba local sin cuentas (funciones reales + simuladores) | `scripts/local-server.mjs` (`npm run local -- --mocks`) |
 | Blog | `src/content/blog/*.md` (`draft: true` = no se publica) |
 
@@ -41,6 +44,7 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 - **Solo material propio**: renders, planos y obras donde él es el profesional. Nunca fotos de stock ni trabajos de terceros. Si hay duda, `[CONFIRMAR]` y no se publica. No hay obra 100 % terminada proyectada por él: no escribir "obras terminadas".
 - **No prometer lo que no controla**: plazos del municipio (2 a 7 meses), aprobación del barrio, costo de obra.
 - **Lo interno no va al repo** (es público): ni la tarifa mínima, ni facturación, ni "obra sin declarar", ni criterios comerciales. Tampoco datos personales de Hernán que no estén en la web.
+- **Tampoco van al repo**: el token de la API de conversiones, el token de GHL, la URL del webhook, el Location ID de GHL ni el ID de la cuenta publicitaria (todo eso va en las variables de Netlify o en un `.env` ignorado por git). El ID del Pixel sí: es público, está en `site.ts`.
 - No va en la web: regularización, empadronamiento, mediciones, subdivisión, cálculo estructural como servicio aparte (decir "plano de estructura"), instalación de gas, costo de obra por m².
 
 ## Reglas de copy
@@ -80,7 +84,9 @@ Misma arquitectura y nombres de archivo que la web de Víctor Oropesa (`franorla
 - Los campos opcionales (atribución, URLs, cookies, botón, preguntas de intención) nunca rechazan un lead.
 - Envío con keepalive + reintentos + sendBeacon + reenvío pendiente; un 400 no se reintenta.
 - Todas las llamadas a GHL de un envío entran en 9 s (Netlify corta a los 10 s). Upsert por API antes del webhook.
-- Mismo `event_id` en Pixel y API de conversiones. "Rechazar" cookies = sin Pixel y sin CAPI. `?modo=prueba` = sin Pixel ni CAPI.
+- Mismo `event_id` en Pixel y API de conversiones (`Lead`/`LeadSinTerreno` = id; `LeadCaliente` = id + `-hot`). "Rechazar" cookies = sin Pixel y sin CAPI: `fbq('consent','revoke')` **y** la web no llama a `fbq` (`tracking.ts → muted`). `?modo=prueba` = sin Pixel ni CAPI.
+- El "Estado CRM" de Sheets son las etapas del pipeline de GHL (Completó formulario, Agendó, Cotizado, No se presentó, Vendido, Cerrado, Filtrado) + "Prueba" (solo Sheets). Cambiar uno implica `Code.gs → ESTADOS`, `ESTADO_CRM` y `docs/ghl-setup.json`: `tests/crm.test.ts` avisa si se desfasan.
+- Cualquier campo nuevo que mande `ghl-lead` o `ghl-booking` se suma a `docs/ghl-setup.json` (el test avisa).
 - Sin Google Analytics ni Microsoft Clarity.
 
 ## Comandos

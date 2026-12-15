@@ -224,8 +224,12 @@ export const site = {
   // --------------------------------------------------------------------------
   //  Tracking y CRM (no existe ninguno todavía: la web funciona igual en modo prueba)
   // --------------------------------------------------------------------------
-  /** ID del Meta Pixel ([PIXEL_ID]). Vacío = no se carga el Pixel y la función no manda a la API de conversiones. */
-  metaPixelId: "", // [COMPLETAR] [PIXEL_ID]
+  /**
+   * ID del Meta Pixel ("Pixel Rotela Hernan", dentro del Business Manager de Hernán). Es público (va en el
+   * HTML de la página). Vacío = no se carga el Pixel y la función no manda a la API de conversiones.
+   * El token de la API de conversiones NO va acá: es la variable META_CAPI_TOKEN de Netlify.
+   */
+  metaPixelId: "1587993733104852",
   /** Seguimiento externo de Go High Level (Settings → External Tracking). Vacío = no se carga. */
   ghlTrackingId: "", // [COMPLETAR]
   /** Calendario de GHL: link de booking ([GHL_CALENDAR_URL]), respaldo si la agenda propia no carga. */

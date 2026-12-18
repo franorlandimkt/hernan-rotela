@@ -82,8 +82,13 @@ export const site = {
    * WhatsApp de Hernán, formato wa.me: solo dígitos con código de país (549 + área + número, sin 0 ni 15).
    * Vacío = los botones de WhatsApp no se muestran (la web funciona igual).
    */
-  whatsapp: "", // [COMPLETAR] ej. "5491123456789"
-  whatsappDisplay: "", // [COMPLETAR] ej. "+54 9 11 2345-6789"
+  whatsapp: "5491162690835",
+  whatsappDisplay: "+54 9 11 6269-0835",
+  /**
+   * Pantalla final sin agenda (calendario de GHL sin configurar o caído): botón al WhatsApp de Hernán y, a
+   * los waRedirectSeconds segundos de mostrarse el precio, se abre solo. Con la agenda andando no se redirige.
+   */
+  waRedirectSeconds: 6,
   /** Email de contacto (política de privacidad y JSON-LD). Vacío = no se muestra. */
   email: "", // [COMPLETAR]
 

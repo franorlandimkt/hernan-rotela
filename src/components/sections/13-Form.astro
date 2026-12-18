@@ -382,6 +382,14 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
           <p class="lf-done__nowa" data-nowa hidden>
             {t.success.noWa} <a href="#" data-wa target="_blank" rel="noopener">{site.whatsappDisplay}</a>
           </p>
+          <!-- Sin agenda (sin link de calendario) y con número: botón a WhatsApp y, a los segundos, se abre solo -->
+          <div class="lf-wa" data-wa-go hidden>
+            <a class="btn btn--lg lf-wa__btn" href="#" data-wa-btn target="_blank" rel="noopener">
+              <Icon name="whatsapp" size={22} />
+              {t.success.waButton}
+            </a>
+            <p class="lf-wa__count" data-wa-count role="status" />
+          </div>
         </div>
         <!-- Cita agendada: lleva a /llamada-agendada (video de Hernán y botón a WhatsApp) -->
       </div>
@@ -1243,6 +1251,7 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
   }
   .lf-cal__frame[hidden],
   .lf-done__nowa[hidden],
+  .lf-wa[hidden],
   .lf-book[hidden],
   .lf-book__msg:empty {
     display: none;
@@ -1388,6 +1397,20 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
     font-weight: 600;
     white-space: nowrap;
     text-underline-offset: 3px;
+  }
+  .lf-wa {
+    display: grid;
+    gap: var(--space-2);
+    justify-self: stretch;
+  }
+  .lf-wa__btn {
+    width: 100%;
+  }
+  .lf-wa__count {
+    font-family: var(--f-mono);
+    font-size: var(--fs-small);
+    color: var(--tinta-2);
+    text-align: center;
   }
   /* Celular y tablet: en "Calculando…", el precio y la agenda no va el título de la sección */
   @media (max-width: 1023px) {
@@ -2363,10 +2386,49 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
      * Días y horarios libres del calendario de GHL (función ghl-booking), en la hora local de la persona.
      * Elige uno, confirma y la cita se crea con los datos del formulario (no los vuelve a escribir).
      * Si los horarios no cargan o la cita falla: el calendario de GHL (iframe con los datos precargados) si
-     * hay link; el WhatsApp si hay número; si no hay ninguno de los dos, success.noCalendar.
+     * hay link (con el WhatsApp abajo, si hay número); sin link de calendario y con número, el botón de
+     * WhatsApp que se abre solo a los site.waRedirectSeconds de verse el precio; sin nada, success.noCalendar.
      */
-    function setupBooking(calUrl: string, lead: Record<string, unknown>, silent: boolean, test: boolean) {
+    function setupBooking(calUrl: string, waHref: string, shown: Promise<void>, lead: Record<string, unknown>, silent: boolean, test: boolean) {
       const s = copy.success;
+      const waGo = done.querySelector<HTMLElement>("[data-wa-go]")!;
+      let waStarted = false;
+      /** Botón a WhatsApp + cuenta regresiva; al llegar a cero abre WhatsApp en la misma pestaña. */
+      function goWhatsApp() {
+        if (waStarted) return;
+        waStarted = true;
+        const btn = waGo.querySelector<HTMLAnchorElement>("[data-wa-btn]")!;
+        const count = waGo.querySelector<HTMLElement>("[data-wa-count]")!;
+        btn.href = waHref;
+        waGo.hidden = false;
+        let left = Math.max(1, site.waRedirectSeconds);
+        let timer = 0;
+        let gone = false;
+        const out = () => {
+          gone = true;
+          clearInterval(timer);
+          // ClickWhatsApp: una vez por sesión (nunca en modo prueba: tracking.ts lo frena)
+          if (!silent) trackOnce("wa", "ClickWhatsApp");
+          runBackups();
+        };
+        btn.addEventListener("click", () => {
+          if (gone) return;
+          out();
+          count.textContent = "";
+        });
+        void shown.then(() => {
+          if (gone) return;
+          const tick = () => (count.textContent = s.waCountdown.replace("{s}", String(left)));
+          tick();
+          timer = window.setInterval(() => {
+            if (--left > 0) return void tick();
+            out();
+            count.textContent = s.waCountdownDone;
+            // un instante de espera deja salir el evento del Pixel
+            setTimeout(() => location.assign(waHref), 300);
+          }, 1000);
+        });
+      }
       const frame = done.querySelector<HTMLIFrameElement>("[data-cal-frame]")!;
       const picker = done.querySelector<HTMLElement>("[data-book]")!;
       const msg = done.querySelector<HTMLElement>("[data-book-msg]")!;
@@ -2404,9 +2466,11 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
         if (calUrl) {
           if (frame.src !== calUrl) frame.src = calUrl;
           frame.hidden = false;
-        }
-        if (site.whatsapp) nowa.hidden = false;
-        if (!calUrl && !site.whatsapp) msg.textContent = s.noCalendar;
+          if (site.whatsapp) nowa.hidden = false;
+        } else if (waHref) {
+          msg.textContent = s.waLead;
+          goWhatsApp();
+        } else msg.textContent = s.noCalendar;
       }
       function pickSlot(btn: HTMLButtonElement, iso: string) {
         // ClickAgendar: la primera vez que elige un horario (una vez por sesión, nunca en modo prueba)
@@ -2539,7 +2603,7 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
      * (form-steps.ts → quoteFor). Con lote, arriba de la agenda; sin lote, con las redes y sin agenda.
      * Pixel CotizacionVista al mostrar el precio, una vez por sesión (nunca en modo prueba ni con honeypot).
      */
-    function showQuoteFlow(a: FlowAnswers, silent: boolean, land: boolean) {
+    function showQuoteFlow(a: FlowAnswers, silent: boolean, land: boolean): Promise<void> {
       const q = copy.quote;
       const quoteData = quoteFor(a.m2, a.etapas);
       const target = land ? done : quote;
@@ -2569,15 +2633,19 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
       calc.classList.add("is-on");
       calc.focus({ preventScroll: true });
       toTop();
-      setTimeout(() => {
-        calc.hidden = true;
-        target.classList.add("lf-reveal");
-        target.hidden = false;
-        target.focus({ preventScroll: true });
-        toTop();
-        countUp(amounts, values);
-        if (!silent) trackOnce("cotizacion", "CotizacionVista", { m2: a.m2 ?? "", etapas: a.etapas ?? "" });
-      }, QUOTE_LOADING_MS);
+      // Se resuelve cuando el precio ya está a la vista (la cuenta regresiva de WhatsApp arranca recién ahí)
+      return new Promise((resolve) =>
+        setTimeout(() => {
+          calc.hidden = true;
+          target.classList.add("lf-reveal");
+          target.hidden = false;
+          target.focus({ preventScroll: true });
+          toTop();
+          countUp(amounts, values);
+          if (!silent) trackOnce("cotizacion", "CotizacionVista", { m2: a.m2 ?? "", etapas: a.etapas ?? "" });
+          resolve();
+        }, QUOTE_LOADING_MS),
+      );
     }
 
     /** Los montos suben hasta el valor final (~0.8 s). El texto final ya está puesto: si algo falla, queda ese. */
@@ -2642,7 +2710,8 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
 
       // 1) Pantalla siguiente (solo visual): "Calculando…" → precio → agenda (con lote) o redes (sin lote).
       const wa = done.querySelector<HTMLAnchorElement>("[data-wa]")!;
-      wa.href = waLink(copy.success.waMessage.replace("{nombre}", () => nombre)) || "#";
+      const waHref = waLink(copy.success.waMessage.replace("{nombre}", () => nombre));
+      wa.href = waHref || "#";
       const [firstName, ...lastName] = nombre.split(" ");
       const calUrl = calendarLink({
         first_name: firstName,
@@ -2657,8 +2726,8 @@ const nets = t.exit.networks.map((k) => ({ key: k, ...site.social[k] })).filter(
       partner.textContent = partnerText ?? "";
       partner.hidden = !partnerText;
       form.hidden = true;
-      showQuoteFlow(a, silent, land);
-      if (land) setupBooking(calUrl, body, silent, test);
+      const shown = showQuoteFlow(a, silent, land);
+      if (land) setupBooking(calUrl, waHref, shown, body, silent, test);
       if (spam) return; // honeypot: se ve igual, pero no se guarda ni se mide nada
 
       // ClickWhatsApp (link de respaldo de la agenda): una vez por sesión, nunca en modo prueba

@@ -778,6 +778,11 @@ export const form = {
     noWa: "¿No te carga el calendario? Escribile a Hernán por WhatsApp al",
     /** Sin calendario ni WhatsApp configurados (modo prueba antes de crear GHL). */
     noCalendar: "Hernán te escribe por WhatsApp para coordinar el día de la videollamada.",
+    /** Sin agenda y con WhatsApp: botón + cuenta regresiva ({s} = segundos que faltan) y se abre solo. */
+    waLead: "Escribile a Hernán por WhatsApp para coordinar el día de la videollamada.",
+    waButton: "Escribirle a Hernán por WhatsApp",
+    waCountdown: "Te llevamos a su WhatsApp en {s} s…",
+    waCountdownDone: "Abriendo WhatsApp…",
     calendarFrame: "Calendario para agendar tu videollamada con Hernán",
     calendarTz: "Horarios en tu hora local ({zona}).",
     calendarLoading: "Buscando horarios disponibles…",

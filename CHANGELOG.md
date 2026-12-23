@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — v3.4.2 (GHL sin webhook: alcanza con la API)
+- Por qué: el workflow "Lead web HABITAR" de GHL arranca con **Contact Created**, no con un Inbound Webhook, así que no hay URL de webhook para cargar. `ghl-lead` exigía `GHL_WEBHOOK_URL`: sin ella respondía 503 y escribía "NO LLEGÓ A GHL" aunque la API ya hubiera creado el contacto.
+- **`GHL_WEBHOOK_URL` pasa a ser opcional**: si no está y la API guardó el contacto (`GHL_API_TOKEN` + `GHL_LOCATION_ID`), responde `{ ok: true }` y lo registra como enviado. Sin webhook y sin contacto guardado, sigue en 503 con el lead completo en el log. El diagnóstico ya no la marca como "FALTA". README sección 5 actualizado.
+- No cambia: el upsert por API, los campos personalizados, los reintentos ante errores pasajeros de GHL ni el envío al webhook cuando la variable existe. Sin `GHL_API_TOKEN` el lead sigue sin llegar a GHL.
+
 ## 2026-12-18 — v3.4.1 (WhatsApp de Hernán y botón con cuenta regresiva al final del formulario)
 - Por qué: los primeros leads de la pauta no llegaron a GHL ni a Sheets (Netlify no tenía las variables de entorno) y la pantalla final les decía "Hernán te escribe por WhatsApp", sin botón ni número. Franco pidió que, al terminar, la persona vea el botón al WhatsApp de Hernán y que a los pocos segundos se abra solo.
 - **Número**: `site.whatsapp` = 5491162690835 (+54 9 11 6269-0835). Se prenden también los lugares que ya lo usaban si había número: el link de la salida "regularizar", la página de llamada agendada, el pie de blog/privacidad y el teléfono del JSON-LD.

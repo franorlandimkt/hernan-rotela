@@ -98,7 +98,7 @@ Alcance de cada variable: **Functions** (y Runtime). Las que son secretas, marca
 | `SHEETS_SECRET` | Sí | Lo genera `setup()` de `Code.gs`; Franco lo copia | Registro de ejecución de `setup`, o Apps Script → ⚙ Configuración del proyecto → Propiedades de la secuencia de comandos. Va en el cuerpo del POST, nunca en la URL. | **Sí** |
 | `GHL_API_TOKEN` | Sí (GHL) | Franco | GHL, subcuenta "Habitar Rotela Báez" → Settings → **Private Integrations** → crear con los 4 permisos de abajo → copiar el token (se muestra una sola vez). | **Sí** |
 | `GHL_LOCATION_ID` | Sí (GHL) | Franco | GHL → Settings → Business Profile → **Location ID** de la subcuenta. No es un secreto, pero tampoco se escribe en el repo. | No |
-| `GHL_WEBHOOK_URL` | Sí (GHL) | Franco | GHL → Automation → Workflows → el workflow de la web → disparador **Inbound Webhook** → su URL. | **Sí** (con la URL se puede mandar leads falsos) |
+| `GHL_WEBHOOK_URL` | No | Franco | Solo si el workflow de la web arranca con un disparador **Inbound Webhook**: GHL → Automation → Workflows → ese workflow → su URL. Sin ella, el lead entra igual por la API (`GHL_API_TOKEN` + `GHL_LOCATION_ID`) y el workflow arranca con **Contact Created**, como el de Hernán. | **Sí** (con la URL se puede mandar leads falsos) |
 | `GHL_CALENDAR_ID` | No | Franco | Opcional: gana sobre `site.ts → ghlCalendarId`. | No |
 
 **Permisos exactos del Private Integration (`GHL_API_TOKEN`)**: solo estos cuatro, nada más.

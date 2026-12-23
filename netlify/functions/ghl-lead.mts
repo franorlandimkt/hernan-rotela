@@ -17,11 +17,13 @@
  *    ya tiene todo. WhatsApp en E.164 (+5491123456789).
  *  - Todas las llamadas a GHL de un envío entran en 9 s (Netlify corta a los 10 s y el navegador reintentaría,
  *    disparando el webhook dos veces).
- *  - Responde { ok: true } si el webhook respondió 2xx; 502 si no (el navegador reintenta); 400 si un dato es
+ *  - Responde { ok: true } si el webhook respondió 2xx (o, sin webhook, si la API guardó el contacto); 502 si no
+ *    (el navegador reintenta); 400 si un dato es
  *    inválido (no reintenta). Si GHL falla, el payload queda en el log ("[ghl-lead] NO LLEGÓ A GHL").
  *
  * Variables de entorno (README sección 5):
- *   GHL_WEBHOOK_URL   URL del webhook entrante del workflow de GHL
+ *   GHL_WEBHOOK_URL   opcional: URL del webhook entrante del workflow de GHL. Sin ella alcanza con que la API
+ *                     guarde el contacto (el workflow de Hernán arranca con "Contact Created").
  *   GHL_API_TOKEN     token de la Private Integration (el mismo de ghl-booking; necesita View Custom Fields)
  *   GHL_LOCATION_ID   Location ID de la subcuenta
  *
@@ -373,7 +375,7 @@ export default async (req: Request, context: NetlifyContext = {}) => {
   if (req.method === "GET" && new URL(req.url).searchParams.has("diagnostico")) {
     return json({
       funcion: "OK: la función ghl-lead está publicada y responde",
-      GHL_WEBHOOK_URL: process.env.GHL_WEBHOOK_URL ? "cargada" : "FALTA (Netlify → Environment variables, y después Trigger deploy)",
+      GHL_WEBHOOK_URL: process.env.GHL_WEBHOOK_URL ? "cargada" : "no (opcional: el lead entra por la API si GHL_API_TOKEN y GHL_LOCATION_ID están cargadas)",
       GHL_API_TOKEN: process.env.GHL_API_TOKEN ? "cargada" : "FALTA",
       GHL_LOCATION_ID: process.env.GHL_LOCATION_ID ? "cargada" : "FALTA",
       ...(await fieldsReport()),
@@ -412,10 +414,12 @@ export default async (req: Request, context: NetlifyContext = {}) => {
   // y el workflow no corre dos veces. Si es otra cosa (token sin permiso, dato rechazado), el webhook sale
   // igual para que el lead no se pierda.
   const started = Date.now();
+  let savedByApi = false;
   try {
     const r = await upsertContact(payload, started + TOTAL_BUDGET_MS - WEBHOOK_MIN_MS);
     if (!r) console.error("[ghl-lead] GHL_API_TOKEN/GHL_LOCATION_ID sin configurar: el contacto queda SIN campos personalizados");
     else {
+      savedByApi = true;
       console.info(`[ghl-lead] Contacto actualizado: ${r.saved} campos personalizados`);
       if (r.missing.length) console.warn("[ghl-lead] Datos sin campo personalizado en GHL:", r.missing.join(", "));
       if (r.skipped.length) console.warn("[ghl-lead] Valores que no encajan en el tipo de campo de GHL:", r.skipped.join(", "));
@@ -429,9 +433,15 @@ export default async (req: Request, context: NetlifyContext = {}) => {
   }
 
   // 2) Webhook del workflow
+  // Opcional: si el workflow de GHL arranca con "Contact Created" (como el de Hernán), el contacto que creó la
+  // API ya alcanza y no hace falta webhook. Sin webhook y sin contacto guardado, el lead no llegó.
   const hook = process.env.GHL_WEBHOOK_URL?.trim();
   if (!hook) {
-    console.error("[ghl-lead] GHL_WEBHOOK_URL sin configurar. NO LLEGÓ A GHL:", JSON.stringify(payload));
+    if (savedByApi) {
+      console.info("[ghl-lead] Enviado a GHL por la API (sin webhook):", payload.nombre, payload.tipo_lead, payload.test ? "(prueba)" : "");
+      return json({ ok: true });
+    }
+    console.error("[ghl-lead] Sin GHL_WEBHOOK_URL y sin contacto guardado por la API. NO LLEGÓ A GHL:", JSON.stringify(payload));
     return json({ ok: false, error: "ghl_sin_configurar" }, 503);
   }
   try {
